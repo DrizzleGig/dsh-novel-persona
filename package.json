@@ -1,0 +1,17 @@
+﻿{
+  "name": "dsh-novel-persona",
+  "version": "0.0.0",
+  "description": "DSH 小说插件·人设：全书级硬约束（禁区、性格底线、说话禁忌），独立账本，可被 kit 一次性继承导入（0.0.0 占位，功能开发中）",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "README.md", "LICENSE"],
+  "keywords": ["dsh", "deepseek-harness", "dsh-plugin", "novel", "novel-writing"],
+  "license": "MIT",
+  "author": "DrizzleGig",
+  "repository": { "type": "git", "url": "git+https://github.com/DrizzleGig/dsh-novel-persona.git" },
+  "homepage": "https://github.com/DrizzleGig/dsh-novel-persona",
+  "bugs": { "url": "https://github.com/DrizzleGig/dsh-novel-persona/issues" },
+  "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public" },
+  "engines": { "node": ">=20" }
+}
