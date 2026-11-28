@@ -1,10 +1,23 @@
 # dsh-novel-persona
 
+<p>
+  <a href="https://www.npmjs.com/package/dsh-novel-persona"><img alt="npm" src="https://img.shields.io/npm/v/dsh-novel-persona?style=flat-square&label=npm&color=cb3837"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="https://github.com/DrizzleGig/dsh-novel-persona/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/DrizzleGig/dsh-novel-persona?style=flat-square&logo=github&label=Stars"></a>
+</p>
+
 DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写法库**。
 
 右栏五页：人物 / 标签 / 学习 / 约束 / 设置。可建人物卡、设主角/配角/反派等 9 类定位、浏览 **304 个内置标签 + 自定义标签并逐项勾选**、导入小说文件或文件夹、按标签或自由词检索同类主角小说、**打开浏览器搜索/回填结果/读取单页**、浅学“人设→写法”候选、生成写作简报、导出给 kit 的一次性快照。约束三档在 UI 中显示为**硬约束 / 强倾向 / 偏好**。
 
 > 只写 `.dsh-novel-persona/`；不写正文、不碰其他插件目录；默认不落整本原文，只存元数据/章节索引/短证据。
+
+## 0.1.3 标签页重做
+
+- 吸顶工具栏：搜索、维度胶囊导航（11 维 + 数量）、已选托盘。
+- 304 个标签改成响应式网格卡片：420px 侧栏约 2 列，宽屏自动到 3 列；带 hover 抬升、选中描边、勾选块；支持键盘 Enter/Space。
+- 每个维度独立色标/字标/数量；标签详情点「⋯」自动滚动到面板；自定义标签入口移到工具栏。
+- 0.1.3 只改 UI/交互，数据 schema 不变。
 
 ## 0.1.1 重点
 
@@ -74,6 +87,14 @@ npm run check
 - 标签包：`data/tags/zh-core.json`（304 条，11 维）
 - 不 import 其他小说包；导入解析器改编自 `dsh-novel-character`（MIT，同工作区）。
 
-## License
+## 共同作者
 
-MIT
+0.1.3 共同作者：[@MiyueWinter](https://github.com/MiyueWinter) —— 文案、测试、设计与开发。
+
+## 喜欢它？
+
+如果「人设」帮你看住了角色，欢迎在 [GitHub](https://github.com/DrizzleGig/dsh-novel-persona) 点亮 ⭐，也欢迎 [Issue](https://github.com/DrizzleGig/dsh-novel-persona/issues) 或 [PR](https://github.com/DrizzleGig/dsh-novel-persona/pulls)。
+
+## 许可证
+
+MIT License，见 [LICENSE](LICENSE)。

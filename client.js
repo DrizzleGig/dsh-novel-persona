@@ -74,7 +74,7 @@ window.__ModuleLoader__.load({
       ],
     };
 
-    const VERSION = "0.1.2";
+    const VERSION = "0.1.3";
     const BG_THEMES = [
       { id: "auto", name: "跟随宿主", bg: "transparent" },
       { id: "paper", name: "素纸", bg: "#f7f6f2" },
@@ -114,6 +114,19 @@ window.__ModuleLoader__.load({
     const STRENGTHS = [["hard", "硬约束"], ["strong", "强倾向"], ["soft", "偏好"]];
     const STRENGTH_LABEL = Object.fromEntries(STRENGTHS);
     const DIMENSION_LABEL = Object.fromEntries(DIMENSIONS.filter(([id]) => id));
+    const DIMENSION_META = {
+      temperament: { mark: "气", color: "#5b7f6a", soft: "rgba(91,127,106,.12)" },
+      moral: { mark: "德", color: "#4f6f8f", soft: "rgba(79,111,143,.12)" },
+      motivation: { mark: "驱", color: "#8a6a3f", soft: "rgba(138,106,63,.13)" },
+      action: { mark: "行", color: "#9a5b4f", soft: "rgba(154,91,79,.12)" },
+      social: { mark: "社", color: "#3f7d7a", soft: "rgba(63,125,122,.12)" },
+      emotion: { mark: "情", color: "#9a5a6f", soft: "rgba(154,90,111,.12)" },
+      stress: { mark: "压", color: "#9a6a3f", soft: "rgba(154,106,63,.12)" },
+      flaw: { mark: "缺", color: "#6e5f8a", soft: "rgba(110,95,138,.13)" },
+      speech: { mark: "言", color: "#4f5f8f", soft: "rgba(79,95,143,.12)" },
+      arc: { mark: "弧", color: "#5f7f4f", soft: "rgba(95,127,79,.12)" },
+      archetype: { mark: "型", color: "#8a6a8a", soft: "rgba(138,106,138,.12)" },
+    };
     const BROWSER_ENGINES = [
       ["bing", "必应", "https://www.bing.com/search?q="],
       ["baidu", "百度", "https://www.baidu.com/s?wd="],
@@ -1688,6 +1701,30 @@ window.__ModuleLoader__.load({
       notice: { border: `1px solid ${C.ok}`, background: C.card, color: C.ok, borderRadius: 8, padding: 7, marginBottom: 8 },
     };
 
+    const TAG_CSS = `
+      .dsh-persona-tag-toolbar { position: sticky; top: 0; z-index: 8; background: var(--dsw-alias-bg-l1, #fff); border: 1px solid var(--dsw-alias-border-l1, #e5e4de); border-radius: 12px; padding: 8px; margin-bottom: 10px; box-shadow: 0 5px 16px rgba(20,30,24,.06); }
+      .dsh-persona-tag-rail { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 1px 0 3px; }
+      .dsh-persona-dim-chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; border: 1px solid var(--dsw-alias-border-l1, #e5e4de); background: var(--dsw-alias-bg-l1, #fff); color: var(--dsw-alias-label-secondary, #6b716a); border-radius: 999px; padding: 3px 8px; font-size: 10.5px; cursor: pointer; font-family: "Microsoft YaHei","PingFang SC",system-ui,sans-serif; transition: background .15s, color .15s, border-color .15s, transform .15s; }
+      .dsh-persona-dim-chip:hover { transform: translateY(-1px); border-color: var(--dsw-alias-brand-primary, #3f6b55); }
+      .dsh-persona-dim-chip[data-on="1"] { background: var(--dsw-alias-bg-accent, rgba(63,107,85,.10)); border-color: var(--dsw-alias-brand-primary, #3f6b55); color: var(--dsw-alias-brand-primary, #3f6b55); font-weight: 600; }
+      .dsh-persona-tag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; }
+      @media (max-width: 360px) { .dsh-persona-tag-grid { grid-template-columns: 1fr; } }
+      .dsh-persona-tag-card { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 7px; border: 1px solid var(--dsw-alias-border-l1, #e5e4de); background: var(--dsw-alias-bg-l1, #fff); border-radius: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s, background .15s; box-sizing: border-box; position: relative; outline: none; }
+      .dsh-persona-tag-card:hover, .dsh-persona-tag-card:focus-visible { transform: translateY(-1px); border-color: var(--dsw-alias-border-l2, #d2d0c8); box-shadow: 0 3px 10px rgba(20,30,24,.07); }
+      .dsh-persona-tag-card[data-on="1"] { background: var(--dsw-alias-bg-accent, rgba(63,107,85,.10)); border-color: var(--dsw-alias-brand-primary, #3f6b55); box-shadow: inset 0 0 0 1px var(--dsw-alias-brand-primary, #3f6b55); }
+      .dsh-persona-tag-check { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--dsw-alias-border-l2, #d2d0c8); display: grid; place-items: center; font-size: 10px; line-height: 1; flex: none; background: var(--dsw-alias-bg-l1, #fff); color: #fff; }
+      .dsh-persona-tag-card[data-on="1"] .dsh-persona-tag-check { background: var(--dsw-alias-brand-primary, #3f6b55); border-color: var(--dsw-alias-brand-primary, #3f6b55); }
+      .dsh-persona-tag-label { flex: 1; min-width: 0; font-size: 11px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .dsh-persona-tag-detail { opacity: .35; border: 0; background: transparent; color: var(--dsw-alias-label-tertiary, #8d928b); cursor: pointer; font-size: 12px; padding: 1px 2px; border-radius: 4px; }
+      .dsh-persona-tag-card:hover .dsh-persona-tag-detail, .dsh-persona-tag-card[data-on="1"] .dsh-persona-tag-detail { opacity: 1; }
+      .dsh-persona-tag-section { border: 1px solid var(--dsw-alias-border-l1, #e5e4de); background: var(--dsw-alias-bg-l1, #fff); border-radius: 12px; padding: 9px; margin-bottom: 9px; scroll-margin-top: 158px; }
+      .dsh-persona-tag-section-head { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+      .dsh-persona-tag-section-mark { width: 23px; height: 23px; border-radius: 7px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; flex: none; }
+      .dsh-persona-tag-section-title { flex: 1; min-width: 0; font-size: 11.5px; font-weight: 600; color: var(--dsw-alias-label-primary, #262b27); }
+      .dsh-persona-tag-section-count { color: var(--dsw-alias-label-tertiary, #8d928b); font-weight: 400; font-size: 10px; margin-left: 4px; }
+      .dsh-persona-tag-tray { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--dsw-alias-border-l1, #e5e4de); }
+    `;
+
     function unwrap(value) {
       if (value && value.ok === false) throw new Error(value.message || value.error || "调用失败");
       return value;
@@ -1881,6 +1918,13 @@ window.__ModuleLoader__.load({
         setSelectedCardId(card.personaId);
         setCardDraft(JSON.parse(JSON.stringify(card)));
         draftBaseRevisionRef.current = card.revision;
+      };
+
+      const openTagDetail = (tag) => {
+        setTagDetail(tag);
+        setTimeout(() => {
+          try { document.getElementById("persona-tag-detail")?.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* ignore */ }
+        }, 30);
       };
 
       const createCard = () => run(async () => {
@@ -2309,50 +2353,103 @@ window.__ModuleLoader__.load({
       }
 
       function renderTags() {
+        const metaFor = (id) => DIMENSION_META[id] || { mark: "·", color: C.accent, soft: C.accentSoft };
+        const dimensionCounts = Object.fromEntries(DIMENSIONS.map(([id]) => [
+          id,
+          id ? allTags.filter((tag) => tag.dimension === id).length : allTags.length,
+        ]));
+        const selectedTagObjects = selectedTags.map((id) => allTags.find((tag) => tag.id === id)).filter(Boolean);
+
         return h("div", null,
+          h("style", null, TAG_CSS),
           tagsDegraded ? h("div", { style: S.card },
             h("div", { style: { color: C.warn } }, "当前显示的是客户端内置的 304 个标签兜底；自定义标签和标签详情可能缺失。"),
             h("button", { style: { ...S.primary, marginTop: 5 }, disabled: busy, onClick: () => run(async () => { await refreshTags(); }) }, "重新加载标签"),
           ) : null,
-          h("div", { style: S.row },
-            h("input", { style: S.input, value: tagQuery, onChange: (e) => setTagQuery(e.target.value), placeholder: "搜标签：冷静、护短、口是心非…" }),
-            h("select", { style: { ...S.input, flex: "0 0 110px" }, value: tagDim, onChange: (e) => setTagDim(e.target.value) },
-              DIMENSIONS.map(([id, label]) => h("option", { key: id, value: id }, label))),
-          ),
-          h("div", { style: { ...S.row, marginTop: 6 } },
-            h("span", { style: S.small }, `已选 ${selectedTags.length} 个检索标签 · 共显示 ${filteredTags.length}/${allTags.length} 个`),
-            h("button", { style: S.primary, disabled: busy || !selectedTags.length, onClick: doSearch }, "用已选标签找小说"),
-            h("button", { style: S.ghost, onClick: () => setSelectedTags(filteredTags.map((tag) => tag.id)) }, "全选当前列表"),
-            selectedTags.length ? h("button", { style: S.ghost, onClick: () => setSelectedTags([]) }, "清空") : null,
-          ),
-          selectedTags.length ? h("div", { style: { marginTop: 4 } }, selectedTags.map((id) => {
-            const tag = allTags.find((item) => item.id === id);
-            return h("span", { key: id, style: S.chip(true), onClick: () => addSearchTag(id) }, `${tag?.label || id} ×`);
-          })) : null,
-          h("div", { style: { marginTop: 8, border: `1px solid ${C.line}`, borderRadius: 9, padding: 6 } },
-            groupedTags.map((group) => h("div", { key: group.id, style: S.section },
-              h("div", { style: S.sectionTitle },
-                h("span", null, `${group.label}（${group.tags.length}）`),
-                h("button", { style: { ...S.ghost, padding: "1px 6px", fontSize: 10.5 }, onClick: () => setSelectedTags((prev) => [...new Set([...prev, ...group.tags.map((tag) => tag.id)])]) }, "全选本组"),
+
+          h("div", { className: "dsh-persona-tag-toolbar" },
+            h("div", { style: { ...S.row, alignItems: "flex-start" } },
+              h("div", { style: { flex: 1, minWidth: 0 } },
+                h("div", { style: { ...S.row, justifyContent: "space-between", alignItems: "flex-start" } },
+                  h("div", { style: { minWidth: 0 } },
+                    h("div", { style: { fontSize: 15, fontWeight: 700, letterSpacing: 0.3 } }, "性格标签库"),
+                    h("div", { style: S.small }, `${allTags.length} 个标签 · 11 个维度 · 勾选 3–5 个去检索同类主角`),
+                  ),
+                  h("button", {
+                    style: { ...S.ghost, padding: "3px 8px", whiteSpace: "nowrap" },
+                    onClick: () => setShowCustomTag(!showCustomTag),
+                  }, showCustomTag ? "收起" : "＋ 自定义"),
+                ),
+                h("div", { style: { ...S.row, marginTop: 7, position: "relative" } },
+                  h("span", { style: { color: C.faint, fontSize: 14, marginLeft: 2 } }, "⌕"),
+                  h("input", {
+                    style: { ...S.input, flex: 1, minWidth: 100, paddingLeft: 4 },
+                    value: tagQuery,
+                    onChange: (e) => setTagQuery(e.target.value),
+                    placeholder: "搜标签：冷静、护短、口是心非…",
+                  }),
+                  tagQuery ? h("button", { style: { ...S.ghost, padding: "2px 7px" }, onClick: () => setTagQuery("") }, "清空") : null,
+                ),
               ),
-              group.tags.map((tag) => h("label", { key: tag.id, style: S.checkRow },
-                h("input", { type: "checkbox", checked: selectedTags.includes(tag.id), onChange: () => addSearchTag(tag.id) }),
-                h("span", { style: { flex: 1 } }, tag.label),
-                tag.source === "custom" ? h("span", { style: { ...S.small, color: C.warn } }, "自定义") : null,
+            ),
+            h("div", { className: "dsh-persona-tag-rail", style: { marginTop: 7 } },
+              DIMENSIONS.map(([id, label]) => {
+                const meta = metaFor(id);
+                return h("button", {
+                  key: id || "all",
+                  className: "dsh-persona-dim-chip",
+                  "data-on": tagDim === id ? "1" : "0",
+                  onClick: () => setTagDim(id),
+                  title: id ? `${label} · ${dimensionCounts[id]} 个` : "显示全部标签",
+                },
+                  id ? h("span", { style: { color: meta.color, fontWeight: 700 } }, meta.mark) : null,
+                  h("span", null, label),
+                  h("span", { style: { opacity: 0.62 } }, dimensionCounts[id] ?? 0),
+                );
+              }),
+            ),
+            h("div", { className: "dsh-persona-tag-tray" },
+              h("span", { style: { fontSize: 11, fontWeight: 600, color: selectedTags.length ? C.accent : C.faint } },
+                selectedTags.length ? `已选 ${selectedTags.length}` : "未选标签",
+              ),
+              selectedTags.length
+                ? selectedTagObjects.slice(0, 8).map((tag) => h("span", {
+                    key: tag.id,
+                    style: { ...S.chip(true), margin: 0, padding: "1px 6px" },
+                    onClick: () => addSearchTag(tag.id),
+                    title: "点击移除",
+                  }, `${tag.label} ×`))
+                : h("span", { style: S.small }, "点标签卡勾选；点右侧「⋯」看行为/写法"),
+              selectedTags.length > 8 ? h("span", { style: S.small }, `+${selectedTags.length - 8}`) : null,
+              h("span", { style: { flex: 1 } }),
+              h("button", {
+                style: { ...S.primary, padding: "4px 9px" },
+                disabled: busy || !selectedTags.length,
+                onClick: doSearch,
+              }, "找同类主角"),
+              selectedTags.length ? h("button", { style: { ...S.ghost, padding: "3px 7px" }, onClick: () => setSelectedTags([]) }, "清空") : null,
+            ),
+            h("div", { style: { ...S.row, justifyContent: "space-between", marginTop: 5 } },
+              h("span", { style: S.small },
+                `${filteredTags.length} 个可见${tagDim ? ` · ${DIMENSION_LABEL[tagDim]}` : ""}${tagQuery ? ` · 搜索「${tagQuery}」` : ""}`,
+              ),
+              h("div", { style: S.row },
                 h("button", {
-                  type: "button", style: { ...S.ghost, padding: "0 5px", fontSize: 10 },
-                  onClick: (event) => { event.preventDefault(); event.stopPropagation(); setTagDetail(tag); },
-                }, "详情"),
-              )),
-            )),
-            !groupedTags.length ? h("div", { style: S.card },
-              h("div", { style: S.small }, allTags.length ? "没有匹配的标签；可以换关键词或新建自定义标签。" : "标签没有加载出来（当前 0 个）。"),
-              !allTags.length ? h("button", { style: { ...S.primary, marginTop: 5 }, onClick: () => run(async () => { await refreshTags(); }) }, "重新加载标签") : null,
-            ) : null,
+                  style: { ...S.ghost, padding: "2px 7px", fontSize: 10.5 },
+                  onClick: () => setSelectedTags([...new Set([...selectedTags, ...filteredTags.map((tag) => tag.id)])]),
+                }, "全选当前"),
+                tagDim ? h("button", { style: { ...S.ghost, padding: "2px 7px", fontSize: 10.5 }, onClick: () => setTagDim("") }, "看全部") : null,
+              ),
+            ),
           ),
-          h("details", { style: { ...S.card, marginTop: 8 }, open: showCustomTag, onToggle: (e) => setShowCustomTag(e.currentTarget.open) },
-            h("summary", { style: { cursor: "pointer", color: C.accent } }, customTagForm.id ? "编辑自定义标签" : `＋ 新建自定义标签（已有 ${customTagCount} 个）`),
-            h("div", { style: S.row, marginTop: 4 },
+
+          showCustomTag ? h("div", { className: "dsh-persona-tag-section" },
+            h("div", { className: "dsh-persona-tag-section-head" },
+              h("span", { className: "dsh-persona-tag-section-mark", style: { background: C.accent } }, "＋"),
+              h("div", { className: "dsh-persona-tag-section-title" }, customTagForm.id ? "编辑自定义标签" : "新建自定义标签"),
+              h("button", { style: { ...S.ghost, padding: "1px 6px", fontSize: 10.5 }, onClick: () => setShowCustomTag(false) }, "收起"),
+            ),
+            h("div", { style: S.row },
               h("input", { style: { ...S.input, flex: 2 }, value: customTagForm.label, onChange: (e) => setCustomTagForm({ ...customTagForm, label: e.target.value }), placeholder: "标签名，如：嘴硬心软" }),
               h("select", { style: { ...S.input, flex: 1 }, value: customTagForm.dimension, onChange: (e) => setCustomTagForm({ ...customTagForm, dimension: e.target.value }) },
                 DIMENSIONS.filter(([id]) => id).map(([id, label]) => h("option", { key: id, value: id }, label))),
@@ -2371,14 +2468,26 @@ window.__ModuleLoader__.load({
             ),
             h("div", { style: S.label }, "易崩点（逗号/换行分隔）"),
             h("textarea", { style: { ...S.area, minHeight: 38 }, value: customTagForm.pitfalls, onChange: (e) => setCustomTagForm({ ...customTagForm, pitfalls: e.target.value }) }),
-            h("button", { style: { ...S.primary, marginTop: 5 }, disabled: busy, onClick: saveCustomTag }, "保存自定义标签"),
-          ),
-          tagDetail ? h("div", { style: { ...S.card, marginTop: 8 } },
-            h("div", { style: S.row }, h("strong", null, tagDetail.label), h("span", { style: S.chip(false) }, DIMENSION_LABEL[tagDetail.dimension] || tagDetail.dimension), tagDetail.source === "custom" ? h("span", { style: { ...S.chip(false), color: C.warn } }, "自定义") : null),
+            h("div", { style: { ...S.row, marginTop: 5 } },
+              h("button", { style: S.primary, disabled: busy, onClick: saveCustomTag }, "保存自定义标签"),
+              h("span", { style: S.small }, `已有 ${customTagCount} 个自定义标签`),
+            ),
+          ) : null,
+
+          tagDetail ? h("div", { id: "persona-tag-detail", className: "dsh-persona-tag-section" },
+            h("div", { className: "dsh-persona-tag-section-head" },
+              h("span", { className: "dsh-persona-tag-section-mark", style: { background: metaFor(tagDetail.dimension).color } }, metaFor(tagDetail.dimension).mark),
+              h("div", { className: "dsh-persona-tag-section-title" }, `${tagDetail.label} · ${DIMENSION_LABEL[tagDetail.dimension] || tagDetail.dimension}`),
+              tagDetail.source === "custom" ? h("span", { style: { ...S.small, color: C.warn } }, "自定义") : null,
+              h("button", { style: { ...S.ghost, padding: "1px 7px", fontSize: 11 }, onClick: () => setTagDetail(null) }, "关闭"),
+            ),
             h("div", { style: S.sub }, tagDetail.summary),
-            h("div", { style: S.label }, "行为标记"), h("div", null, (tagDetail.markers || []).map((item) => h("span", { key: item, style: S.chip(false) }, item))),
-            h("div", { style: S.label }, "写法提示"), h("ul", { style: { margin: "3px 0 3px 16px", padding: 0 } }, (tagDetail.craft || []).map((item) => h("li", { key: item }, item))),
-            h("div", { style: S.label }, "易崩点"), h("ul", { style: { margin: "3px 0 3px 16px", padding: 0 } }, (tagDetail.pitfalls || []).map((item) => h("li", { key: item }, item))),
+            h("div", { style: S.label }, "行为标记"),
+            h("div", null, (tagDetail.markers || []).map((item) => h("span", { key: item, style: S.chip(false) }, item))),
+            h("div", { style: S.label }, "写法提示"),
+            h("ul", { style: { margin: "3px 0 3px 16px", padding: 0 } }, (tagDetail.craft || []).map((item) => h("li", { key: item }, item))),
+            h("div", { style: S.label }, "易崩点"),
+            h("ul", { style: { margin: "3px 0 3px 16px", padding: 0 } }, (tagDetail.pitfalls || []).map((item) => h("li", { key: item }, item))),
             h("div", { style: { ...S.row, marginTop: 6 } },
               h("button", { style: selectedTags.includes(tagDetail.id) ? S.primary : S.ghost, onClick: () => addSearchTag(tagDetail.id) }, selectedTags.includes(tagDetail.id) ? "已勾选检索" : "勾选为检索标签"),
               cardDraft ? h("button", { style: S.ghost, onClick: () => toggleCardTag(tagDetail.id) }, "加入当前人物") : null,
@@ -2399,6 +2508,66 @@ window.__ModuleLoader__.load({
               }, "编辑") : null,
               tagDetail.source === "custom" ? h("button", { style: S.danger, onClick: () => deleteCustomTag(tagDetail) }, "删除自定义标签") : null,
             ),
+          ) : null,
+
+          groupedTags.map((group) => {
+            const meta = metaFor(group.id);
+            return h("div", { key: group.id, className: "dsh-persona-tag-section" },
+              h("div", { className: "dsh-persona-tag-section-head" },
+                h("span", { className: "dsh-persona-tag-section-mark", style: { background: meta.color } }, meta.mark),
+                h("div", { className: "dsh-persona-tag-section-title" },
+                  group.label,
+                  h("span", { className: "dsh-persona-tag-section-count" }, `${group.tags.length} 个`),
+                ),
+                h("button", {
+                  style: { ...S.ghost, padding: "1px 6px", fontSize: 10.5 },
+                  onClick: () => setSelectedTags((prev) => [...new Set([...prev, ...group.tags.map((tag) => tag.id)])]),
+                }, "全选本组"),
+              ),
+              h("div", { className: "dsh-persona-tag-grid" },
+                group.tags.map((tag) => {
+                  const on = selectedTags.includes(tag.id);
+                  return h("div", {
+                    key: tag.id,
+                    className: "dsh-persona-tag-card",
+                    "data-on": on ? "1" : "0",
+                    role: "checkbox",
+                    "aria-checked": on,
+                    "aria-label": `${tag.label}${on ? "，已选" : "，未选"}`,
+                    tabIndex: 0,
+                    title: tag.summary || tag.label,
+                    onClick: () => addSearchTag(tag.id),
+                    onKeyDown: (event) => {
+                      if (event.target !== event.currentTarget) return;
+                      if (event.key === " " || event.key === "Enter") {
+                        event.preventDefault();
+                        addSearchTag(tag.id);
+                      }
+                    },
+                  },
+                    h("span", { className: "dsh-persona-tag-check" }, on ? "✓" : ""),
+                    h("span", { className: "dsh-persona-tag-label" }, tag.label),
+                    tag.source === "custom" ? h("span", { style: { fontSize: 9.5, color: C.warn, opacity: 0.8 } }, "自") : null,
+                    h("button", {
+                      className: "dsh-persona-tag-detail",
+                      title: "查看标签详情",
+                      onClick: (event) => { event.preventDefault(); event.stopPropagation(); openTagDetail(tag); },
+                      onKeyDown: (event) => event.stopPropagation(),
+                    }, "⋯"),
+                  );
+                }),
+              ),
+            );
+          }),
+          !groupedTags.length ? h("div", { className: "dsh-persona-tag-section" },
+            h("div", { style: S.small }, allTags.length ? "没有匹配的标签；可以换关键词，或看全部。" : "标签没有加载出来（当前 0 个）。"),
+            h("div", { style: { ...S.row, marginTop: 5 } },
+              tagQuery || tagDim ? h("button", { style: S.primary, onClick: () => { setTagQuery(""); setTagDim(""); } }, "看全部标签") : null,
+              !allTags.length ? h("button", { style: S.primary, onClick: () => run(async () => { await refreshTags(); }) }, "重新加载标签") : null,
+            ),
+          ) : null,
+          !showCustomTag ? h("div", { style: { textAlign: "center", margin: "8px 0 2px" } },
+            h("button", { style: S.ghost, onClick: () => setShowCustomTag(true) }, `＋ 新建自定义标签（已有 ${customTagCount} 个）`),
           ) : null,
         );
       }
