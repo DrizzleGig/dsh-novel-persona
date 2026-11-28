@@ -1,0 +1,6 @@
+- insert:
+    - id: dsh-novel-persona
+      name: dsh-novel-persona
+      config: {}
+    - id: dsh-novel-persona-remote
+      name: dsh-novel-persona/remote

@@ -1,15 +1,78 @@
-﻿# dsh-novel-persona
+# dsh-novel-persona
 
-DSH 小说插件·人设：全书级硬约束（禁区、性格底线、说话禁忌），独立账本，可被 kit 一次性继承导入（0.0.0 占位，功能开发中）
+DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写法库**。
 
-> **0.0.0 占位版本**：仅用于在 npm 与 GitHub 上先行建包（插件市场要求建包满 24 小时后方可提交）。
-> 当前不提供任何功能；正式能力开发中。
+右栏五页：人物 / 标签 / 学习 / 约束 / 设置。可建人物卡、设主角/配角/反派等 9 类定位、浏览 **304 个内置标签 + 自定义标签并逐项勾选**、导入小说文件或文件夹、按标签或自由词检索同类主角小说、**打开浏览器搜索/回填结果/读取单页**、浅学“人设→写法”候选、生成写作简报、导出给 kit 的一次性快照。约束三档在 UI 中显示为**硬约束 / 强倾向 / 偏好**。
+
+> 只写 `.dsh-novel-persona/`；不写正文、不碰其他插件目录；默认不落整本原文，只存元数据/章节索引/短证据。
+
+## 0.1.1 重点
+
+- 标签页：11 维分组、**全部标签展开**、逐项 checkbox；全选本组/当前列表；搜索；自定义标签新建/编辑/删除。
+- 检索：不选标签也可输入检索词；标签勾选后检索；一键打开必应/百度/起点/晋江/番茄/知乎；浏览器结果回填；读取单个公开网页。
+- 约束：`hard/strong/soft` 在 UI 显示为 **硬约束 / 强倾向 / 偏好**；列表显示目标角色、启停、删除。
+- 人物卡标签：全量搜索 + checkbox，不再只显示前 40 个。
+- 顶栏可直接切换底色。
+
+## 0.1.2 新增：登录态浏览器抓取
+
+- 系统 Edge/Chrome + 独立持久化配置目录（`.dsh-novel-persona/browser/profile/`）。
+- 使用者点「登录窗口」自己登录；插件不保存账号/密码，只复用浏览器 cookie。
+- 「抓取搜索页」支持必应/百度/起点/晋江/番茄/知乎；「抓取此页」抓单个作品/章节/书评页。
+- 只做单页/单次搜索页，不自动翻页、不绕过验证码/付费墙；页面要求登录时返回 `needsLogin`。
+- 抓取结果自动填入“浏览器结果回填”，再生成可浅学来源。
+- 真实站点/登录实测按作者要求后置。
 
 ## 安装
 
 ```bash
 npm i dsh-novel-persona
 ```
+
+装好后在 DSH 右栏打开「人设」；首次打开会提示新建项目。
+
+## 数据边界
+
+```
+.dsh-novel-persona/
+  manifest.json / settings.json
+  projects/<projectId>/project.json
+  projects/<projectId>/cards/<cardId>.json
+  projects/<projectId>/constraints/<constraintId>.json
+  projects/<projectId>/relations/<relationId>.json
+  projects/<projectId>/craft/<patternId>.json
+  projects/<projectId>/evidence/<evidenceId>.json
+  projects/<projectId>/search/<searchRunId>.json
+  projects/<projectId>/jobs/<jobId>.json
+  projects/<projectId>/snapshots/<snapshotId>.json
+  library/works/<workId>/work.json
+  jobs/<jobId>.json
+  tags/custom.json
+  tag-packs/*.json
+  browser/profile/              # 登录态浏览器配置（cookie；不打包/不备份）
+  browser/session.json          # 端口/owner PID/代理端口（不含密码）
+```
+
+- 默认 `storeSourceSnapshot=false`：导入只留来源哈希、章节索引、短证据；要反复深学再在设置里打开“保留原文快照”。
+- 0.1.1 的联网检索走宿主 `ctx.web.search`；0.1.2 的登录态浏览器只抓**单页/单次搜索页**，不自动翻页、不绕过验证码/付费墙；抓取统一走本地受控代理，拒绝本机/内网地址。
+- 学习候选必须作者确认，才进 `persona_brief` 与快照。
+
+## 工具
+
+`persona_status / persona_list_projects / persona_create_project / persona_list_cards / persona_save_card / persona_save_constraint / persona_brief / persona_check / persona_import / persona_scan_folder / persona_start_folder_import / persona_discover / persona_add_manual_search / persona_fetch_url / persona_learn / persona_job_status / persona_cancel_job / persona_export_snapshot / persona_list_craft / persona_confirm_craft / persona_save_tag / persona_delete_tag / persona_browser_login / persona_browser_status / persona_browser_capture / persona_browser_search / persona_browser_stop`
+
+## 开发
+
+```bash
+npm test
+npm run check
+```
+
+- 方案：`docs/方案-persona-人设与最高约束-2026-11-29.md`
+- 0.1.2 浏览器抓取：`docs/persona-0.1.2-浏览器抓取与登录态-设计-2026-11-29.md`
+- 0.2 路线：`docs/persona-0.2-优化与拓展-2026-11-29.md`
+- 标签包：`data/tags/zh-core.json`（304 条，11 维）
+- 不 import 其他小说包；导入解析器改编自 `dsh-novel-character`（MIT，同工作区）。
 
 ## License
 

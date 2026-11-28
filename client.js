@@ -1,0 +1,2649 @@
+window.__ModuleLoader__.load({
+  id: "dsh-novel-persona",
+  factory(require) {
+    const React = require("react");
+    const h = React.createElement;
+
+    /* remote contract mirrors lib/remote-contract.js */
+    const scalar = (v) => ({
+      parse: (x) => { v(x); return x; },
+      safeParse: (x) => { try { v(x); return { success: true, data: x }; } catch (e) { return { success: false, error: e }; } },
+    });
+    const sid = scalar((v) => { if (typeof v !== "string" || !v) throw new Error("bad sessionId"); });
+    const obj = scalar((v) => { if (!v || typeof v !== "object" || Array.isArray(v)) throw new Error("bad options"); });
+    const res = scalar((v) => { if (!v || typeof v !== "object") throw new Error("bad result"); });
+    const codec = (t, s) => ({ mode: "strict", typeSymbol: t, create: () => s });
+    const param = (n, s) => ({ name: n, wire: n, source: "json", codec: codec(n, s) });
+    const invoke = (m, ps) => ({
+      id: `dsh-novel-persona#personaPanel/${m}`,
+      namespace: "personaPanel",
+      service: "personaPanel",
+      method: m,
+      invocation: { kind: "direct" },
+      parameters: [param("sessionId", sid), ...ps],
+      result: codec("PersonaResult", res),
+    });
+    const REMOTE = {
+      package: "dsh-novel-persona",
+      descriptors: [
+        invoke("status", []),
+        invoke("listProjects", []),
+        invoke("createProject", [param("options", obj)]),
+        invoke("updateProject", [param("options", obj)]),
+        invoke("deleteProject", [param("options", obj)]),
+        invoke("listCards", [param("options", obj)]),
+        invoke("getCard", [param("options", obj)]),
+        invoke("saveCard", [param("options", obj)]),
+        invoke("deleteCard", [param("options", obj)]),
+        invoke("listTags", [param("options", obj)]),
+        invoke("getTag", [param("options", obj)]),
+        invoke("saveTag", [param("options", obj)]),
+        invoke("deleteTag", [param("options", obj)]),
+        invoke("listConstraints", [param("options", obj)]),
+        invoke("saveConstraint", [param("options", obj)]),
+        invoke("deleteConstraint", [param("options", obj)]),
+        invoke("conflicts", [param("options", obj)]),
+        invoke("listCraft", [param("options", obj)]),
+        invoke("confirmCraft", [param("options", obj)]),
+        invoke("brief", [param("options", obj)]),
+        invoke("check", [param("options", obj)]),
+        invoke("exportSnapshot", [param("options", obj)]),
+        invoke("listSnapshots", [param("options", obj)]),
+        invoke("diffSnapshots", [param("options", obj)]),
+        invoke("importText", [param("options", obj)]),
+        invoke("importFile", [param("options", obj)]),
+        invoke("importPath", [param("options", obj)]),
+        invoke("scanFolder", [param("options", obj)]),
+        invoke("startFolderImport", [param("options", obj)]),
+        invoke("listWorks", []),
+        invoke("listSearches", [param("options", obj)]),
+        invoke("discover", [param("options", obj)]),
+        invoke("addManualSearch", [param("options", obj)]),
+        invoke("fetchUrl", [param("options", obj)]),
+        invoke("browserLogin", [param("options", obj)]),
+        invoke("browserStatus", []),
+        invoke("browserCapture", [param("options", obj)]),
+        invoke("browserSearch", [param("options", obj)]),
+        invoke("browserStop", []),
+        invoke("learn", [param("options", obj)]),
+        invoke("jobStatus", [param("options", obj)]),
+        invoke("cancelJob", [param("options", obj)]),
+        invoke("listJobs", [param("options", obj)]),
+        invoke("getSettings", []),
+        invoke("saveSettings", [param("options", obj)]),
+      ],
+    };
+
+    const VERSION = "0.1.2";
+    const BG_THEMES = [
+      { id: "auto", name: "跟随宿主", bg: "transparent" },
+      { id: "paper", name: "素纸", bg: "#f7f6f2" },
+      { id: "mint", name: "薄荷", bg: "#e8f3ec" },
+      { id: "sky", name: "天青", bg: "#e7f1f7" },
+      { id: "lavender", name: "薰衣草", bg: "#eeeaf7" },
+      { id: "peach", name: "蜜桃", bg: "#f9ece4" },
+      { id: "rose", name: "藕粉", bg: "#f8e9ee" },
+      { id: "sand", name: "沙金", bg: "#f6f0df" },
+      { id: "lemon", name: "柠檬", bg: "#f7f5dc" },
+      { id: "sage", name: "鼠尾草", bg: "#edf0e6" },
+      { id: "ice", name: "冰蓝", bg: "#e9f3f4" },
+      { id: "lilac", name: "丁香", bg: "#f1ebf4" },
+      { id: "coral", name: "珊瑚", bg: "#fbeae6" },
+      { id: "seafoam", name: "海沫", bg: "#e6f2ee" },
+      { id: "wheat", name: "麦田", bg: "#f7f1e2" },
+      { id: "cloud", name: "云白", bg: "#f2f3f4" },
+      { id: "blush", name: "胭脂", bg: "#fbe9e9" },
+      { id: "stone", name: "石灰", bg: "#eceeee" },
+      { id: "moss", name: "苔绿", bg: "#ebefe4" },
+      { id: "ocean", name: "海盐", bg: "#e8f0f2" },
+      { id: "plum", name: "梅子", bg: "#f3e9ef" },
+    ];
+
+    const ROLES = [
+      ["protagonist", "主角"], ["deuteragonist", "第二主角"], ["supporting", "配角"],
+      ["antagonist", "反派"], ["ally", "核心盟友"], ["mentor", "导师"],
+      ["functional", "功能型"], ["ensemble", "群像轮换"], ["custom", "自定义"],
+    ];
+    const DIMENSIONS = [
+      ["", "全部"], ["temperament", "气质底色"], ["moral", "道德坐标"], ["motivation", "核心驱动"],
+      ["action", "行为风格"], ["social", "社交姿态"], ["emotion", "情感依恋"], ["stress", "压力反应"],
+      ["flaw", "缺陷破绽"], ["speech", "说话方式"], ["arc", "成长弧光"], ["archetype", "主角原型"],
+    ];
+    const SCOPES = [["book", "本书铁律"], ["character", "角色底线"], ["relationship", "关系规则"], ["scene", "场景"]];
+    const KINDS = [["taboo", "禁区"], ["value", "价值底线"], ["speech", "说话禁忌"], ["motive", "核心动机"], ["knowledge", "知识边界"], ["behavior", "行为规则"], ["relationship", "关系规则"], ["custom", "自定义"]];
+    const STRENGTHS = [["hard", "硬约束"], ["strong", "强倾向"], ["soft", "偏好"]];
+    const STRENGTH_LABEL = Object.fromEntries(STRENGTHS);
+    const DIMENSION_LABEL = Object.fromEntries(DIMENSIONS.filter(([id]) => id));
+    const BROWSER_ENGINES = [
+      ["bing", "必应", "https://www.bing.com/search?q="],
+      ["baidu", "百度", "https://www.baidu.com/s?wd="],
+      ["qidian", "起点", "https://www.qidian.com/search?kw="],
+      ["jjwxc", "晋江", "https://www.jjwxc.net/search.php?kw="],
+      ["fanqie", "番茄", "https://fanqienovel.com/search?query="],
+      ["zhihu", "知乎", "https://www.zhihu.com/search?type=content&q="],
+    ];
+    // Compact local fallback (id/label/dimension). The Host remains the source of
+    // full tag details and custom tags; this only guarantees the browser can show
+    // and check all built-in tags if a stale Remote/empty response occurs.
+    const FALLBACK_TAGS = [
+ {
+  "id": "temperament.01",
+  "label": "冷静",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.02",
+  "label": "热血",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.03",
+  "label": "温和",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.04",
+  "label": "阴郁",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.05",
+  "label": "疯批",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.06",
+  "label": "疏离",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.07",
+  "label": "张扬",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.08",
+  "label": "克制",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.09",
+  "label": "慵懒",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.10",
+  "label": "锋利",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.11",
+  "label": "憨直",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.12",
+  "label": "狡黠",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.13",
+  "label": "端庄",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.14",
+  "label": "痞气",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.15",
+  "label": "清冷",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.16",
+  "label": "悲悯",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.17",
+  "label": "厌世",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.18",
+  "label": "天真",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.19",
+  "label": "沉稳",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.20",
+  "label": "跳脱",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.21",
+  "label": "偏执",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.22",
+  "label": "温吞",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.23",
+  "label": "凌厉",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.24",
+  "label": "散漫",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.25",
+  "label": "神秘",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.26",
+  "label": "质朴",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.27",
+  "label": "贵气",
+  "dimension": "temperament"
+ },
+ {
+  "id": "temperament.28",
+  "label": "野性",
+  "dimension": "temperament"
+ },
+ {
+  "id": "moral.01",
+  "label": "守序善良",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.02",
+  "label": "中立善良",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.03",
+  "label": "混乱善良",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.04",
+  "label": "守序中立",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.05",
+  "label": "绝对中立",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.06",
+  "label": "混乱中立",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.07",
+  "label": "守序邪恶",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.08",
+  "label": "中立邪恶",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.09",
+  "label": "混乱邪恶",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.10",
+  "label": "利他",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.11",
+  "label": "利己",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.12",
+  "label": "功利",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.13",
+  "label": "原则主义",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.14",
+  "label": "结果主义",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.15",
+  "label": "有仇必报",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.16",
+  "label": "以德报怨",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.17",
+  "label": "偏私",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.18",
+  "label": "大义灭亲",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.19",
+  "label": "道德洁癖",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.20",
+  "label": "灰色手段",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.21",
+  "label": "不伤无辜",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.22",
+  "label": "弱肉强食",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.23",
+  "label": "众生平等",
+  "dimension": "moral"
+ },
+ {
+  "id": "moral.24",
+  "label": "忠于承诺",
+  "dimension": "moral"
+ },
+ {
+  "id": "motivation.01",
+  "label": "复仇",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.02",
+  "label": "守护",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.03",
+  "label": "求生",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.04",
+  "label": "野心",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.05",
+  "label": "求知",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.06",
+  "label": "自由",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.07",
+  "label": "赎罪",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.08",
+  "label": "归属",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.09",
+  "label": "证明自己",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.10",
+  "label": "约定",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.11",
+  "label": "爱",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.12",
+  "label": "权力",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.13",
+  "label": "财富",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.14",
+  "label": "长生",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.15",
+  "label": "真相",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.16",
+  "label": "正义",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.17",
+  "label": "家族",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.18",
+  "label": "师门",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.19",
+  "label": "信仰",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.20",
+  "label": "执念",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.21",
+  "label": "好奇",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.22",
+  "label": "安全感",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.23",
+  "label": "被看见",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.24",
+  "label": "弥补遗憾",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.25",
+  "label": "打破规则",
+  "dimension": "motivation"
+ },
+ {
+  "id": "motivation.26",
+  "label": "回家",
+  "dimension": "motivation"
+ },
+ {
+  "id": "action.01",
+  "label": "谋定后动",
+  "dimension": "action"
+ },
+ {
+  "id": "action.02",
+  "label": "直觉冲动",
+  "dimension": "action"
+ },
+ {
+  "id": "action.03",
+  "label": "正面碾压",
+  "dimension": "action"
+ },
+ {
+  "id": "action.04",
+  "label": "借势布局",
+  "dimension": "action"
+ },
+ {
+  "id": "action.05",
+  "label": "示弱钓鱼",
+  "dimension": "action"
+ },
+ {
+  "id": "action.06",
+  "label": "极端执行",
+  "dimension": "action"
+ },
+ {
+  "id": "action.07",
+  "label": "谨慎试探",
+  "dimension": "action"
+ },
+ {
+  "id": "action.08",
+  "label": "先发制人",
+  "dimension": "action"
+ },
+ {
+  "id": "action.09",
+  "label": "后发制人",
+  "dimension": "action"
+ },
+ {
+  "id": "action.10",
+  "label": "以退为进",
+  "dimension": "action"
+ },
+ {
+  "id": "action.11",
+  "label": "斩草除根",
+  "dimension": "action"
+ },
+ {
+  "id": "action.12",
+  "label": "留有余地",
+  "dimension": "action"
+ },
+ {
+  "id": "action.13",
+  "label": "单打独斗",
+  "dimension": "action"
+ },
+ {
+  "id": "action.14",
+  "label": "借力打力",
+  "dimension": "action"
+ },
+ {
+  "id": "action.15",
+  "label": "规则内博弈",
+  "dimension": "action"
+ },
+ {
+  "id": "action.16",
+  "label": "掀桌",
+  "dimension": "action"
+ },
+ {
+  "id": "action.17",
+  "label": "隐忍",
+  "dimension": "action"
+ },
+ {
+  "id": "action.18",
+  "label": "爆发",
+  "dimension": "action"
+ },
+ {
+  "id": "action.19",
+  "label": "迂回",
+  "dimension": "action"
+ },
+ {
+  "id": "action.20",
+  "label": "直球",
+  "dimension": "action"
+ },
+ {
+  "id": "action.21",
+  "label": "精细",
+  "dimension": "action"
+ },
+ {
+  "id": "action.22",
+  "label": "粗放",
+  "dimension": "action"
+ },
+ {
+  "id": "action.23",
+  "label": "风险偏好",
+  "dimension": "action"
+ },
+ {
+  "id": "action.24",
+  "label": "风险厌恶",
+  "dimension": "action"
+ },
+ {
+  "id": "action.25",
+  "label": "计划控",
+  "dimension": "action"
+ },
+ {
+  "id": "action.26",
+  "label": "即兴",
+  "dimension": "action"
+ },
+ {
+  "id": "action.27",
+  "label": "拖延",
+  "dimension": "action"
+ },
+ {
+  "id": "action.28",
+  "label": "雷厉风行",
+  "dimension": "action"
+ },
+ {
+  "id": "action.29",
+  "label": "慢热",
+  "dimension": "action"
+ },
+ {
+  "id": "action.30",
+  "label": "反复横跳",
+  "dimension": "action"
+ },
+ {
+  "id": "social.01",
+  "label": "强势支配",
+  "dimension": "social"
+ },
+ {
+  "id": "social.02",
+  "label": "平等合作",
+  "dimension": "social"
+ },
+ {
+  "id": "social.03",
+  "label": "讨好回避",
+  "dimension": "social"
+ },
+ {
+  "id": "social.04",
+  "label": "毒舌",
+  "dimension": "social"
+ },
+ {
+  "id": "social.05",
+  "label": "寡言",
+  "dimension": "social"
+ },
+ {
+  "id": "social.06",
+  "label": "操控",
+  "dimension": "social"
+ },
+ {
+  "id": "social.07",
+  "label": "护短",
+  "dimension": "social"
+ },
+ {
+  "id": "social.08",
+  "label": "边界感强",
+  "dimension": "social"
+ },
+ {
+  "id": "social.09",
+  "label": "黏人",
+  "dimension": "social"
+ },
+ {
+  "id": "social.10",
+  "label": "疏离",
+  "dimension": "social"
+ },
+ {
+  "id": "social.11",
+  "label": "观察型",
+  "dimension": "social"
+ },
+ {
+  "id": "social.12",
+  "label": "自来熟",
+  "dimension": "social"
+ },
+ {
+  "id": "social.13",
+  "label": "礼貌疏远",
+  "dimension": "social"
+ },
+ {
+  "id": "social.14",
+  "label": "咄咄逼人",
+  "dimension": "social"
+ },
+ {
+  "id": "social.15",
+  "label": "以柔克刚",
+  "dimension": "social"
+ },
+ {
+  "id": "social.16",
+  "label": "仗义",
+  "dimension": "social"
+ },
+ {
+  "id": "social.17",
+  "label": "凉薄",
+  "dimension": "social"
+ },
+ {
+  "id": "social.18",
+  "label": "重情",
+  "dimension": "social"
+ },
+ {
+  "id": "social.19",
+  "label": "恩怨分明",
+  "dimension": "social"
+ },
+ {
+  "id": "social.20",
+  "label": "不记仇",
+  "dimension": "social"
+ },
+ {
+  "id": "social.21",
+  "label": "慕强",
+  "dimension": "social"
+ },
+ {
+  "id": "social.22",
+  "label": "怜弱",
+  "dimension": "social"
+ },
+ {
+  "id": "social.23",
+  "label": "社恐",
+  "dimension": "social"
+ },
+ {
+  "id": "social.24",
+  "label": "社牛",
+  "dimension": "social"
+ },
+ {
+  "id": "social.25",
+  "label": "领导者",
+  "dimension": "social"
+ },
+ {
+  "id": "social.26",
+  "label": "跟随者",
+  "dimension": "social"
+ },
+ {
+  "id": "social.27",
+  "label": "独狼",
+  "dimension": "social"
+ },
+ {
+  "id": "social.28",
+  "label": "黏合剂",
+  "dimension": "social"
+ },
+ {
+  "id": "emotion.01",
+  "label": "外放",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.02",
+  "label": "内敛",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.03",
+  "label": "口是心非",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.04",
+  "label": "回避型",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.05",
+  "label": "焦虑型",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.06",
+  "label": "安全型",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.07",
+  "label": "恐惧型",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.08",
+  "label": "慢热",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.09",
+  "label": "占有欲",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.10",
+  "label": "控制欲",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.11",
+  "label": "依赖",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.12",
+  "label": "独立",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.13",
+  "label": "多疑",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.14",
+  "label": "轻信",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.15",
+  "label": "深情",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.16",
+  "label": "薄情",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.17",
+  "label": "念旧",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.18",
+  "label": "向前看",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.19",
+  "label": "容易心软",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.20",
+  "label": "铁石心肠",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.21",
+  "label": "浪漫",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.22",
+  "label": "务实",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.23",
+  "label": "害羞",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.24",
+  "label": "坦荡",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.25",
+  "label": "压抑",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.26",
+  "label": "爆发型",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.27",
+  "label": "补偿型",
+  "dimension": "emotion"
+ },
+ {
+  "id": "emotion.28",
+  "label": "救赎型",
+  "dimension": "emotion"
+ },
+ {
+  "id": "stress.01",
+  "label": "战斗",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.02",
+  "label": "逃跑",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.03",
+  "label": "冻结",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.04",
+  "label": "讨好",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.05",
+  "label": "理性拆解",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.06",
+  "label": "自毁",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.07",
+  "label": "迁怒",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.08",
+  "label": "孤立",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.09",
+  "label": "寻求支持",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.10",
+  "label": "硬扛",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.11",
+  "label": "崩溃",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.12",
+  "label": "麻木",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.13",
+  "label": "暴怒",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.14",
+  "label": "冷处理",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.15",
+  "label": "过度计划",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.16",
+  "label": "冒险",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.17",
+  "label": "弃子",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.18",
+  "label": "保护他人",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.19",
+  "label": "说谎",
+  "dimension": "stress"
+ },
+ {
+  "id": "stress.20",
+  "label": "坦白",
+  "dimension": "stress"
+ },
+ {
+  "id": "flaw.01",
+  "label": "傲慢",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.02",
+  "label": "多疑",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.03",
+  "label": "心软",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.04",
+  "label": "执念",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.05",
+  "label": "自卑",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.06",
+  "label": "控制欲",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.07",
+  "label": "逃避",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.08",
+  "label": "冲动",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.09",
+  "label": "轻信",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.10",
+  "label": "道德洁癖",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.11",
+  "label": "优柔寡断",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.12",
+  "label": "刚愎自用",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.13",
+  "label": "记仇",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.14",
+  "label": "嗜杀",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.15",
+  "label": "贪财",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.16",
+  "label": "好色",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.17",
+  "label": "酗酒",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.18",
+  "label": "赌性",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.19",
+  "label": "虚荣",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.20",
+  "label": "嫉妒",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.21",
+  "label": "冷漠",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.22",
+  "label": "讨好",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.23",
+  "label": "自毁",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.24",
+  "label": "嘴硬",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.25",
+  "label": "路痴",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.26",
+  "label": "社恐",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.27",
+  "label": "迟钝",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.28",
+  "label": "过度保护",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.29",
+  "label": "不信任",
+  "dimension": "flaw"
+ },
+ {
+  "id": "flaw.30",
+  "label": "无安全感",
+  "dimension": "flaw"
+ },
+ {
+  "id": "speech.01",
+  "label": "短句",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.02",
+  "label": "长句",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.03",
+  "label": "文言",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.04",
+  "label": "口语",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.05",
+  "label": "毒舌",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.06",
+  "label": "敬语",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.07",
+  "label": "命令式",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.08",
+  "label": "反问",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.09",
+  "label": "沉默",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.10",
+  "label": "口癖",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.11",
+  "label": "称呼习惯",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.12",
+  "label": "少用形容词",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.13",
+  "label": "爱用比喻",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.14",
+  "label": "爱掉书袋",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.15",
+  "label": "直白",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.16",
+  "label": "委婉",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.17",
+  "label": "阴阳怪气",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.18",
+  "label": "温柔",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.19",
+  "label": "冷硬",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.20",
+  "label": "语速快",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.21",
+  "label": "语速慢",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.22",
+  "label": "结巴",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.23",
+  "label": "自言自语",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.24",
+  "label": "爱打断",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.25",
+  "label": "不爱解释",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.26",
+  "label": "爱说教",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.27",
+  "label": "爱开玩笑",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.28",
+  "label": "不会撒谎",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.29",
+  "label": "撒谎不眨眼",
+  "dimension": "speech"
+ },
+ {
+  "id": "speech.30",
+  "label": "爱用典故",
+  "dimension": "speech"
+ },
+ {
+  "id": "arc.01",
+  "label": "冷漠→守护",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.02",
+  "label": "天真→清醒",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.03",
+  "label": "懦弱→担当",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.04",
+  "label": "复仇→放下",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.05",
+  "label": "利己→利他",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.06",
+  "label": "守序→质疑",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.07",
+  "label": "混乱→建立",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.08",
+  "label": "自卑→自信",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.09",
+  "label": "傲慢→谦卑",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.10",
+  "label": "依赖→独立",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.11",
+  "label": "逃避→面对",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.12",
+  "label": "仇恨→理解",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.13",
+  "label": "工具人→自我",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.14",
+  "label": "理想→现实",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.15",
+  "label": "现实→理想",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.16",
+  "label": "孤独→连接",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.17",
+  "label": "暴戾→克制",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.18",
+  "label": "克制→爆发",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.19",
+  "label": "迷茫→信念",
+  "dimension": "arc"
+ },
+ {
+  "id": "arc.20",
+  "label": "信念→崩塌",
+  "dimension": "arc"
+ },
+ {
+  "id": "archetype.01",
+  "label": "废柴逆袭",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.02",
+  "label": "天才流",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.03",
+  "label": "重生",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.04",
+  "label": "穿越",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.05",
+  "label": "系统",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.06",
+  "label": "马甲",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.07",
+  "label": "团宠",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.08",
+  "label": "美强惨",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.09",
+  "label": "病娇",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.10",
+  "label": "忠犬",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.11",
+  "label": "白月光",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.12",
+  "label": "朱砂痣",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.13",
+  "label": "黑月光",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.14",
+  "label": "疯批美人",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.15",
+  "label": "高岭之花",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.16",
+  "label": "狐狸精",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.17",
+  "label": "绿茶",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.18",
+  "label": "白莲花",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.19",
+  "label": "圣母",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.20",
+  "label": "圣父",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.21",
+  "label": "龙傲天",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.22",
+  "label": "玛丽苏",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.23",
+  "label": "万人迷",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.24",
+  "label": "扫把星",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.25",
+  "label": "天选之子",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.26",
+  "label": "反派BOSS",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.27",
+  "label": "幕后黑手",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.28",
+  "label": "扮猪吃虎",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.29",
+  "label": "大器晚成",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.30",
+  "label": "少年感",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.31",
+  "label": "爹系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.32",
+  "label": "妈系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.33",
+  "label": "姐系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.34",
+  "label": "妹系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.35",
+  "label": "犬系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.36",
+  "label": "猫系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.37",
+  "label": "狼系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.38",
+  "label": "狐系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.39",
+  "label": "蛇系",
+  "dimension": "archetype"
+ },
+ {
+  "id": "archetype.40",
+  "label": "病弱",
+  "dimension": "archetype"
+ }
+];
+
+    const C = {
+      ink: "var(--dsw-alias-label-primary,#262b27)",
+      muted: "var(--dsw-alias-label-secondary,#6b716a)",
+      faint: "var(--dsw-alias-label-tertiary,#8d928b)",
+      line: "var(--dsw-alias-border-l1,#e5e4de)",
+      line2: "var(--dsw-alias-border-l2,#d2d0c8)",
+      card: "var(--dsw-alias-bg-l1,#ffffff)",
+      soft: "var(--dsw-alias-bg-l2,#f1efe9)",
+      accent: "var(--dsw-alias-brand-primary,#3f6b55)",
+      accentSoft: "var(--dsw-alias-bg-accent,rgba(63,107,85,.10))",
+      danger: "var(--dsw-alias-state-danger,#a33d3d)",
+      ok: "var(--dsw-alias-state-success,#3f6b55)",
+      warn: "var(--dsw-alias-state-warning,#a2653b)",
+      sans: '"Microsoft YaHei","PingFang SC",system-ui,sans-serif',
+      mono: '"Cascadia Mono",Consolas,monospace',
+    };
+
+    const S = {
+      root: { height: "100%", overflow: "auto", padding: 10, borderRadius: 10, color: C.ink, fontFamily: C.sans, fontSize: 12, boxSizing: "border-box" },
+      row: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" },
+      card: { border: `1px solid ${C.line}`, background: C.card, borderRadius: 10, padding: 8, marginBottom: 8 },
+      title: { margin: 0, fontSize: 15, letterSpacing: 0.4 },
+      sub: { color: C.muted, fontSize: 11, margin: "2px 0 8px" },
+      input: { flex: 1, minWidth: 60, border: `1px solid ${C.line}`, background: C.card, color: C.ink, borderRadius: 7, padding: "5px 7px", fontSize: 12, fontFamily: C.sans, outline: "none" },
+      area: { width: "100%", boxSizing: "border-box", border: `1px solid ${C.line}`, background: C.card, color: C.ink, borderRadius: 7, padding: "6px 7px", fontSize: 12, minHeight: 54, resize: "vertical", fontFamily: C.sans, outline: "none" },
+      primary: { border: 0, background: C.accent, color: "#fff", borderRadius: 7, padding: "5px 10px", fontSize: 12, cursor: "pointer", fontFamily: C.sans },
+      ghost: { border: `1px solid ${C.line}`, background: C.card, color: C.ink, borderRadius: 7, padding: "4px 8px", fontSize: 11.5, cursor: "pointer", fontFamily: C.sans },
+      danger: { border: `1px solid ${C.line}`, background: C.card, color: C.danger, borderRadius: 7, padding: "4px 8px", fontSize: 11.5, cursor: "pointer", fontFamily: C.sans },
+      chip: (on) => ({ display: "inline-block", border: `1px solid ${on ? C.accent : C.line}`, background: on ? C.accentSoft : C.card, color: on ? C.accent : C.ink, borderRadius: 999, padding: "2px 7px", fontSize: 11, cursor: "pointer", margin: "2px 3px 2px 0" }),
+      tab: (on) => ({ flex: 1, border: `1px solid ${on ? C.accent : C.line}`, background: on ? C.accentSoft : C.card, color: on ? C.accent : C.ink, borderRadius: 7, padding: "4px 2px", fontSize: 11.5, cursor: "pointer", fontFamily: C.sans }),
+      label: { color: C.muted, fontSize: 11, margin: "5px 0 2px" },
+      checkRow: { display: "flex", alignItems: "center", gap: 4, padding: "2px 0", fontSize: 11.5, cursor: "pointer" },
+      section: { borderTop: `1px solid ${C.line}`, marginTop: 6, paddingTop: 5 },
+      sectionTitle: { display: "flex", alignItems: "center", gap: 5, color: C.muted, fontSize: 11, fontWeight: 600, marginBottom: 3 },
+      pre: { whiteSpace: "pre-wrap", wordBreak: "break-word", background: C.soft, border: `1px solid ${C.line}`, borderRadius: 8, padding: 8, fontSize: 11.5, lineHeight: 1.55, maxHeight: 260, overflow: "auto", margin: "6px 0" },
+      small: { color: C.faint, fontSize: 10.5 },
+      error: { border: `1px solid ${C.danger}`, background: C.card, color: C.danger, borderRadius: 8, padding: 7, marginBottom: 8 },
+      notice: { border: `1px solid ${C.ok}`, background: C.card, color: C.ok, borderRadius: 8, padding: 7, marginBottom: 8 },
+    };
+
+    function unwrap(value) {
+      if (value && value.ok === false) throw new Error(value.message || value.error || "调用失败");
+      return value;
+    }
+
+    function toBase64(bytes) {
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      return btoa(binary);
+    }
+
+    function readFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(reader.error || new Error("读文件失败"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function Panel({ sessionId, remote }) {
+      const [phase, setPhase] = React.useState("loading");
+      const [error, setError] = React.useState("");
+      const [notice, setNotice] = React.useState("");
+      const [busy, setBusy] = React.useState(false);
+      const [data, setData] = React.useState(null);
+      const [allTags, setAllTags] = React.useState([]);
+      const [tagsDegraded, setTagsDegraded] = React.useState(false);
+      const [projectId, setProjectId] = React.useState("");
+      const [cards, setCards] = React.useState([]);
+      const [constraints, setConstraints] = React.useState([]);
+      const [craft, setCraft] = React.useState([]);
+      const [works, setWorks] = React.useState([]);
+      const [tab, setTab] = React.useState("people");
+      const [selectedCardId, setSelectedCardId] = React.useState("");
+      const [cardDraft, setCardDraft] = React.useState(null);
+      const [tagQuery, setTagQuery] = React.useState("");
+      const [tagDim, setTagDim] = React.useState("");
+      const [tagDetail, setTagDetail] = React.useState(null);
+      const [selectedTags, setSelectedTags] = React.useState([]);
+      const [cardTagQuery, setCardTagQuery] = React.useState("");
+      const [showCustomTag, setShowCustomTag] = React.useState(false);
+      const [customTagForm, setCustomTagForm] = React.useState({ id: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
+      const [manualText, setManualText] = React.useState("");
+      const [manualUrl, setManualUrl] = React.useState("");
+      const [browserEngine, setBrowserEngine] = React.useState("bing");
+      const [browserSession, setBrowserSession] = React.useState(null);
+      const [searchQuery, setSearchQuery] = React.useState("");
+      const [searchResults, setSearchResults] = React.useState([]);
+      const [searchId, setSearchId] = React.useState("");
+      const [importTitle, setImportTitle] = React.useState("");
+      const [importText, setImportText] = React.useState("");
+      const [importPath, setImportPath] = React.useState("");
+      const [importKind, setImportKind] = React.useState("reference");
+      const [folderPlan, setFolderPlan] = React.useState(null);
+      const [job, setJob] = React.useState(null);
+      const [brief, setBrief] = React.useState(null);
+      const [constraintDraft, setConstraintDraft] = React.useState({ scope: "character", kind: "taboo", strength: "hard", statement: "", targetId: "" });
+      const [conflicts, setConflicts] = React.useState([]);
+      const [snapshot, setSnapshot] = React.useState(null);
+      const [settings, setSettings] = React.useState(null);
+      const [bgId, setBgId] = React.useState(() => {
+        try { return localStorage.getItem("dsh-novel-persona-bg") || "auto"; } catch { return "auto"; }
+      });
+      const projectIdRef = React.useRef("");
+      const loadSeqRef = React.useRef(0);
+      const draftBaseRevisionRef = React.useRef(null);
+      const cardOpSeqRef = React.useRef(0);
+      const theme = BG_THEMES.find((item) => item.id === bgId) || BG_THEMES[0];
+
+      React.useEffect(() => {
+        try { localStorage.setItem("dsh-novel-persona-bg", bgId); } catch { /* ignore */ }
+      }, [bgId]);
+
+      const flash = (message) => { setNotice(message); setTimeout(() => setNotice(""), 2600); };
+
+      const run = async (fn, success = "") => {
+        setBusy(true);
+        setError("");
+        try {
+          const value = await fn();
+          if (success) flash(success);
+          return value;
+        } catch (e) {
+          setError(String(e?.message ?? e));
+          return null;
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const loadProject = async (pid, seq = ++loadSeqRef.current) => {
+        if (!pid) {
+          setCards([]); setConstraints([]); setCraft([]);
+          return;
+        }
+        const [cardsValue, constraintsValue, craftValue] = await Promise.all([
+          remote.listCards(sessionId, { projectId: pid }),
+          remote.listConstraints(sessionId, { projectId: pid }),
+          remote.listCraft(sessionId, { projectId: pid }),
+        ]);
+        if (seq !== loadSeqRef.current || projectIdRef.current !== pid) return;
+        setCards(unwrap(cardsValue).cards || []);
+        setConstraints(unwrap(constraintsValue).constraints || []);
+        setCraft(unwrap(craftValue).craft || []);
+      };
+
+      const refreshTags = async () => {
+        try {
+          const tagsValue = unwrap(await remote.listTags(sessionId, {}));
+          const tags = Array.isArray(tagsValue?.tags) ? tagsValue.tags : [];
+          if (tags.length) {
+            setAllTags(tags);
+            setTagsDegraded(false);
+            return tags;
+          }
+          setAllTags(FALLBACK_TAGS);
+          setTagsDegraded(true);
+          setError("宿主标签服务返回为空；已显示 304 个内置标签兜底。请点「重新加载标签」，或重载插件后再试。");
+          return FALLBACK_TAGS;
+        } catch (error) {
+          setAllTags(FALLBACK_TAGS);
+          setTagsDegraded(true);
+          setError(`标签读取失败：${error?.message ?? error}；已显示 304 个内置标签兜底。`);
+          return FALLBACK_TAGS;
+        }
+      };
+
+      const refresh = async (pid = projectId) => {
+        const seq = ++loadSeqRef.current;
+        cardOpSeqRef.current += 1;
+        setPhase("loading");
+        const status = unwrap(await remote.status(sessionId));
+        if (seq !== loadSeqRef.current) return;
+        setData(status);
+        setWorks(status.works || []);
+        setSettings(status.settings || null);
+        const nextPid = pid || status.project?.projectId || "";
+        projectIdRef.current = nextPid;
+        setProjectId(nextPid);
+        await loadProject(nextPid, seq);
+        if (seq !== loadSeqRef.current) return;
+        await refreshTags();
+        if (seq !== loadSeqRef.current) return;
+        setPhase("ready");
+      };
+
+      React.useEffect(() => {
+        refresh().catch((e) => { setError(String(e?.message ?? e)); setPhase("error"); });
+      }, []);
+
+      React.useEffect(() => {
+        if (!job?.jobId || ["succeeded", "failed", "canceled"].includes(job.status)) return undefined;
+        let alive = true;
+        const timer = setInterval(async () => {
+          try {
+            const value = unwrap(await remote.jobStatus(sessionId, { jobId: job.jobId }));
+            if (!alive) return;
+            setJob(value.job);
+            if (value.job?.status === "succeeded") {
+              await loadProject(projectId);
+              flash("任务完成");
+            }
+          } catch (e) {
+            if (alive) setError(String(e?.message ?? e));
+          }
+        }, 1000);
+        return () => { alive = false; clearInterval(timer); };
+      }, [job?.jobId, job?.status, projectId]);
+
+      if (phase === "loading") return h("div", { style: S.root }, "加载人设…");
+      if (phase === "error") return h("div", { style: S.root }, h("div", { style: S.card }, error || "加载失败"), h("button", { style: S.primary, onClick: () => refresh().catch(() => undefined) }, "重试"));
+
+      const currentCard = cards.find((card) => card.personaId === selectedCardId) || null;
+      const filteredTags = allTags.filter((tag) => {
+        if (tagDim && tag.dimension !== tagDim) return false;
+        const q = tagQuery.trim().toLowerCase();
+        if (!q) return true;
+        return [tag.label, tag.summary, ...(tag.aliases || [])].join(" ").toLowerCase().includes(q);
+      });
+      const groupedTags = DIMENSIONS.filter(([id]) => id).map(([id, label]) => ({
+        id,
+        label,
+        tags: filteredTags.filter((tag) => tag.dimension === id),
+      })).filter((group) => group.tags.length);
+      const customTagCount = allTags.filter((tag) => tag.source === "custom").length;
+
+      const selectCard = (card) => {
+        cardOpSeqRef.current += 1;
+        setSelectedCardId(card.personaId);
+        setCardDraft(JSON.parse(JSON.stringify(card)));
+        draftBaseRevisionRef.current = card.revision;
+      };
+
+      const createCard = () => run(async () => {
+        if (!projectId) throw new Error("先新建/选择项目。");
+        const pid = projectId;
+        const op = ++cardOpSeqRef.current;
+        const value = unwrap(await remote.saveCard(sessionId, {
+          projectId: pid,
+          card: { name: "新人物", role: "protagonist", status: "draft" },
+        }));
+        if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
+        await loadProject(pid);
+        if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
+        setSelectedCardId(value.card.personaId);
+        setCardDraft(value.card);
+        draftBaseRevisionRef.current = value.card.revision;
+        return value;
+      }, "已新建人物卡");
+
+      const saveCard = () => run(async () => {
+        if (!cardDraft) return null;
+        if (cardDraft.projectId && cardDraft.projectId !== projectId) {
+          throw new Error("当前草稿属于另一个项目；请先重新打开本项目的人物卡。");
+        }
+        if (cardDraft.personaId && draftBaseRevisionRef.current == null) {
+          throw new Error("当前人物卡没有编辑基线；请重新点选人物卡后再保存。");
+        }
+        const pid = projectId;
+        const op = ++cardOpSeqRef.current;
+        const value = unwrap(await remote.saveCard(sessionId, {
+          projectId: pid,
+          card: cardDraft,
+          expectedRevision: draftBaseRevisionRef.current ?? undefined,
+        }));
+        if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
+        await loadProject(pid);
+        if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
+        setCardDraft(value.card);
+        draftBaseRevisionRef.current = value.card.revision;
+        return value;
+      }, "人物卡已保存");
+
+      const deleteCard = () => {
+        if (!currentCard) return;
+        if (!window.confirm(`删除「${currentCard.name}」？`)) return;
+        run(async () => {
+          const pid = projectId;
+          const op = ++cardOpSeqRef.current;
+          unwrap(await remote.deleteCard(sessionId, { projectId: pid, personaId: currentCard.personaId }));
+          if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return;
+          setSelectedCardId(""); setCardDraft(null);
+          draftBaseRevisionRef.current = null;
+          await loadProject(pid);
+        }, "已删除");
+      };
+
+      const toggleCardTag = (tagId) => {
+        if (!cardDraft) return;
+        const tags = new Set(cardDraft.tags || []);
+        if (tags.has(tagId)) tags.delete(tagId); else tags.add(tagId);
+        setCardDraft({ ...cardDraft, tags: [...tags] });
+      };
+
+      const saveCustomTag = () => run(async () => {
+        const label = customTagForm.label.trim();
+        if (!label) throw new Error("自定义标签需要一个名字。");
+        const split = (value) => String(value || "").split(/[\n,，]/).map((item) => item.trim()).filter(Boolean);
+        const value = unwrap(await remote.saveTag(sessionId, {
+          ...(customTagForm.id ? { id: customTagForm.id } : {}),
+          label,
+          dimension: customTagForm.dimension,
+          summary: customTagForm.summary.trim(),
+          markers: split(customTagForm.markers),
+          craft: split(customTagForm.craft),
+          pitfalls: split(customTagForm.pitfalls),
+        }));
+        await refreshTags();
+        setCustomTagForm({ id: "", label: "", dimension: customTagForm.dimension, summary: "", markers: "", craft: "", pitfalls: "" });
+        setShowCustomTag(false);
+        return value;
+      }, "自定义标签已保存");
+
+      const deleteCustomTag = (tag) => {
+        if (!tag) return;
+        if (!window.confirm(`删除自定义标签「${tag.label}」？所有人物卡上的该标签也会移除。`)) return;
+        run(async () => {
+          const pid = projectId;
+          unwrap(await remote.deleteTag(sessionId, { tagId: tag.id }));
+          if (projectIdRef.current !== pid) return;
+          await refreshTags();
+          await loadProject(pid);
+          if (projectIdRef.current !== pid) return;
+          if (tagDetail?.id === tag.id) setTagDetail(null);
+          setSelectedTags((prev) => prev.filter((id) => id !== tag.id));
+          setCardDraft((draft) => draft && (draft.tags || []).includes(tag.id)
+            ? { ...draft, tags: draft.tags.filter((id) => id !== tag.id) }
+            : draft);
+        }, "自定义标签已删除");
+      };
+
+      const browserQuery = () => [
+        ...selectedTags.map((id) => allTags.find((tag) => tag.id === id)?.label || ""),
+        searchQuery.trim(),
+      ].filter(Boolean).join(" ");
+
+      const openBrowserSearch = (engine) => {
+        const [id, name, base] = engine;
+        const query = browserQuery();
+        if (!query) { setError("先勾选标签或输入检索词。"); return; }
+        const url = `${base}${encodeURIComponent(query)}`;
+        try {
+          window.open(url, "_blank", "noopener,noreferrer");
+          flash(`已在浏览器打开${name}搜索：${query}`);
+        } catch (e) {
+          setError(`打开浏览器失败：${e?.message ?? e}；可直接复制：${url}`);
+        }
+      };
+
+      const doManualSearch = () => run(async () => {
+        if (!projectId) throw new Error("先选择项目。");
+        if (!manualText.trim()) throw new Error("先把浏览器里的结果粘进来（标题 | URL | 摘要）。");
+        const value = unwrap(await remote.addManualSearch(sessionId, {
+          projectId,
+          tags: selectedTags,
+          query: browserQuery(),
+          text: manualText,
+        }));
+        setSearchId(value.search.searchId);
+        setSearchResults(value.search.sources || []);
+        setManualText("");
+        setTab("learn");
+        return value;
+      }, "已回填浏览器来源；可浅学");
+
+      const doFetchUrl = () => run(async () => {
+        if (!manualUrl.trim()) throw new Error("先填一个公开网页 URL。");
+        const page = unwrap(await remote.fetchUrl(sessionId, { url: manualUrl.trim() }));
+        setManualText((prev) => `${prev ? `${prev}\n` : ""}${page.title} | ${page.url} | ${page.snippet}`);
+        setManualUrl("");
+        return page;
+      }, "已读取此页；再点「回填来源」");
+
+      const doBrowserLogin = () => run(async () => {
+        const value = unwrap(await remote.browserLogin(sessionId, { url: manualUrl.trim() || "https://www.qidian.com" }));
+        setBrowserSession(value);
+        return value;
+      }, "登录浏览器已打开；请在弹出的窗口里登录，登录后可直接抓取");
+
+      const doBrowserStatus = () => run(async () => {
+        const value = unwrap(await remote.browserStatus(sessionId));
+        setBrowserSession(value.session);
+        return value;
+      });
+
+      const doBrowserCapture = () => run(async () => {
+        if (!manualUrl.trim()) throw new Error("先填要抓取的 URL。");
+        const page = unwrap(await remote.browserCapture(sessionId, { url: manualUrl.trim(), waitMs: 1800 }));
+        if (page.needsLogin) throw new Error("页面要求登录/验证码：请先用「登录窗口」登录或手动处理验证码，再抓取；本次未写入来源。");
+        setManualText((prev) => `${prev ? `${prev}\n` : ""}${page.title} | ${page.url} | ${page.snippet}`);
+        setManualUrl("");
+        return page;
+      }, "已抓取此页；再点「回填来源」");
+
+      const doBrowserSearch = () => run(async () => {
+        const query = searchQuery.trim() || browserQuery();
+        if (!query) throw new Error("先输入检索词或勾选标签。");
+        const pid = projectId;
+        const value = unwrap(await remote.browserSearch(sessionId, {
+          projectId: pid,
+          tags: selectedTags,
+          engine: browserEngine,
+          query,
+          waitMs: 2200,
+        }));
+        if (projectIdRef.current !== pid) return value;
+        if (value.page?.needsLogin || value.needsLogin) {
+          throw new Error("搜索页要求登录/验证码：请先用「登录窗口」登录或手动处理验证码；本次未写入来源。");
+        }
+        if (value.search) {
+          setSearchId(value.search.searchId);
+          setSearchResults(value.search.sources || []);
+        } else {
+          setSearchId("");
+          setSearchResults(value.sources || []);
+        }
+        setBrowserSession(value.page?.session || browserSession);
+        return value;
+      }, "浏览器搜索页已抓取；来源已填入下方");
+
+      const doBrowserStop = () => run(async () => {
+        unwrap(await remote.browserStop(sessionId));
+        setBrowserSession(null);
+      }, "登录浏览器已关闭");
+
+      const doSearch = () => run(async () => {
+        if (!projectId) throw new Error("先选择项目。");
+        if (!selectedTags.length && !searchQuery.trim()) throw new Error("先勾选标签，或输入检索词。");
+        const pid = projectId;
+        const value = unwrap(await remote.discover(sessionId, {
+          projectId: pid,
+          tags: selectedTags,
+          query: searchQuery.trim(),
+          maxResults: 8,
+        }));
+        if (projectIdRef.current !== pid) return value;
+        setSearchId(value.search.searchId);
+        setSearchResults(value.search.sources || []);
+        setTab("learn");
+        return value;
+      }, "检索完成；可浅学");
+      const createProject = () => {
+        const title = window.prompt("书名/项目名：", "未命名作品");
+        if (!title) return;
+        run(async () => {
+          const value = unwrap(await remote.createProject(sessionId, { title }));
+          await refresh(value.project.projectId);
+        }, "项目已创建");
+      };
+
+      const switchProject = (id) => {
+        projectIdRef.current = id;
+        cardOpSeqRef.current += 1;
+        setProjectId(id);
+        setSelectedCardId(""); setCardDraft(null);
+        draftBaseRevisionRef.current = null;
+        run(async () => { await loadProject(id); });
+      };
+
+      const doLearn = () => run(async () => {
+        if (!projectId) throw new Error("先选择项目。");
+        if (!searchId) throw new Error("先检索一次。");
+        if (!selectedTags.length) throw new Error("浅学需要至少一个标签：先到「标签」页勾选。");
+        const value = unwrap(await remote.learn(sessionId, { projectId, searchId, tags: selectedTags }));
+        setJob({ jobId: value.jobId, status: "queued", progress: 0 });
+        return value;
+      }, "已开始浅学任务");
+
+      const confirmCraft = (pattern, status) => run(async () => {
+        unwrap(await remote.confirmCraft(sessionId, { projectId, patternId: pattern.patternId, status }));
+        await loadProject(projectId);
+      }, status === "confirmed" ? "已确认" : "已拒绝");
+
+      const doImportText = () => run(async () => {
+        if (!importText.trim()) throw new Error("先粘贴正文或选文件。");
+        const value = unwrap(await remote.importText(sessionId, {
+          projectId,
+          kind: importKind,
+          title: importTitle.trim() || "未命名作品",
+          text: importText,
+        }));
+        setImportText(""); setImportTitle("");
+        await refresh();
+        return value;
+      }, "导入完成");
+
+      const doImportFile = async (file) => {
+        if (!file) return;
+        const dataUrl = await readFile(file);
+        await run(async () => {
+          const value = unwrap(await remote.importFile(sessionId, {
+            projectId,
+            kind: importKind,
+            title: importTitle.trim() || file.name.replace(/\.[^.]+$/, ""),
+            fileName: file.name,
+            dataBase64: String(dataUrl).replace(/^data:[^;]+;base64,/, ""),
+          }));
+          await refresh();
+          return value;
+        }, "文件导入完成");
+      };
+
+      const doImportPath = () => run(async () => {
+        if (!importPath.trim()) throw new Error("先填本机路径。");
+        const value = unwrap(await remote.importPath(sessionId, {
+          projectId, kind: importKind, path: importPath.trim(), title: importTitle.trim(),
+        }));
+        setImportPath("");
+        await refresh();
+        return value;
+      }, "路径导入完成");
+
+      const doScanFolder = () => run(async () => {
+        if (!importPath.trim()) throw new Error("先填文件夹路径。");
+        const value = unwrap(await remote.scanFolder(sessionId, { path: importPath.trim(), recursive: true, maxFiles: 200 }));
+        setFolderPlan(value);
+        return value;
+      }, "扫描完成");
+
+      const doStartFolder = () => run(async () => {
+        if (!folderPlan) throw new Error("先扫描文件夹。");
+        const value = unwrap(await remote.startFolderImport(sessionId, {
+          projectId, path: folderPlan.root, kind: importKind, recursive: true, maxFiles: 200,
+        }));
+        setJob({ jobId: value.jobId, status: "queued", progress: 0 });
+        return value;
+      }, "已开始批量导入");
+
+      const saveConstraint = () => run(async () => {
+        if (!constraintDraft.statement.trim()) throw new Error("约束内容不能为空。");
+        unwrap(await remote.saveConstraint(sessionId, {
+          projectId,
+          constraint: { ...constraintDraft, targetId: constraintDraft.targetId || undefined },
+        }));
+        setConstraintDraft({ ...constraintDraft, statement: "" });
+        await loadProject(projectId);
+      }, "约束已保存");
+
+      const toggleConstraint = (constraint) => run(async () => {
+        const next = constraint.status === "active" ? "paused" : "active";
+        unwrap(await remote.saveConstraint(sessionId, {
+          projectId,
+          constraint: { ...constraint, status: next },
+          expectedRevision: constraint.revision,
+        }));
+        await loadProject(projectId);
+      }, constraint.status === "active" ? "已停用" : "已启用");
+
+      const deleteConstraint = (constraint) => {
+        if (!window.confirm(`删除约束「${constraint.statement.slice(0, 30)}…」？`)) return;
+        run(async () => {
+          unwrap(await remote.deleteConstraint(sessionId, { projectId, constraintId: constraint.constraintId }));
+          await loadProject(projectId);
+        }, "约束已删除");
+      };
+
+      const loadConflicts = () => run(async () => {
+        const value = unwrap(await remote.conflicts(sessionId, { projectId }));
+        setConflicts(value.conflicts || []);
+      });
+
+      const makeBrief = () => run(async () => {
+        const value = unwrap(await remote.brief(sessionId, { projectId, maxChars: 6000 }));
+        setBrief(value);
+      }, "简报已生成");
+
+      const exportSnapshot = () => run(async () => {
+        const value = unwrap(await remote.exportSnapshot(sessionId, { projectId }));
+        setSnapshot(value.snapshot);
+      }, "快照已导出");
+
+      const saveSettings = (patch) => run(async () => {
+        const value = unwrap(await remote.saveSettings(sessionId, patch));
+        setSettings(value.settings);
+      }, "设置已保存");
+
+      const addSearchTag = (tagId) => {
+        setSelectedTags((prev) => prev.includes(tagId) ? prev.filter((id) => id !== tagId) : [...prev, tagId]);
+      };
+
+      function renderPeople() {
+        return h("div", null,
+          h("div", { style: S.row },
+            h("button", { style: S.primary, disabled: busy || !projectId, onClick: createCard }, "+ 新建人物"),
+            h("span", { style: S.small }, `${cards.length} 人 / ${constraints.filter((item) => item.strength === "hard" && item.status === "active").length} 条硬约束`),
+          ),
+          h("div", { style: { marginTop: 8 } },
+            cards.length ? cards.map((card) => h("button", {
+              key: card.personaId,
+              type: "button",
+              onClick: () => selectCard(card),
+              style: {
+                display: "block", width: "100%", textAlign: "left", border: `1px solid ${card.personaId === selectedCardId ? C.accent : C.line}`,
+                background: card.personaId === selectedCardId ? C.accentSoft : C.card, borderRadius: 9, padding: 7, marginBottom: 6, cursor: "pointer", color: C.ink, fontFamily: C.sans,
+              },
+            },
+              h("div", { style: S.row },
+                h("strong", null, card.name),
+                h("span", { style: S.chip(false) }, (ROLES.find(([id]) => id === card.role) || ["", card.role])[1]),
+                h("span", { style: S.chip(false) }, card.status),
+              ),
+              h("div", { style: S.small }, (card.tags || []).slice(0, 4).map((id) => allTags.find((tag) => tag.id === id)?.label || id).join("、") || "还没有标签"),
+            )) : h("div", { style: S.card }, "还没有人物。点「新建人物」，或到「学习」页导入小说抽取。"),
+          ),
+          cardDraft ? renderCardEditor() : null,
+        );
+      }
+
+      function renderCardEditor() {
+        const draft = cardDraft;
+        return h("div", { style: { ...S.card, marginTop: 6 } },
+          h("div", { style: S.row },
+            h("input", { style: { ...S.input, flex: 2 }, value: draft.name, onChange: (e) => setCardDraft({ ...draft, name: e.target.value }) }),
+            h("select", { style: { ...S.input, flex: 1 }, value: draft.role, onChange: (e) => setCardDraft({ ...draft, role: e.target.value }) },
+              ROLES.map(([id, label]) => h("option", { key: id, value: id }, label))),
+            h("select", { style: { ...S.input, flex: 1 }, value: draft.status, onChange: (e) => setCardDraft({ ...draft, status: e.target.value }) },
+              ["draft", "confirmed", "locked"].map((value) => h("option", { key: value, value }, value))),
+          ),
+          h("div", { style: S.label }, "一句话"),
+          h("input", { style: S.input, value: draft.summary || "", onChange: (e) => setCardDraft({ ...draft, summary: e.target.value }), placeholder: "表面温和，实则极护短……" }),
+          h("div", { style: S.label }, "标签"),
+          h("div", null,
+            (draft.tags || []).map((id) => {
+              const tag = allTags.find((item) => item.id === id);
+              return h("span", { key: id, style: S.chip(true), onClick: () => toggleCardTag(id) }, `${tag?.label || id} ×`);
+            }),
+          ),
+          h("div", { style: { maxHeight: 150, overflow: "auto", border: `1px solid ${C.line}`, borderRadius: 8, padding: 4, marginTop: 4 } },
+            h("input", { style: { ...S.input, width: "100%", boxSizing: "border-box", marginBottom: 4 }, value: cardTagQuery, onChange: (e) => setCardTagQuery(e.target.value), placeholder: "搜索全部标签…" }),
+            allTags.filter((tag) => {
+              const q = cardTagQuery.trim().toLowerCase();
+              if (!q) return true;
+              return [tag.label, tag.summary, ...(tag.aliases || [])].join(" ").toLowerCase().includes(q);
+            }).map((tag) => h("label", { key: tag.id, style: S.checkRow },
+              h("input", { type: "checkbox", checked: (draft.tags || []).includes(tag.id), onChange: () => toggleCardTag(tag.id) }),
+              h("span", null, tag.label),
+              tag.source === "custom" ? h("span", { style: S.small }, "自定义") : null,
+            )),
+          ),
+          h("div", { style: S.row },
+            h("div", { style: { flex: 1 } },
+              h("div", { style: S.label }, "说话方式"),
+              h("input", { style: S.input, value: draft.speech?.register || "", onChange: (e) => setCardDraft({ ...draft, speech: { ...(draft.speech || {}), register: e.target.value } }), placeholder: "短句、少解释" }),
+            ),
+            h("div", { style: { flex: 1 } },
+              h("div", { style: S.label }, "说话禁忌（逗号分隔）"),
+              h("input", { style: S.input, value: (draft.speech?.tabooWords || []).join("，"), onChange: (e) => setCardDraft({ ...draft, speech: { ...(draft.speech || {}), tabooWords: e.target.value.split(/[,，]/).map((v) => v.trim()).filter(Boolean) } }), placeholder: "“哥”" }),
+            ),
+          ),
+          h("div", { style: S.label }, "不知道的事（逗号分隔）"),
+          h("input", { style: S.input, value: (draft.knowledge?.doesNotKnow || []).join("，"), onChange: (e) => setCardDraft({ ...draft, knowledge: { ...(draft.knowledge || {}), doesNotKnow: e.target.value.split(/[,，]/).map((v) => v.trim()).filter(Boolean) } }), placeholder: "自己的身世" }),
+          h("div", { style: { ...S.row, marginTop: 8 } },
+            h("button", { style: S.primary, disabled: busy, onClick: saveCard }, busy ? "保存中…" : "保存人物卡"),
+            h("button", { style: S.danger, disabled: busy, onClick: deleteCard }, "删除"),
+          ),
+        );
+      }
+
+      function renderTags() {
+        return h("div", null,
+          tagsDegraded ? h("div", { style: S.card },
+            h("div", { style: { color: C.warn } }, "当前显示的是客户端内置的 304 个标签兜底；自定义标签和标签详情可能缺失。"),
+            h("button", { style: { ...S.primary, marginTop: 5 }, disabled: busy, onClick: () => run(async () => { await refreshTags(); }) }, "重新加载标签"),
+          ) : null,
+          h("div", { style: S.row },
+            h("input", { style: S.input, value: tagQuery, onChange: (e) => setTagQuery(e.target.value), placeholder: "搜标签：冷静、护短、口是心非…" }),
+            h("select", { style: { ...S.input, flex: "0 0 110px" }, value: tagDim, onChange: (e) => setTagDim(e.target.value) },
+              DIMENSIONS.map(([id, label]) => h("option", { key: id, value: id }, label))),
+          ),
+          h("div", { style: { ...S.row, marginTop: 6 } },
+            h("span", { style: S.small }, `已选 ${selectedTags.length} 个检索标签 · 共显示 ${filteredTags.length}/${allTags.length} 个`),
+            h("button", { style: S.primary, disabled: busy || !selectedTags.length, onClick: doSearch }, "用已选标签找小说"),
+            h("button", { style: S.ghost, onClick: () => setSelectedTags(filteredTags.map((tag) => tag.id)) }, "全选当前列表"),
+            selectedTags.length ? h("button", { style: S.ghost, onClick: () => setSelectedTags([]) }, "清空") : null,
+          ),
+          selectedTags.length ? h("div", { style: { marginTop: 4 } }, selectedTags.map((id) => {
+            const tag = allTags.find((item) => item.id === id);
+            return h("span", { key: id, style: S.chip(true), onClick: () => addSearchTag(id) }, `${tag?.label || id} ×`);
+          })) : null,
+          h("div", { style: { marginTop: 8, border: `1px solid ${C.line}`, borderRadius: 9, padding: 6 } },
+            groupedTags.map((group) => h("div", { key: group.id, style: S.section },
+              h("div", { style: S.sectionTitle },
+                h("span", null, `${group.label}（${group.tags.length}）`),
+                h("button", { style: { ...S.ghost, padding: "1px 6px", fontSize: 10.5 }, onClick: () => setSelectedTags((prev) => [...new Set([...prev, ...group.tags.map((tag) => tag.id)])]) }, "全选本组"),
+              ),
+              group.tags.map((tag) => h("label", { key: tag.id, style: S.checkRow },
+                h("input", { type: "checkbox", checked: selectedTags.includes(tag.id), onChange: () => addSearchTag(tag.id) }),
+                h("span", { style: { flex: 1 } }, tag.label),
+                tag.source === "custom" ? h("span", { style: { ...S.small, color: C.warn } }, "自定义") : null,
+                h("button", {
+                  type: "button", style: { ...S.ghost, padding: "0 5px", fontSize: 10 },
+                  onClick: (event) => { event.preventDefault(); event.stopPropagation(); setTagDetail(tag); },
+                }, "详情"),
+              )),
+            )),
+            !groupedTags.length ? h("div", { style: S.card },
+              h("div", { style: S.small }, allTags.length ? "没有匹配的标签；可以换关键词或新建自定义标签。" : "标签没有加载出来（当前 0 个）。"),
+              !allTags.length ? h("button", { style: { ...S.primary, marginTop: 5 }, onClick: () => run(async () => { await refreshTags(); }) }, "重新加载标签") : null,
+            ) : null,
+          ),
+          h("details", { style: { ...S.card, marginTop: 8 }, open: showCustomTag, onToggle: (e) => setShowCustomTag(e.currentTarget.open) },
+            h("summary", { style: { cursor: "pointer", color: C.accent } }, customTagForm.id ? "编辑自定义标签" : `＋ 新建自定义标签（已有 ${customTagCount} 个）`),
+            h("div", { style: S.row, marginTop: 4 },
+              h("input", { style: { ...S.input, flex: 2 }, value: customTagForm.label, onChange: (e) => setCustomTagForm({ ...customTagForm, label: e.target.value }), placeholder: "标签名，如：嘴硬心软" }),
+              h("select", { style: { ...S.input, flex: 1 }, value: customTagForm.dimension, onChange: (e) => setCustomTagForm({ ...customTagForm, dimension: e.target.value }) },
+                DIMENSIONS.filter(([id]) => id).map(([id, label]) => h("option", { key: id, value: id }, label))),
+            ),
+            h("div", { style: S.label }, "一句话定义"),
+            h("input", { style: S.input, value: customTagForm.summary, onChange: (e) => setCustomTagForm({ ...customTagForm, summary: e.target.value }), placeholder: "嘴上不饶人，关键时刻下不了手。" }),
+            h("div", { style: S.row },
+              h("div", { style: { flex: 1 } },
+                h("div", { style: S.label }, "行为标记（逗号/换行分隔）"),
+                h("textarea", { style: { ...S.area, minHeight: 38 }, value: customTagForm.markers, onChange: (e) => setCustomTagForm({ ...customTagForm, markers: e.target.value }) }),
+              ),
+              h("div", { style: { flex: 1 } },
+                h("div", { style: S.label }, "写法提示（逗号/换行分隔）"),
+                h("textarea", { style: { ...S.area, minHeight: 38 }, value: customTagForm.craft, onChange: (e) => setCustomTagForm({ ...customTagForm, craft: e.target.value }) }),
+              ),
+            ),
+            h("div", { style: S.label }, "易崩点（逗号/换行分隔）"),
+            h("textarea", { style: { ...S.area, minHeight: 38 }, value: customTagForm.pitfalls, onChange: (e) => setCustomTagForm({ ...customTagForm, pitfalls: e.target.value }) }),
+            h("button", { style: { ...S.primary, marginTop: 5 }, disabled: busy, onClick: saveCustomTag }, "保存自定义标签"),
+          ),
+          tagDetail ? h("div", { style: { ...S.card, marginTop: 8 } },
+            h("div", { style: S.row }, h("strong", null, tagDetail.label), h("span", { style: S.chip(false) }, DIMENSION_LABEL[tagDetail.dimension] || tagDetail.dimension), tagDetail.source === "custom" ? h("span", { style: { ...S.chip(false), color: C.warn } }, "自定义") : null),
+            h("div", { style: S.sub }, tagDetail.summary),
+            h("div", { style: S.label }, "行为标记"), h("div", null, (tagDetail.markers || []).map((item) => h("span", { key: item, style: S.chip(false) }, item))),
+            h("div", { style: S.label }, "写法提示"), h("ul", { style: { margin: "3px 0 3px 16px", padding: 0 } }, (tagDetail.craft || []).map((item) => h("li", { key: item }, item))),
+            h("div", { style: S.label }, "易崩点"), h("ul", { style: { margin: "3px 0 3px 16px", padding: 0 } }, (tagDetail.pitfalls || []).map((item) => h("li", { key: item }, item))),
+            h("div", { style: { ...S.row, marginTop: 6 } },
+              h("button", { style: selectedTags.includes(tagDetail.id) ? S.primary : S.ghost, onClick: () => addSearchTag(tagDetail.id) }, selectedTags.includes(tagDetail.id) ? "已勾选检索" : "勾选为检索标签"),
+              cardDraft ? h("button", { style: S.ghost, onClick: () => toggleCardTag(tagDetail.id) }, "加入当前人物") : null,
+              tagDetail.source === "custom" ? h("button", {
+                style: S.ghost,
+                onClick: () => {
+                  setCustomTagForm({
+                    id: tagDetail.id,
+                    label: tagDetail.label,
+                    dimension: tagDetail.dimension,
+                    summary: tagDetail.summary || "",
+                    markers: (tagDetail.markers || []).join("，"),
+                    craft: (tagDetail.craft || []).join("，"),
+                    pitfalls: (tagDetail.pitfalls || []).join("，"),
+                  });
+                  setShowCustomTag(true);
+                },
+              }, "编辑") : null,
+              tagDetail.source === "custom" ? h("button", { style: S.danger, onClick: () => deleteCustomTag(tagDetail) }, "删除自定义标签") : null,
+            ),
+          ) : null,
+        );
+      }
+
+      function renderLearn() {
+        return h("div", null,
+          h("div", { style: S.card },
+            h("div", { style: S.row },
+              h("strong", null, "导入小说/原稿"),
+              h("select", { style: { ...S.input, flex: "0 0 120px" }, value: importKind, onChange: (e) => setImportKind(e.target.value) },
+                h("option", { value: "reference" }, "参考库"), h("option", { value: "project" }, "本项目")),
+            ),
+            h("div", { style: S.label }, "标题"), h("input", { style: S.input, value: importTitle, onChange: (e) => setImportTitle(e.target.value), placeholder: "可空" }),
+            h("div", { style: S.label }, "正文（TXT/MD 粘贴）"), h("textarea", { style: S.area, value: importText, onChange: (e) => setImportText(e.target.value), placeholder: "粘贴正文…" }),
+            h("div", { style: { ...S.row, marginTop: 5 } },
+              h("input", { type: "file", accept: ".txt,.md,.markdown,.epub,.docx", style: { fontSize: 11 }, onChange: (e) => { const file = e.target.files?.[0]; e.target.value = ""; doImportFile(file); } }),
+              h("button", { style: S.primary, disabled: busy, onClick: doImportText }, "粘贴导入"),
+            ),
+            h("div", { style: S.label }, "本机路径 / 文件夹"),
+            h("div", { style: S.row },
+              h("input", { style: { ...S.input, flex: 1 }, value: importPath, onChange: (e) => setImportPath(e.target.value), placeholder: "D:\\books\\book.epub 或 D:\\books" }),
+              h("button", { style: S.ghost, disabled: busy, onClick: doImportPath }, "导入文件"),
+              h("button", { style: S.ghost, disabled: busy, onClick: doScanFolder }, "扫描文件夹"),
+            ),
+            folderPlan ? h("div", { style: { marginTop: 6 } },
+              h("div", { style: S.small }, `扫描：${folderPlan.files?.length || 0} 个可导入，${folderPlan.skipped?.length || 0} 个跳过`),
+              h("button", { style: S.primary, disabled: busy, onClick: doStartFolder }, "开始批量导入"),
+            ) : null,
+            works.length ? h("div", { style: { marginTop: 6 } }, works.slice(0, 6).map((work) => h("div", { key: work.workId, style: S.small }, `· ${work.title}（${work.chapterCount} 章 / ${work.candidateCount || 0} 候选）`))) : null,
+          ),
+          h("div", { style: S.card },
+            h("strong", null, "检索 / 浏览器"),
+            h("div", { style: S.row },
+              h("input", { style: { ...S.input, flex: 1 }, value: searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "检索词（可空）；也可以不选标签直接搜" }),
+              h("button", { style: S.primary, disabled: busy || (!selectedTags.length && !searchQuery.trim()), onClick: doSearch }, "宿主检索"),
+            ),
+            h("div", { style: S.small }, `查询：${browserQuery() || "（空）"}${selectedTags.length ? ` · 已选 ${selectedTags.length} 个标签` : ""}`),
+            selectedTags.length ? h("div", { style: { marginTop: 4 } }, selectedTags.map((id) => {
+              const tag = allTags.find((item) => item.id === id);
+              return h("span", { key: id, style: S.chip(true), onClick: () => addSearchTag(id) }, `${tag?.label || id} ×`);
+            })) : h("div", { style: S.small }, "不选标签也可以直接输入检索词；浅学前建议勾选标签。"),
+            h("div", { style: S.label }, "在浏览器打开搜索"),
+            h("div", { style: S.row },
+              BROWSER_ENGINES.map((engine) => h("button", { key: engine[0], style: S.ghost, onClick: () => openBrowserSearch(engine) }, engine[1])),
+            ),
+            h("div", { style: S.row, marginTop: 5 },
+              h("input", { style: { ...S.input, flex: 1 }, value: manualUrl, onChange: (e) => setManualUrl(e.target.value), placeholder: "粘贴一个公开网页 URL，读取标题/摘要" }),
+              h("button", { style: S.ghost, disabled: busy, onClick: doFetchUrl }, "读取此页"),
+            ),
+            h("div", { style: S.label }, "浏览器结果回填（每行：标题 | URL | 摘要）"),
+            h("textarea", { style: { ...S.area, minHeight: 64 }, value: manualText, onChange: (e) => setManualText(e.target.value), placeholder: "冷静型主角书评 | https://example.com/a | 越危险越安静……" }),
+            h("div", { style: { ...S.row, marginTop: 4 } },
+              h("button", { style: S.primary, disabled: busy || !manualText.trim(), onClick: doManualSearch }, "回填来源"),
+              h("span", { style: S.small }, "读取单页后会自动填入上一行；也可直接从浏览器复制结果。"),
+            ),
+            searchResults.length ? h("div", { style: { marginTop: 6 } },
+              h("div", { style: S.small }, `来源 ${searchResults.length} 条`),
+              searchResults.map((item) => h("div", { key: item.url, style: { borderTop: `1px solid ${C.line}`, paddingTop: 4, marginTop: 4 } },
+                h("a", { href: item.url, target: "_blank", rel: "noreferrer", style: { color: C.accent } }, item.title || item.url),
+                h("div", { style: S.small }, (item.snippet || "").slice(0, 140)),
+              )),
+              h("button", { style: S.primary, disabled: busy || !searchId || !selectedTags.length, onClick: doLearn }, "浅学这些来源（需勾选标签）"),
+            ) : null,
+          ),
+          h("div", { style: S.card },
+            h("strong", null, "登录态浏览器抓取（爬虫）"),
+            h("div", { style: S.small }, "使用独立配置目录的 Edge/Chrome：登录由你本人完成，插件不保存密码；只抓你点的那一页或一次搜索页，不自动翻页、不绕过验证码/付费墙。"),
+            h("div", { style: S.row, marginTop: 4 },
+              h("select", { style: { ...S.input, flex: "0 0 90px" }, value: browserEngine, onChange: (e) => setBrowserEngine(e.target.value) },
+                BROWSER_ENGINES.map(([id, name]) => h("option", { key: id, value: id }, name))),
+              h("button", { style: S.ghost, disabled: busy, onClick: doBrowserSearch }, "抓取搜索页"),
+              h("button", { style: S.ghost, disabled: busy, onClick: doBrowserLogin }, "登录窗口"),
+              h("button", { style: S.ghost, disabled: busy, onClick: doBrowserStatus }, "查看会话"),
+              h("button", { style: S.ghost, disabled: busy, onClick: doBrowserStop }, "关闭"),
+            ),
+            h("div", { style: { ...S.row, marginTop: 4 } },
+              h("input", { style: { ...S.input, flex: 1 }, value: manualUrl, onChange: (e) => setManualUrl(e.target.value), placeholder: "登录后要抓取的页面 URL（也可以是作品/章节页）" }),
+              h("button", { style: S.ghost, disabled: busy, onClick: doBrowserCapture }, "抓取此页"),
+            ),
+            h("div", { style: S.small }, browserSession ? `浏览器会话：端口 ${browserSession.port} · 配置目录 ${browserSession.profile}` : "浏览器会话：未启动（点「登录窗口」开始）"),
+          ),
+          job ? h("div", { style: S.card },
+            h("div", { style: S.row }, h("strong", null, "任务"), h("span", { style: S.chip(job.status === "succeeded") }, job.status)),
+            h("div", { style: S.small }, `进度 ${job.progress || 0}% ${job.current || ""}`),
+            job.error ? h("div", { style: { color: C.danger } }, job.error.message) : null,
+          ) : null,
+          craft.length ? h("div", { style: S.card },
+            h("strong", null, `写法候选（${craft.length}）`),
+            craft.slice(0, 12).map((pattern) => h("div", { key: pattern.patternId, style: { borderTop: `1px solid ${C.line}`, paddingTop: 5, marginTop: 5 } },
+              h("div", { style: S.row }, h("span", { style: S.chip(pattern.status === "confirmed") }, pattern.status), h("span", { style: S.small }, pattern.dimension)),
+              h("div", null, `当${pattern.when}时，${pattern.does}`),
+              pattern.antiPattern ? h("div", { style: S.small }, `避免：${pattern.antiPattern}`) : null,
+              pattern.status === "candidate" ? h("div", { style: { ...S.row, marginTop: 3 } },
+                h("button", { style: S.primary, onClick: () => confirmCraft(pattern, "confirmed") }, "确认"),
+                h("button", { style: S.ghost, onClick: () => confirmCraft(pattern, "rejected") }, "拒绝"),
+              ) : null,
+            )),
+          ) : null,
+        );
+      }
+
+      function renderConstraints() {
+        const active = constraints.filter((item) => item.status === "active");
+        return h("div", null,
+          h("div", { style: S.card },
+            h("strong", null, `约束台（${active.length} 条启用 / ${constraints.length} 条）`),
+            h("div", { style: S.row },
+              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.scope, onChange: (e) => setConstraintDraft({ ...constraintDraft, scope: e.target.value }) }, SCOPES.map(([id, label]) => h("option", { key: id, value: id }, label))),
+              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.kind, onChange: (e) => setConstraintDraft({ ...constraintDraft, kind: e.target.value }) }, KINDS.map(([id, label]) => h("option", { key: id, value: id }, label))),
+              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.strength, onChange: (e) => setConstraintDraft({ ...constraintDraft, strength: e.target.value }) }, STRENGTHS.map(([id, label]) => h("option", { key: id, value: id }, label))),
+            ),
+            h("div", { style: S.row, marginTop: 4 },
+              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.targetId || "", onChange: (e) => setConstraintDraft({ ...constraintDraft, targetId: e.target.value }) },
+                h("option", { value: "" }, "作用域：全书/不指定角色"), cards.map((card) => h("option", { key: card.personaId, value: card.personaId }, card.name))),
+            ),
+            h("textarea", { style: S.area, value: constraintDraft.statement, onChange: (e) => setConstraintDraft({ ...constraintDraft, statement: e.target.value }), placeholder: "一句话，可执行：绝不拿阿沅做筹码。" }),
+            h("div", { style: { ...S.row, marginTop: 5 } },
+              h("button", { style: S.primary, disabled: busy, onClick: saveConstraint }, "保存约束"),
+              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: loadConflicts }, "检查冲突"),
+              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: makeBrief }, "生成简报"),
+              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: exportSnapshot }, "导出快照"),
+            ),
+          ),
+          conflicts.length ? h("div", { style: S.card }, h("strong", null, `冲突 ${conflicts.length}`), conflicts.map((item) => h("div", { key: item.conflictId, style: { marginTop: 4 } }, `· [${item.label}] ${item.a?.text || ""} ↔ ${item.b?.text || ""}`))) : null,
+          constraints.length ? h("div", { style: S.card }, constraints.map((item) => {
+            const target = cards.find((card) => card.personaId === item.targetId);
+            return h("div", { key: item.constraintId, style: { borderTop: `1px solid ${C.line}`, paddingTop: 4, marginTop: 4, opacity: item.status === "active" ? 1 : 0.55 } },
+              h("div", { style: S.row },
+                h("span", { style: S.chip(item.strength === "hard") }, STRENGTH_LABEL[item.strength] || item.strength),
+                h("span", { style: S.small }, `${SCOPES.find(([id]) => id === item.scope)?.[1] || item.scope} / ${KINDS.find(([id]) => id === item.kind)?.[1] || item.kind} / ${target?.name || "全书"}`),
+                item.status !== "active" ? h("span", { style: S.chip(false) }, "已停用") : null,
+              ),
+              h("div", null, item.statement),
+              h("div", { style: { ...S.row, marginTop: 3 } },
+                h("button", { style: S.ghost, onClick: () => toggleConstraint(item) }, item.status === "active" ? "停用" : "启用"),
+                h("button", { style: S.danger, onClick: () => deleteConstraint(item) }, "删除"),
+              ),
+            );
+          })) : null,
+          brief ? h("div", { style: S.card }, h("strong", null, "写作简报"), h("pre", { style: S.pre }, brief.markdown)) : null,
+          snapshot ? h("div", { style: S.card }, h("strong", null, "快照已导出"), h("div", { style: S.small }, `revision ${snapshot.personaRevision} · hash ${String(snapshot.hash).slice(0, 12)}…`)) : null,
+        );
+      }
+
+      function renderSettings() {
+        return h("div", null,
+          h("div", { style: S.card },
+            h("strong", null, "底色"),
+            h("div", { style: S.row, marginTop: 5 },
+              BG_THEMES.map((item) => h("button", {
+                key: item.id, title: item.name, "aria-label": `底色：${item.name}`,
+                onClick: () => setBgId(item.id),
+                style: { width: 20, height: 20, borderRadius: 999, padding: 0, cursor: "pointer", background: item.bg === "transparent" ? "var(--dsw-alias-bg-l1,#fff)" : item.bg, border: item.id === bgId ? `2px solid ${C.accent}` : `1px solid ${C.line}` },
+              })),
+            ),
+          ),
+          settings ? h("div", { style: S.card },
+            h("strong", null, "隐私与检索"),
+            h("label", { style: { ...S.row, marginTop: 5 } },
+              h("input", { type: "checkbox", checked: Boolean(settings.storeSourceSnapshot), onChange: (e) => saveSettings({ storeSourceSnapshot: e.target.checked }) }),
+              h("span", null, "保留导入原文快照（默认关；关时只存元数据/短证据）"),
+            ),
+            h("label", { style: { ...S.row, marginTop: 5 } },
+              h("input", { type: "checkbox", checked: Boolean(settings.allowWebSearch), onChange: (e) => saveSettings({ allowWebSearch: e.target.checked }) }),
+              h("span", null, "允许联网检索"),
+            ),
+            h("div", { style: S.small }, `数据目录：${data?.dataRoot || ""}`),
+            h("div", { style: S.small }, `标签：${allTags.length} 个（自定义 ${customTagCount} 个）`),
+          ) : null,
+          h("div", { style: S.card }, h("div", { style: S.small }, `dsh-novel-persona ${VERSION} · 只写 .dsh-novel-persona/ · 不写正文、不碰其他插件`)),
+        );
+      }
+
+      return h("div", { style: { ...S.root, background: theme.bg } },
+        h("div", { style: S.row },
+          h("h2", { style: S.title }, "人设"),
+          h("span", { style: { ...S.chip(false), marginLeft: "auto" } }, VERSION),
+        ),
+        h("div", { style: S.sub }, "人设圣经 + 最高约束 + 人设驱动写法库；不写正文。"),
+        h("div", { style: S.row },
+          h("select", { style: { ...S.input, flex: 1 }, value: projectId, onChange: (e) => switchProject(e.target.value) },
+            h("option", { value: "" }, data?.projects?.length ? "选择项目" : "还没有项目"),
+            (data?.projects || []).map((project) => h("option", { key: project.projectId, value: project.projectId }, project.title)),
+          ),
+          h("button", { style: S.ghost, onClick: createProject }, "+ 项目"),
+          h("button", { style: S.ghost, onClick: () => refresh().catch(() => undefined) }, "刷新"),
+          h("select", { style: { ...S.input, flex: "0 0 92px" }, value: bgId, onChange: (e) => setBgId(e.target.value), title: "界面底色" },
+            BG_THEMES.map((item) => h("option", { key: item.id, value: item.id }, item.name))),
+        ),
+        error ? h("div", { style: { ...S.error, marginTop: 8 } }, error) : null,
+        notice ? h("div", { style: { ...S.notice, marginTop: 8 } }, notice) : null,
+        h("div", { style: { ...S.row, margin: "8px 0" } },
+          [["people", "人物"], ["tags", "标签"], ["learn", "学习"], ["constraints", "约束"], ["settings", "设置"]].map(([id, label]) =>
+            h("button", { key: id, style: S.tab(tab === id), onClick: () => setTab(id) }, label)),
+        ),
+        tab === "people" ? renderPeople() : null,
+        tab === "tags" ? renderTags() : null,
+        tab === "learn" ? renderLearn() : null,
+        tab === "constraints" ? renderConstraints() : null,
+        tab === "settings" ? renderSettings() : null,
+      );
+    }
+
+    const TAB_ID = "dsh-novel-persona";
+    const TAB_KIND = "novel-persona";
+
+    function OpenButton({ open }) {
+      return h("button", {
+        type: "button", onClick: open, title: "打开人设面板",
+        style: {
+          border: "1px solid var(--dsw-alias-border-l1,#e8e7e0)",
+          background: "var(--dsw-alias-bg-l1,#fff)",
+          color: "var(--dsw-alias-label-primary,#292f2b)",
+          borderRadius: 8, padding: "3px 9px", cursor: "pointer", fontSize: 12,
+        },
+      }, "人设");
+    }
+
+    return {
+      inject: ["slots", "remote"],
+      async apply(ctx) {
+        let remote = null;
+        try {
+          const dispose = await ctx.remote.$mount(REMOTE);
+          remote = ctx.get("remote.personaPanel") ?? null;
+          if (typeof dispose === "function") ctx.effect(() => () => { try { dispose(); } catch { /* gone */ } });
+          if (!remote) console.error("[novel-persona] remote.personaPanel 未注册");
+        } catch (e) { console.error("[novel-persona] remote mount 失败", e); }
+
+        const seat = ctx.inject(["sidebarRightTabs", "sidebarRight"], (scoped) => {
+          const tabs = scoped.get("sidebarRightTabs");
+          const right = scoped.get("sidebarRight");
+          if (!tabs || !right) return;
+          scoped.effect(() => tabs.register({
+            id: TAB_ID, kind: TAB_KIND, priority: "extension", keepMounted: true, title: () => "人设",
+            guide: [{ id: TAB_ID, order: 24, title: () => "人设", description: () => "人物卡、最高约束、标签与写法" }],
+          }), "novel-persona: tab type");
+          scoped.effect(() => scoped.slots.inject("sidebar.right.pane.tab", () => scoped.slots.register(
+            { name: "sidebar.right.pane.tab", key: TAB_ID, inject: (sessionId) => ({ sessionId, remote }) }, Panel)), "novel-persona: tab body");
+          scoped.effect(() => scoped.slots.inject("conversation.session.header.utilities", () => scoped.slots.register(
+            { name: "conversation.session.header.utilities", id: "dsh-novel-persona-open", order: 38,
+              inject: () => ({ open: () => { try { right.openTab(TAB_KIND); } catch (e) { console.error("[novel-persona] openTab", e); } } }) }, OpenButton)), "novel-persona: header button");
+        });
+        ctx.effect(() => () => { try { seat?.(); } catch { /* gone */ } });
+      },
+    };
+  },
+});

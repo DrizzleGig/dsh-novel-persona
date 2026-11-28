@@ -1,0 +1,7710 @@
+{
+  "schemaVersion": 1,
+  "packId": "builtin-zh-core",
+  "name": "内置·中文人设标签核心包",
+  "version": 1,
+  "license": "MIT",
+  "tags": [
+    {
+      "id": "temperament.01",
+      "label": "冷静",
+      "aliases": [
+        "沉着",
+        "镇定",
+        "理智"
+      ],
+      "dimension": "temperament",
+      "summary": "情绪起伏小，先判断再行动；压力下反而更安静。",
+      "markers": [
+        "说话短",
+        "不轻易表态",
+        "先观察后出手",
+        "危机中先处理事务"
+      ],
+      "craft": [
+        "用动作和环境细节代替情绪直述",
+        "关键句短，句末收住",
+        "留白，不解释"
+      ],
+      "pitfalls": [
+        "写成没有感情的机器",
+        "用“冷静”当万能解释"
+      ],
+      "incompatible": [
+        "flaw.08",
+        "temperament.05"
+      ],
+      "synergies": [
+        "action.01",
+        "stress.05"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.02",
+      "label": "热血",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "热血是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现热血",
+        "压力下热血更明显",
+        "做选择时受热血影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出热血，少用形容词直说",
+        "在关键选择上让热血决定取舍"
+      ],
+      "pitfalls": [
+        "只写“热血”标签，没有可观察行为",
+        "每场戏都用同一种热血，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.03",
+      "label": "温和",
+      "aliases": [
+        "温柔",
+        "和善",
+        "好说话"
+      ],
+      "dimension": "temperament",
+      "summary": "待人接物不锋利，先给出善意；但温和不等于没有底线。",
+      "markers": [
+        "先听后说",
+        "给台阶",
+        "冲突时降速"
+      ],
+      "craft": [
+        "用细节照顾写",
+        "让温和在底线处断裂一次"
+      ],
+      "pitfalls": [
+        "写成软弱",
+        "没有脾气"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "temperament.08"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.04",
+      "label": "阴郁",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "阴郁是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现阴郁",
+        "压力下阴郁更明显",
+        "做选择时受阴郁影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出阴郁，少用形容词直说",
+        "在关键选择上让阴郁决定取舍"
+      ],
+      "pitfalls": [
+        "只写“阴郁”标签，没有可观察行为",
+        "每场戏都用同一种阴郁，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.05",
+      "label": "疯批",
+      "aliases": [
+        "疯癫",
+        "极端",
+        "病态张扬"
+      ],
+      "dimension": "temperament",
+      "summary": "情绪表达极端、规则感弱，爱与伤害同源；不是“无动机的神经病”。",
+      "markers": [
+        "笑着做狠事",
+        "突然翻脸",
+        "用亲密称呼说威胁"
+      ],
+      "craft": [
+        "短句 + 反差动作",
+        "不解释动机",
+        "让旁人反应衬他的失控"
+      ],
+      "pitfalls": [
+        "只写“疯”不写“为什么疯”",
+        "把残忍当魅力"
+      ],
+      "incompatible": [
+        "moral.05",
+        "temperament.08"
+      ],
+      "synergies": [
+        "temperament.21",
+        "emotion.09",
+        "flaw.23"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.06",
+      "label": "疏离",
+      "aliases": [
+        "冷淡",
+        "距离感",
+        "不亲近"
+      ],
+      "dimension": "temperament",
+      "summary": "习惯与人保持距离，不主动进入别人的情绪，也不轻易让人进入自己。",
+      "markers": [
+        "少主动开口",
+        "不接情绪话",
+        "礼貌但不停留"
+      ],
+      "craft": [
+        "用空间距离写",
+        "让一次例外暴露在意"
+      ],
+      "pitfalls": [
+        "写成面瘫",
+        "疏离但没有渴望"
+      ],
+      "incompatible": [
+        "social.12",
+        "social.09"
+      ],
+      "synergies": [
+        "temperament.15",
+        "social.11"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.07",
+      "label": "张扬",
+      "aliases": [
+        "高调",
+        "外放",
+        "耀眼"
+      ],
+      "dimension": "temperament",
+      "summary": "能量向外，喜欢被看见，做事带表演性。",
+      "markers": [
+        "先出声",
+        "主动占场",
+        "不怕冲突"
+      ],
+      "craft": [
+        "用场面调度写",
+        "让张扬付出代价"
+      ],
+      "pitfalls": [
+        "只写吵",
+        "没有内在"
+      ],
+      "incompatible": [
+        "social.05",
+        "social.11"
+      ],
+      "synergies": [
+        "temperament.02",
+        "social.25"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.08",
+      "label": "克制",
+      "aliases": [
+        "自控",
+        "收敛",
+        "隐忍"
+      ],
+      "dimension": "temperament",
+      "summary": "把情绪和欲望收住，不轻易越线；克制不是没有，是不让它出来。",
+      "markers": [
+        "话到嘴边停住",
+        "手先握紧",
+        "越在意越不表现"
+      ],
+      "craft": [
+        "写“没做”的动作",
+        "用留白和停顿"
+      ],
+      "pitfalls": [
+        "写成无欲",
+        "克制没有代价"
+      ],
+      "incompatible": [
+        "emotion.26"
+      ],
+      "synergies": [
+        "temperament.01",
+        "emotion.02"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.09",
+      "label": "慵懒",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "慵懒是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现慵懒",
+        "压力下慵懒更明显",
+        "做选择时受慵懒影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出慵懒，少用形容词直说",
+        "在关键选择上让慵懒决定取舍"
+      ],
+      "pitfalls": [
+        "只写“慵懒”标签，没有可观察行为",
+        "每场戏都用同一种慵懒，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.10",
+      "label": "锋利",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "锋利是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现锋利",
+        "压力下锋利更明显",
+        "做选择时受锋利影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出锋利，少用形容词直说",
+        "在关键选择上让锋利决定取舍"
+      ],
+      "pitfalls": [
+        "只写“锋利”标签，没有可观察行为",
+        "每场戏都用同一种锋利，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.11",
+      "label": "憨直",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "憨直是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现憨直",
+        "压力下憨直更明显",
+        "做选择时受憨直影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出憨直，少用形容词直说",
+        "在关键选择上让憨直决定取舍"
+      ],
+      "pitfalls": [
+        "只写“憨直”标签，没有可观察行为",
+        "每场戏都用同一种憨直，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.12",
+      "label": "狡黠",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "狡黠是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现狡黠",
+        "压力下狡黠更明显",
+        "做选择时受狡黠影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出狡黠，少用形容词直说",
+        "在关键选择上让狡黠决定取舍"
+      ],
+      "pitfalls": [
+        "只写“狡黠”标签，没有可观察行为",
+        "每场戏都用同一种狡黠，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.13",
+      "label": "端庄",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "端庄是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现端庄",
+        "压力下端庄更明显",
+        "做选择时受端庄影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出端庄，少用形容词直说",
+        "在关键选择上让端庄决定取舍"
+      ],
+      "pitfalls": [
+        "只写“端庄”标签，没有可观察行为",
+        "每场戏都用同一种端庄，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.14",
+      "label": "痞气",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "痞气是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现痞气",
+        "压力下痞气更明显",
+        "做选择时受痞气影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出痞气，少用形容词直说",
+        "在关键选择上让痞气决定取舍"
+      ],
+      "pitfalls": [
+        "只写“痞气”标签，没有可观察行为",
+        "每场戏都用同一种痞气，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.15",
+      "label": "清冷",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "清冷是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现清冷",
+        "压力下清冷更明显",
+        "做选择时受清冷影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出清冷，少用形容词直说",
+        "在关键选择上让清冷决定取舍"
+      ],
+      "pitfalls": [
+        "只写“清冷”标签，没有可观察行为",
+        "每场戏都用同一种清冷，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.16",
+      "label": "悲悯",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "悲悯是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现悲悯",
+        "压力下悲悯更明显",
+        "做选择时受悲悯影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出悲悯，少用形容词直说",
+        "在关键选择上让悲悯决定取舍"
+      ],
+      "pitfalls": [
+        "只写“悲悯”标签，没有可观察行为",
+        "每场戏都用同一种悲悯，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.17",
+      "label": "厌世",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "厌世是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现厌世",
+        "压力下厌世更明显",
+        "做选择时受厌世影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出厌世，少用形容词直说",
+        "在关键选择上让厌世决定取舍"
+      ],
+      "pitfalls": [
+        "只写“厌世”标签，没有可观察行为",
+        "每场戏都用同一种厌世，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.18",
+      "label": "天真",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "天真是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现天真",
+        "压力下天真更明显",
+        "做选择时受天真影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出天真，少用形容词直说",
+        "在关键选择上让天真决定取舍"
+      ],
+      "pitfalls": [
+        "只写“天真”标签，没有可观察行为",
+        "每场戏都用同一种天真，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.19",
+      "label": "沉稳",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "沉稳是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现沉稳",
+        "压力下沉稳更明显",
+        "做选择时受沉稳影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出沉稳，少用形容词直说",
+        "在关键选择上让沉稳决定取舍"
+      ],
+      "pitfalls": [
+        "只写“沉稳”标签，没有可观察行为",
+        "每场戏都用同一种沉稳，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.20",
+      "label": "跳脱",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "跳脱是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现跳脱",
+        "压力下跳脱更明显",
+        "做选择时受跳脱影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出跳脱，少用形容词直说",
+        "在关键选择上让跳脱决定取舍"
+      ],
+      "pitfalls": [
+        "只写“跳脱”标签，没有可观察行为",
+        "每场戏都用同一种跳脱，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.21",
+      "label": "偏执",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "偏执是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现偏执",
+        "压力下偏执更明显",
+        "做选择时受偏执影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出偏执，少用形容词直说",
+        "在关键选择上让偏执决定取舍"
+      ],
+      "pitfalls": [
+        "只写“偏执”标签，没有可观察行为",
+        "每场戏都用同一种偏执，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.22",
+      "label": "温吞",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "温吞是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现温吞",
+        "压力下温吞更明显",
+        "做选择时受温吞影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出温吞，少用形容词直说",
+        "在关键选择上让温吞决定取舍"
+      ],
+      "pitfalls": [
+        "只写“温吞”标签，没有可观察行为",
+        "每场戏都用同一种温吞，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.23",
+      "label": "凌厉",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "凌厉是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现凌厉",
+        "压力下凌厉更明显",
+        "做选择时受凌厉影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出凌厉，少用形容词直说",
+        "在关键选择上让凌厉决定取舍"
+      ],
+      "pitfalls": [
+        "只写“凌厉”标签，没有可观察行为",
+        "每场戏都用同一种凌厉，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.24",
+      "label": "散漫",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "散漫是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现散漫",
+        "压力下散漫更明显",
+        "做选择时受散漫影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出散漫，少用形容词直说",
+        "在关键选择上让散漫决定取舍"
+      ],
+      "pitfalls": [
+        "只写“散漫”标签，没有可观察行为",
+        "每场戏都用同一种散漫，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.25",
+      "label": "神秘",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "神秘是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现神秘",
+        "压力下神秘更明显",
+        "做选择时受神秘影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出神秘，少用形容词直说",
+        "在关键选择上让神秘决定取舍"
+      ],
+      "pitfalls": [
+        "只写“神秘”标签，没有可观察行为",
+        "每场戏都用同一种神秘，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.26",
+      "label": "质朴",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "质朴是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现质朴",
+        "压力下质朴更明显",
+        "做选择时受质朴影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出质朴，少用形容词直说",
+        "在关键选择上让质朴决定取舍"
+      ],
+      "pitfalls": [
+        "只写“质朴”标签，没有可观察行为",
+        "每场戏都用同一种质朴，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.27",
+      "label": "贵气",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "贵气是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现贵气",
+        "压力下贵气更明显",
+        "做选择时受贵气影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出贵气，少用形容词直说",
+        "在关键选择上让贵气决定取舍"
+      ],
+      "pitfalls": [
+        "只写“贵气”标签，没有可观察行为",
+        "每场戏都用同一种贵气，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "temperament.28",
+      "label": "野性",
+      "aliases": [],
+      "dimension": "temperament",
+      "summary": "野性是角色最外显的情绪底色，决定旁人第一眼感到的温度与距离。",
+      "markers": [
+        "遇到陌生场合先呈现野性",
+        "压力下野性更明显",
+        "做选择时受野性影响"
+      ],
+      "craft": [
+        "用动作和旁人反应托出野性，少用形容词直说",
+        "在关键选择上让野性决定取舍"
+      ],
+      "pitfalls": [
+        "只写“野性”标签，没有可观察行为",
+        "每场戏都用同一种野性，读者疲劳"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.01",
+      "label": "守序善良",
+      "aliases": [
+        "好人",
+        "正道"
+      ],
+      "dimension": "moral",
+      "summary": "相信规则与善意，愿意为他人承担；冲突时先问“这样对不对”。",
+      "markers": [
+        "守承诺",
+        "不伤无辜",
+        "给对手留路"
+      ],
+      "craft": [
+        "用代价证明善良不是软弱",
+        "让他怀疑一次规则"
+      ],
+      "pitfalls": [
+        "圣母化",
+        "善良没有边界"
+      ],
+      "incompatible": [
+        "moral.09",
+        "moral.22"
+      ],
+      "synergies": [
+        "moral.24",
+        "moral.21"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.02",
+      "label": "中立善良",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "中立善良是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先中立善良",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明中立善良，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.03",
+      "label": "混乱善良",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "混乱善良是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先混乱善良",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明混乱善良，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.04",
+      "label": "守序中立",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "守序中立是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先守序中立",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明守序中立，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.05",
+      "label": "绝对中立",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "绝对中立是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先绝对中立",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明绝对中立，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.06",
+      "label": "混乱中立",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "混乱中立是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先混乱中立",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明混乱中立，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.07",
+      "label": "守序邪恶",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "守序邪恶是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先守序邪恶",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明守序邪恶，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.08",
+      "label": "中立邪恶",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "中立邪恶是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先中立邪恶",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明中立邪恶，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.09",
+      "label": "混乱邪恶",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "混乱邪恶是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先混乱邪恶",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明混乱邪恶，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.10",
+      "label": "利他",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "利他是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先利他",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明利他，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.11",
+      "label": "利己",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "利己是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先利己",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明利己，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.12",
+      "label": "功利",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "功利是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先功利",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明功利，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.13",
+      "label": "原则主义",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "原则主义是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先原则主义",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明原则主义，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.14",
+      "label": "结果主义",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "结果主义是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先结果主义",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明结果主义，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.15",
+      "label": "有仇必报",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "有仇必报是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先有仇必报",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明有仇必报，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.16",
+      "label": "以德报怨",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "以德报怨是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先以德报怨",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明以德报怨，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.17",
+      "label": "偏私",
+      "aliases": [
+        "护短",
+        "自己人优先",
+        "偏心"
+      ],
+      "dimension": "moral",
+      "summary": "对自己人一套标准，对外人另一套；公平不是他的第一价值。",
+      "markers": [
+        "先护自己人",
+        "对外人更冷",
+        "为亲近的人破例"
+      ],
+      "craft": [
+        "用两次对照写",
+        "让偏私伤到无辜"
+      ],
+      "pitfalls": [
+        "只写护短萌点",
+        "没有代价"
+      ],
+      "incompatible": [
+        "moral.23"
+      ],
+      "synergies": [
+        "social.18",
+        "social.07"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.18",
+      "label": "大义灭亲",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "大义灭亲是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先大义灭亲",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明大义灭亲，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.19",
+      "label": "道德洁癖",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "道德洁癖是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先道德洁癖",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明道德洁癖，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.20",
+      "label": "灰色手段",
+      "aliases": [
+        "务实",
+        "手段不干净",
+        "结果导向"
+      ],
+      "dimension": "moral",
+      "summary": "为了结果可以弄脏手，但不等于没有底线；关键是底线画在哪。",
+      "markers": [
+        "先算代价",
+        "接受交易",
+        "不介意骗对手"
+      ],
+      "craft": [
+        "把底线具体化",
+        "让手段反噬一次"
+      ],
+      "pitfalls": [
+        "无所不能",
+        "没有代价"
+      ],
+      "incompatible": [
+        "flaw.10"
+      ],
+      "synergies": [
+        "moral.12",
+        "action.01"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.21",
+      "label": "不伤无辜",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "不伤无辜是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先不伤无辜",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明不伤无辜，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.22",
+      "label": "弱肉强食",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "弱肉强食是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先弱肉强食",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明弱肉强食，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.23",
+      "label": "众生平等",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "众生平等是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先众生平等",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明众生平等，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "moral.24",
+      "label": "忠于承诺",
+      "aliases": [],
+      "dimension": "moral",
+      "summary": "忠于承诺是价值排序与底线：冲突时他把什么放在前面。",
+      "markers": [
+        "利益冲突时优先忠于承诺",
+        "被逼到墙角仍守/弃这条线"
+      ],
+      "craft": [
+        "用两难选择证明忠于承诺，不用宣言",
+        "让代价可见"
+      ],
+      "pitfalls": [
+        "口号化，没有代价",
+        "道德标签和行为相反"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.01",
+      "label": "复仇",
+      "aliases": [
+        "报仇",
+        "血债血偿"
+      ],
+      "dimension": "motivation",
+      "summary": "被过去钉住，行动的第一驱动力是让伤害过他的人付出代价。",
+      "markers": [
+        "记住细节",
+        "拒绝放下",
+        "把复仇放在关系前面"
+      ],
+      "craft": [
+        "写复仇的代价",
+        "让目标近在眼前时犹豫"
+      ],
+      "pitfalls": [
+        "复仇变爽文流水账",
+        "没有道德重量"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "flaw.04",
+        "action.17"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.02",
+      "label": "守护",
+      "aliases": [
+        "保护",
+        "看护"
+      ],
+      "dimension": "motivation",
+      "summary": "把某个人/某件事放在自己前面，行动围绕“不让他失去”。",
+      "markers": [
+        "先挡在前面",
+        "报喜不报忧",
+        "过度保护"
+      ],
+      "craft": [
+        "让守护变成控制",
+        "写被守护者的感受"
+      ],
+      "pitfalls": [
+        "守护没有边界",
+        "被守护者只是道具"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "social.18",
+        "flaw.28"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.03",
+      "label": "求生",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "求生是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕求生",
+        "失去求生会失控"
+      ],
+      "craft": [
+        "把求生落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用求生解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.04",
+      "label": "野心",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "野心是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕野心",
+        "失去野心会失控"
+      ],
+      "craft": [
+        "把野心落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用野心解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.05",
+      "label": "求知",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "求知是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕求知",
+        "失去求知会失控"
+      ],
+      "craft": [
+        "把求知落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用求知解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.06",
+      "label": "自由",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "自由是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕自由",
+        "失去自由会失控"
+      ],
+      "craft": [
+        "把自由落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用自由解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.07",
+      "label": "赎罪",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "赎罪是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕赎罪",
+        "失去赎罪会失控"
+      ],
+      "craft": [
+        "把赎罪落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用赎罪解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.08",
+      "label": "归属",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "归属是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕归属",
+        "失去归属会失控"
+      ],
+      "craft": [
+        "把归属落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用归属解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.09",
+      "label": "证明自己",
+      "aliases": [
+        "争一口气",
+        "不甘心",
+        "要被看见"
+      ],
+      "dimension": "motivation",
+      "summary": "长期被低估，行动是为了让某个人/世界承认“我可以”。",
+      "markers": [
+        "对轻视敏感",
+        "赢了也不满足",
+        "反复确认"
+      ],
+      "craft": [
+        "让证明对象具体化",
+        "写到手后仍空"
+      ],
+      "pitfalls": [
+        "只写打脸",
+        "没有内在空洞"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "flaw.05",
+        "motivation.04"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.10",
+      "label": "约定",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "约定是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕约定",
+        "失去约定会失控"
+      ],
+      "craft": [
+        "把约定落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用约定解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.11",
+      "label": "爱",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "爱是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕爱",
+        "失去爱会失控"
+      ],
+      "craft": [
+        "把爱落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用爱解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.12",
+      "label": "权力",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "权力是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕权力",
+        "失去权力会失控"
+      ],
+      "craft": [
+        "把权力落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用权力解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.13",
+      "label": "财富",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "财富是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕财富",
+        "失去财富会失控"
+      ],
+      "craft": [
+        "把财富落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用财富解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.14",
+      "label": "长生",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "长生是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕长生",
+        "失去长生会失控"
+      ],
+      "craft": [
+        "把长生落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用长生解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.15",
+      "label": "真相",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "真相是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕真相",
+        "失去真相会失控"
+      ],
+      "craft": [
+        "把真相落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用真相解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.16",
+      "label": "正义",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "正义是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕正义",
+        "失去正义会失控"
+      ],
+      "craft": [
+        "把正义落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用正义解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.17",
+      "label": "家族",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "家族是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕家族",
+        "失去家族会失控"
+      ],
+      "craft": [
+        "把家族落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用家族解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.18",
+      "label": "师门",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "师门是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕师门",
+        "失去师门会失控"
+      ],
+      "craft": [
+        "把师门落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用师门解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.19",
+      "label": "信仰",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "信仰是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕信仰",
+        "失去信仰会失控"
+      ],
+      "craft": [
+        "把信仰落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用信仰解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.20",
+      "label": "执念",
+      "aliases": [
+        "放不下",
+        "钻牛角尖"
+      ],
+      "dimension": "motivation",
+      "summary": "有一件事/一个人过不去，所有选择都会绕回它。",
+      "markers": [
+        "反复提",
+        "收集相关物",
+        "拒绝替代"
+      ],
+      "craft": [
+        "让执念和现实冲突",
+        "写执念的温柔面"
+      ],
+      "pitfalls": [
+        "执念变复读",
+        "没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "motivation.01",
+        "temperament.21"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.21",
+      "label": "好奇",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "好奇是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕好奇",
+        "失去好奇会失控"
+      ],
+      "craft": [
+        "把好奇落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用好奇解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.22",
+      "label": "安全感",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "安全感是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕安全感",
+        "失去安全感会失控"
+      ],
+      "craft": [
+        "把安全感落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用安全感解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.23",
+      "label": "被看见",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "被看见是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕被看见",
+        "失去被看见会失控"
+      ],
+      "craft": [
+        "把被看见落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用被看见解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.24",
+      "label": "弥补遗憾",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "弥补遗憾是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕弥补遗憾",
+        "失去弥补遗憾会失控"
+      ],
+      "craft": [
+        "把弥补遗憾落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用弥补遗憾解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.25",
+      "label": "打破规则",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "打破规则是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕打破规则",
+        "失去打破规则会失控"
+      ],
+      "craft": [
+        "把打破规则落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用打破规则解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "motivation.26",
+      "label": "回家",
+      "aliases": [],
+      "dimension": "motivation",
+      "summary": "回家是核心驱动：他为什么行动、为什么不肯停。",
+      "markers": [
+        "长期目标围绕回家",
+        "失去回家会失控"
+      ],
+      "craft": [
+        "把回家落到具体物件/人/承诺",
+        "让动机和恐惧互相拉扯"
+      ],
+      "pitfalls": [
+        "动机只在台词里",
+        "用回家解释一切"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.01",
+      "label": "谋定后动",
+      "aliases": [
+        "布局",
+        "算计",
+        "先计划"
+      ],
+      "dimension": "action",
+      "summary": "先收集信息、算清代价，再出手；不是不冒险，是不打无准备的仗。",
+      "markers": [
+        "先问再看",
+        "留后手",
+        "把对手的选项算进去"
+      ],
+      "craft": [
+        "写信息差和步骤",
+        "让计划失败一次"
+      ],
+      "pitfalls": [
+        "计谋万能",
+        "旁白夸聪明"
+      ],
+      "incompatible": [
+        "action.02"
+      ],
+      "synergies": [
+        "temperament.01",
+        "action.15"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.02",
+      "label": "直觉冲动",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "直觉冲动是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现直觉冲动",
+        "资源不足时更依赖直觉冲动"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让直觉冲动失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.03",
+      "label": "正面碾压",
+      "aliases": [
+        "硬刚",
+        "实力压制"
+      ],
+      "dimension": "action",
+      "summary": "不绕弯，用绝对实力/气势压过去；爽点在“挡不住”。",
+      "markers": [
+        "先亮底牌",
+        "不谈判",
+        "越拦越推"
+      ],
+      "craft": [
+        "先写对手的强，再写碾压",
+        "给碾压一个代价"
+      ],
+      "pitfalls": [
+        "对手降智",
+        "一路平推没有张力"
+      ],
+      "incompatible": [
+        "action.05"
+      ],
+      "synergies": [
+        "temperament.07",
+        "action.28"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.04",
+      "label": "借势布局",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "借势布局是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现借势布局",
+        "资源不足时更依赖借势布局"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让借势布局失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.05",
+      "label": "示弱钓鱼",
+      "aliases": [
+        "扮猪吃虎",
+        "钓鱼",
+        "引蛇出洞"
+      ],
+      "dimension": "action",
+      "summary": "故意露破绽，让对方先动；真正的杀招在后面。",
+      "markers": [
+        "先退一步",
+        "装不懂",
+        "等对方先亮牌"
+      ],
+      "craft": [
+        "让读者看到两层",
+        "钓鱼有风险"
+      ],
+      "pitfalls": [
+        "对手必上当",
+        "装弱装到真弱"
+      ],
+      "incompatible": [
+        "action.03"
+      ],
+      "synergies": [
+        "action.01",
+        "action.17"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.06",
+      "label": "极端执行",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "极端执行是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现极端执行",
+        "资源不足时更依赖极端执行"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让极端执行失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.07",
+      "label": "谨慎试探",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "谨慎试探是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现谨慎试探",
+        "资源不足时更依赖谨慎试探"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让谨慎试探失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.08",
+      "label": "先发制人",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "先发制人是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现先发制人",
+        "资源不足时更依赖先发制人"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让先发制人失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.09",
+      "label": "后发制人",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "后发制人是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现后发制人",
+        "资源不足时更依赖后发制人"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让后发制人失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.10",
+      "label": "以退为进",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "以退为进是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现以退为进",
+        "资源不足时更依赖以退为进"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让以退为进失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.11",
+      "label": "斩草除根",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "斩草除根是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现斩草除根",
+        "资源不足时更依赖斩草除根"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让斩草除根失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.12",
+      "label": "留有余地",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "留有余地是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现留有余地",
+        "资源不足时更依赖留有余地"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让留有余地失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.13",
+      "label": "单打独斗",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "单打独斗是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现单打独斗",
+        "资源不足时更依赖单打独斗"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让单打独斗失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.14",
+      "label": "借力打力",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "借力打力是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现借力打力",
+        "资源不足时更依赖借力打力"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让借力打力失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.15",
+      "label": "规则内博弈",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "规则内博弈是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现规则内博弈",
+        "资源不足时更依赖规则内博弈"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让规则内博弈失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.16",
+      "label": "掀桌",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "掀桌是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现掀桌",
+        "资源不足时更依赖掀桌"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让掀桌失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.17",
+      "label": "隐忍",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "隐忍是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现隐忍",
+        "资源不足时更依赖隐忍"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让隐忍失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.18",
+      "label": "爆发",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "爆发是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现爆发",
+        "资源不足时更依赖爆发"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让爆发失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.19",
+      "label": "迂回",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "迂回是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现迂回",
+        "资源不足时更依赖迂回"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让迂回失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.20",
+      "label": "直球",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "直球是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现直球",
+        "资源不足时更依赖直球"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让直球失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.21",
+      "label": "精细",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "精细是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现精细",
+        "资源不足时更依赖精细"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让精细失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.22",
+      "label": "粗放",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "粗放是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现粗放",
+        "资源不足时更依赖粗放"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让粗放失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.23",
+      "label": "风险偏好",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "风险偏好是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现风险偏好",
+        "资源不足时更依赖风险偏好"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让风险偏好失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.24",
+      "label": "风险厌恶",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "风险厌恶是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现风险厌恶",
+        "资源不足时更依赖风险厌恶"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让风险厌恶失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.25",
+      "label": "计划控",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "计划控是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现计划控",
+        "资源不足时更依赖计划控"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让计划控失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.26",
+      "label": "即兴",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "即兴是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现即兴",
+        "资源不足时更依赖即兴"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让即兴失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.27",
+      "label": "拖延",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "拖延是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现拖延",
+        "资源不足时更依赖拖延"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让拖延失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.28",
+      "label": "雷厉风行",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "雷厉风行是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现雷厉风行",
+        "资源不足时更依赖雷厉风行"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让雷厉风行失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.29",
+      "label": "慢热",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "慢热是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现慢热",
+        "资源不足时更依赖慢热"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让慢热失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "action.30",
+      "label": "反复横跳",
+      "aliases": [],
+      "dimension": "action",
+      "summary": "反复横跳是做事方式：遇到目标时先做什么。",
+      "markers": [
+        "行动前/行动中呈现反复横跳",
+        "资源不足时更依赖反复横跳"
+      ],
+      "craft": [
+        "写步骤和代价，不写“他很聪明”",
+        "让反复横跳失败一次"
+      ],
+      "pitfalls": [
+        "方法永远成功，没有风险",
+        "用旁白夸计谋"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.01",
+      "label": "强势支配",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "强势支配是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现强势支配",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写强势支配",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.02",
+      "label": "平等合作",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "平等合作是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现平等合作",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写平等合作",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.03",
+      "label": "讨好回避",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "讨好回避是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现讨好回避",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写讨好回避",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.04",
+      "label": "毒舌",
+      "aliases": [
+        "嘴毒",
+        "损",
+        "刻薄"
+      ],
+      "dimension": "social",
+      "summary": "用锋利的话保持距离/表达在意；毒舌不是没礼貌，是有选择地扎人。",
+      "markers": [
+        "先挑痛处",
+        "用玩笑包刀",
+        "对亲近的人更毒"
+      ],
+      "craft": [
+        "让毒舌有信息量",
+        "被扎的人有反应"
+      ],
+      "pitfalls": [
+        "为毒而毒",
+        "所有人都受着"
+      ],
+      "incompatible": [
+        "speech.18"
+      ],
+      "synergies": [
+        "flaw.24",
+        "emotion.03"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.05",
+      "label": "寡言",
+      "aliases": [
+        "话少",
+        "沉默",
+        "惜字如金"
+      ],
+      "dimension": "social",
+      "summary": "不靠说话建立关系，信息从动作和选择里出来。",
+      "markers": [
+        "能点头就不开口",
+        "一开口是重点",
+        "沉默有压力"
+      ],
+      "craft": [
+        "用别人解读他的沉默",
+        "关键句给足重量"
+      ],
+      "pitfalls": [
+        "沉默等于没性格",
+        "全程不说话"
+      ],
+      "incompatible": [
+        "social.12",
+        "speech.26"
+      ],
+      "synergies": [
+        "social.11",
+        "speech.19"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.06",
+      "label": "操控",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "操控是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现操控",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写操控",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.07",
+      "label": "护短",
+      "aliases": [
+        "护自己人",
+        "偏心",
+        "不容欺负"
+      ],
+      "dimension": "social",
+      "summary": "自己人只能自己说，外人碰一下都不行；护短是关系立场，不是道德判断。",
+      "markers": [
+        "先站队再讲理",
+        "对外人冷",
+        "为亲近的人破例"
+      ],
+      "craft": [
+        "用两次对照写",
+        "让护短撞上更大的原则"
+      ],
+      "pitfalls": [
+        "护短没有代价",
+        "双标到读者反感"
+      ],
+      "incompatible": [
+        "moral.23"
+      ],
+      "synergies": [
+        "social.18",
+        "moral.17"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.08",
+      "label": "边界感强",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "边界感强是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现边界感强",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写边界感强",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.09",
+      "label": "黏人",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "黏人是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现黏人",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写黏人",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.10",
+      "label": "疏离",
+      "aliases": [
+        "冷淡",
+        "距离感",
+        "不亲近"
+      ],
+      "dimension": "social",
+      "summary": "习惯与人保持距离，不主动进入别人的情绪，也不轻易让人进入自己。",
+      "markers": [
+        "少主动开口",
+        "不接情绪话",
+        "礼貌但不停留"
+      ],
+      "craft": [
+        "用空间距离写",
+        "让一次例外暴露在意"
+      ],
+      "pitfalls": [
+        "写成面瘫",
+        "疏离但没有渴望"
+      ],
+      "incompatible": [
+        "social.12",
+        "social.09"
+      ],
+      "synergies": [
+        "temperament.15",
+        "social.11"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.11",
+      "label": "观察型",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "观察型是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现观察型",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写观察型",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.12",
+      "label": "自来熟",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "自来熟是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现自来熟",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写自来熟",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.13",
+      "label": "礼貌疏远",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "礼貌疏远是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现礼貌疏远",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写礼貌疏远",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.14",
+      "label": "咄咄逼人",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "咄咄逼人是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现咄咄逼人",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写咄咄逼人",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.15",
+      "label": "以柔克刚",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "以柔克刚是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现以柔克刚",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写以柔克刚",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.16",
+      "label": "仗义",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "仗义是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现仗义",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写仗义",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.17",
+      "label": "凉薄",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "凉薄是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现凉薄",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写凉薄",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.18",
+      "label": "重情",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "重情是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现重情",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写重情",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.19",
+      "label": "恩怨分明",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "恩怨分明是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现恩怨分明",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写恩怨分明",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.20",
+      "label": "不记仇",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "不记仇是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现不记仇",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写不记仇",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.21",
+      "label": "慕强",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "慕强是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现慕强",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写慕强",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.22",
+      "label": "怜弱",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "怜弱是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现怜弱",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写怜弱",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.23",
+      "label": "社恐",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "社恐是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现社恐",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写社恐",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.24",
+      "label": "社牛",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "社牛是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现社牛",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写社牛",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.25",
+      "label": "领导者",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "领导者是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现领导者",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写领导者",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.26",
+      "label": "跟随者",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "跟随者是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现跟随者",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写跟随者",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.27",
+      "label": "独狼",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "独狼是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现独狼",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写独狼",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "social.28",
+      "label": "黏合剂",
+      "aliases": [],
+      "dimension": "social",
+      "summary": "黏合剂是社交姿态：他怎么靠近、推开、试探别人。",
+      "markers": [
+        "对陌生人/亲近的人呈现黏合剂",
+        "边界被碰时反应明显"
+      ],
+      "craft": [
+        "用称呼、距离、打断/沉默写黏合剂",
+        "让姿态随对象变化"
+      ],
+      "pitfalls": [
+        "对所有人都一个态度",
+        "把没礼貌当个性"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.01",
+      "label": "外放",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "外放是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现外放",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.02",
+      "label": "内敛",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "内敛是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现内敛",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.03",
+      "label": "口是心非",
+      "aliases": [
+        "嘴硬",
+        "傲娇",
+        "说反话"
+      ],
+      "dimension": "emotion",
+      "summary": "用反话/责怪表达在意；被戳穿先否认、后沉默。",
+      "markers": [
+        "说“随你”其实在等挽留",
+        "用“笨死了”表达关心",
+        "被道谢时转移话题"
+      ],
+      "craft": [
+        "让动作和台词相反",
+        "不点破",
+        "用第三方视角揭穿"
+      ],
+      "pitfalls": [
+        "写成纯傲娇模板",
+        "每句都反话，读者疲劳"
+      ],
+      "incompatible": [
+        "emotion.24",
+        "speech.15"
+      ],
+      "synergies": [
+        "flaw.24",
+        "emotion.08",
+        "social.07"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.04",
+      "label": "回避型",
+      "aliases": [
+        "逃跑型依恋",
+        "一靠近就退"
+      ],
+      "dimension": "emotion",
+      "summary": "想要亲密，但亲密一近就后退；用距离保护自己。",
+      "markers": [
+        "关系升温时找理由离开",
+        "不主动定义关系",
+        "用忙/累挡回"
+      ],
+      "craft": [
+        "写他退的那一步",
+        "让一次没退成"
+      ],
+      "pitfalls": [
+        "写成不爱",
+        "回避没有渴望"
+      ],
+      "incompatible": [
+        "social.09"
+      ],
+      "synergies": [
+        "emotion.02",
+        "emotion.12"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.05",
+      "label": "焦虑型",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "焦虑型是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现焦虑型",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.06",
+      "label": "安全型",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "安全型是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现安全型",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.07",
+      "label": "恐惧型",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "恐惧型是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现恐惧型",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.08",
+      "label": "慢热",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "慢热是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现慢热",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.09",
+      "label": "占有欲",
+      "aliases": [
+        "独占",
+        "控制",
+        "吃醋"
+      ],
+      "dimension": "emotion",
+      "summary": "把在意变成“只能是我的”；不是爱得更深，是更怕失去。",
+      "markers": [
+        "记对方和谁来往",
+        "用照顾之名限制",
+        "被拒绝时更强硬"
+      ],
+      "craft": [
+        "让占有欲伤到对方",
+        "写他意识到但停不下来"
+      ],
+      "pitfalls": [
+        "把控制写成甜",
+        "没有边界感"
+      ],
+      "incompatible": [
+        "motivation.06"
+      ],
+      "synergies": [
+        "temperament.21",
+        "flaw.06"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.10",
+      "label": "控制欲",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "控制欲是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现控制欲",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.11",
+      "label": "依赖",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "依赖是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现依赖",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.12",
+      "label": "独立",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "独立是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现独立",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.13",
+      "label": "多疑",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "多疑是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现多疑",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.14",
+      "label": "轻信",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "轻信是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现轻信",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.15",
+      "label": "深情",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "深情是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现深情",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.16",
+      "label": "薄情",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "薄情是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现薄情",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.17",
+      "label": "念旧",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "念旧是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现念旧",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.18",
+      "label": "向前看",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "向前看是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现向前看",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.19",
+      "label": "容易心软",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "容易心软是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现容易心软",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.20",
+      "label": "铁石心肠",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "铁石心肠是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现铁石心肠",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.21",
+      "label": "浪漫",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "浪漫是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现浪漫",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.22",
+      "label": "务实",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "务实是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现务实",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.23",
+      "label": "害羞",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "害羞是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现害羞",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.24",
+      "label": "坦荡",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "坦荡是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现坦荡",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.25",
+      "label": "压抑",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "压抑是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现压抑",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.26",
+      "label": "爆发型",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "爆发型是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现爆发型",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.27",
+      "label": "补偿型",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "补偿型是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现补偿型",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "emotion.28",
+      "label": "救赎型",
+      "aliases": [],
+      "dimension": "emotion",
+      "summary": "救赎型是情感/依恋方式：他怎么表达在意、怎么处理靠近。",
+      "markers": [
+        "亲密关系里呈现救赎型",
+        "被拒绝/被需要时更明显"
+      ],
+      "craft": [
+        "让动作和台词错位",
+        "写他做不到的那一步"
+      ],
+      "pitfalls": [
+        "只写甜/虐，不写机制",
+        "用标签代替具体互动"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.01",
+      "label": "战斗",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "战斗是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是战斗",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.02",
+      "label": "逃跑",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "逃跑是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是逃跑",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.03",
+      "label": "冻结",
+      "aliases": [
+        "僵住",
+        "大脑空白",
+        "动不了"
+      ],
+      "dimension": "stress",
+      "summary": "危机时身体先僵住，事后才反应过来；不是不勇敢，是系统过载。",
+      "markers": [
+        "关键一秒不动",
+        "事后手抖",
+        "反复回放"
+      ],
+      "craft": [
+        "写身体细节",
+        "让旁人误判他胆小"
+      ],
+      "pitfalls": [
+        "写成废物",
+        "每次都冻结没有变化"
+      ],
+      "incompatible": [
+        "stress.01"
+      ],
+      "synergies": [
+        "flaw.05",
+        "emotion.02"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.04",
+      "label": "讨好",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "讨好是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是讨好",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.05",
+      "label": "理性拆解",
+      "aliases": [
+        "分析",
+        "拆问题",
+        "先算"
+      ],
+      "dimension": "stress",
+      "summary": "用结构/信息把危机拆小；情绪延后处理。",
+      "markers": [
+        "先问变量",
+        "列步骤",
+        "把恐惧改写成任务"
+      ],
+      "craft": [
+        "让理性有算不到的东西",
+        "情绪在事后反扑"
+      ],
+      "pitfalls": [
+        "理性万能",
+        "没有情绪"
+      ],
+      "incompatible": [
+        "stress.11"
+      ],
+      "synergies": [
+        "temperament.01",
+        "action.01"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.06",
+      "label": "自毁",
+      "aliases": [
+        "自我破坏",
+        "把自己搭进去"
+      ],
+      "dimension": "stress",
+      "summary": "用伤害自己的方式解决问题/表达情绪；不是不怕死，是觉得自己不值得。",
+      "markers": [
+        "先把自己当筹码",
+        "拒绝帮助",
+        "成功后更空"
+      ],
+      "craft": [
+        "让自毁有逻辑",
+        "写旁人看见"
+      ],
+      "pitfalls": [
+        "自毁当酷",
+        "没有求生欲"
+      ],
+      "incompatible": [
+        "motivation.03"
+      ],
+      "synergies": [
+        "flaw.04",
+        "flaw.30"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.07",
+      "label": "迁怒",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "迁怒是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是迁怒",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.08",
+      "label": "孤立",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "孤立是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是孤立",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.09",
+      "label": "寻求支持",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "寻求支持是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是寻求支持",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.10",
+      "label": "硬扛",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "硬扛是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是硬扛",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.11",
+      "label": "崩溃",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "崩溃是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是崩溃",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.12",
+      "label": "麻木",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "麻木是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是麻木",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.13",
+      "label": "暴怒",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "暴怒是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是暴怒",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.14",
+      "label": "冷处理",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "冷处理是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是冷处理",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.15",
+      "label": "过度计划",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "过度计划是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是过度计划",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.16",
+      "label": "冒险",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "冒险是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是冒险",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.17",
+      "label": "弃子",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "弃子是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是弃子",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.18",
+      "label": "保护他人",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "保护他人是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是保护他人",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.19",
+      "label": "说谎",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "说谎是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是说谎",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "stress.20",
+      "label": "坦白",
+      "aliases": [],
+      "dimension": "stress",
+      "summary": "坦白是压力反应：危机下身体先做什么。",
+      "markers": [
+        "危机第一反应是坦白",
+        "压力越大越明显"
+      ],
+      "craft": [
+        "写身体反应先于台词",
+        "让压力反应和平时性格形成反差"
+      ],
+      "pitfalls": [
+        "所有角色都理性应对",
+        "压力反应没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.01",
+      "label": "傲慢",
+      "aliases": [
+        "自大",
+        "看不起人"
+      ],
+      "dimension": "flaw",
+      "summary": "把自己放在别人上面，听不进劝；傲慢通常有真本事，也有盲区。",
+      "markers": [
+        "先下判断",
+        "不屑解释",
+        "输不起"
+      ],
+      "craft": [
+        "让傲慢赢一次，再输一次",
+        "写他看不见的人"
+      ],
+      "pitfalls": [
+        "只会嘴上狂",
+        "没有能力支撑"
+      ],
+      "incompatible": [
+        "flaw.05"
+      ],
+      "synergies": [
+        "temperament.07",
+        "flaw.12"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.02",
+      "label": "多疑",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "多疑是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被多疑拖累",
+        "别人能利用多疑"
+      ],
+      "craft": [
+        "让多疑赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.03",
+      "label": "心软",
+      "aliases": [
+        "下不了手",
+        "容易动摇"
+      ],
+      "dimension": "flaw",
+      "summary": "关键时刻被同情/旧情拖住；心软是选择，不是无能。",
+      "markers": [
+        "放过一次",
+        "替对方找理由",
+        "事后后悔"
+      ],
+      "craft": [
+        "让心软付出代价",
+        "下一次仍然心软"
+      ],
+      "pitfalls": [
+        "心软误事但没有后果",
+        "写成圣母"
+      ],
+      "incompatible": [
+        "emotion.20"
+      ],
+      "synergies": [
+        "social.18",
+        "emotion.19"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.04",
+      "label": "执念",
+      "aliases": [
+        "放不下",
+        "钻牛角尖"
+      ],
+      "dimension": "flaw",
+      "summary": "有一件事/一个人过不去，所有选择都会绕回它。",
+      "markers": [
+        "反复提",
+        "收集相关物",
+        "拒绝替代"
+      ],
+      "craft": [
+        "让执念和现实冲突",
+        "写执念的温柔面"
+      ],
+      "pitfalls": [
+        "执念变复读",
+        "没有代价"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "motivation.01",
+        "temperament.21"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.05",
+      "label": "自卑",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "自卑是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被自卑拖累",
+        "别人能利用自卑"
+      ],
+      "craft": [
+        "让自卑赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.06",
+      "label": "控制欲",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "控制欲是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被控制欲拖累",
+        "别人能利用控制欲"
+      ],
+      "craft": [
+        "让控制欲赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.07",
+      "label": "逃避",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "逃避是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被逃避拖累",
+        "别人能利用逃避"
+      ],
+      "craft": [
+        "让逃避赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.08",
+      "label": "冲动",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "冲动是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被冲动拖累",
+        "别人能利用冲动"
+      ],
+      "craft": [
+        "让冲动赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.09",
+      "label": "轻信",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "轻信是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被轻信拖累",
+        "别人能利用轻信"
+      ],
+      "craft": [
+        "让轻信赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.10",
+      "label": "道德洁癖",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "道德洁癖是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被道德洁癖拖累",
+        "别人能利用道德洁癖"
+      ],
+      "craft": [
+        "让道德洁癖赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.11",
+      "label": "优柔寡断",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "优柔寡断是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被优柔寡断拖累",
+        "别人能利用优柔寡断"
+      ],
+      "craft": [
+        "让优柔寡断赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.12",
+      "label": "刚愎自用",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "刚愎自用是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被刚愎自用拖累",
+        "别人能利用刚愎自用"
+      ],
+      "craft": [
+        "让刚愎自用赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.13",
+      "label": "记仇",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "记仇是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被记仇拖累",
+        "别人能利用记仇"
+      ],
+      "craft": [
+        "让记仇赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.14",
+      "label": "嗜杀",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "嗜杀是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被嗜杀拖累",
+        "别人能利用嗜杀"
+      ],
+      "craft": [
+        "让嗜杀赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.15",
+      "label": "贪财",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "贪财是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被贪财拖累",
+        "别人能利用贪财"
+      ],
+      "craft": [
+        "让贪财赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.16",
+      "label": "好色",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "好色是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被好色拖累",
+        "别人能利用好色"
+      ],
+      "craft": [
+        "让好色赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.17",
+      "label": "酗酒",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "酗酒是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被酗酒拖累",
+        "别人能利用酗酒"
+      ],
+      "craft": [
+        "让酗酒赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.18",
+      "label": "赌性",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "赌性是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被赌性拖累",
+        "别人能利用赌性"
+      ],
+      "craft": [
+        "让赌性赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.19",
+      "label": "虚荣",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "虚荣是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被虚荣拖累",
+        "别人能利用虚荣"
+      ],
+      "craft": [
+        "让虚荣赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.20",
+      "label": "嫉妒",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "嫉妒是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被嫉妒拖累",
+        "别人能利用嫉妒"
+      ],
+      "craft": [
+        "让嫉妒赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.21",
+      "label": "冷漠",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "冷漠是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被冷漠拖累",
+        "别人能利用冷漠"
+      ],
+      "craft": [
+        "让冷漠赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.22",
+      "label": "讨好",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "讨好是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被讨好拖累",
+        "别人能利用讨好"
+      ],
+      "craft": [
+        "让讨好赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.23",
+      "label": "自毁",
+      "aliases": [
+        "自我破坏",
+        "把自己搭进去"
+      ],
+      "dimension": "flaw",
+      "summary": "用伤害自己的方式解决问题/表达情绪；不是不怕死，是觉得自己不值得。",
+      "markers": [
+        "先把自己当筹码",
+        "拒绝帮助",
+        "成功后更空"
+      ],
+      "craft": [
+        "让自毁有逻辑",
+        "写旁人看见"
+      ],
+      "pitfalls": [
+        "自毁当酷",
+        "没有求生欲"
+      ],
+      "incompatible": [
+        "motivation.03"
+      ],
+      "synergies": [
+        "flaw.04",
+        "flaw.30"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.24",
+      "label": "嘴硬",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "嘴硬是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被嘴硬拖累",
+        "别人能利用嘴硬"
+      ],
+      "craft": [
+        "让嘴硬赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.25",
+      "label": "路痴",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "路痴是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被路痴拖累",
+        "别人能利用路痴"
+      ],
+      "craft": [
+        "让路痴赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.26",
+      "label": "社恐",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "社恐是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被社恐拖累",
+        "别人能利用社恐"
+      ],
+      "craft": [
+        "让社恐赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.27",
+      "label": "迟钝",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "迟钝是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被迟钝拖累",
+        "别人能利用迟钝"
+      ],
+      "craft": [
+        "让迟钝赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.28",
+      "label": "过度保护",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "过度保护是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被过度保护拖累",
+        "别人能利用过度保护"
+      ],
+      "craft": [
+        "让过度保护赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.29",
+      "label": "不信任",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "不信任是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被不信任拖累",
+        "别人能利用不信任"
+      ],
+      "craft": [
+        "让不信任赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "flaw.30",
+      "label": "无安全感",
+      "aliases": [],
+      "dimension": "flaw",
+      "summary": "无安全感是缺陷/破绽：它会让人做错选择、付出代价。",
+      "markers": [
+        "关键选择被无安全感拖累",
+        "别人能利用无安全感"
+      ],
+      "craft": [
+        "让无安全感赢一次，再让角色付出代价",
+        "让缺陷和优点同源"
+      ],
+      "pitfalls": [
+        "缺陷只是萌点，从不坏事",
+        "用缺陷当借口，不写后果"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.01",
+      "label": "短句",
+      "aliases": [
+        "句子短",
+        "惜字"
+      ],
+      "dimension": "speech",
+      "summary": "说话以短句为主，停顿多，信息密度高。",
+      "markers": [
+        "一句话三五个字",
+        "少用连接词",
+        "用沉默补"
+      ],
+      "craft": [
+        "短句配动作",
+        "关键处再短"
+      ],
+      "pitfalls": [
+        "短到没有信息",
+        "所有人都短句"
+      ],
+      "incompatible": [
+        "speech.02"
+      ],
+      "synergies": [
+        "social.05",
+        "speech.19"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.02",
+      "label": "长句",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "长句是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现长句",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准长句，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.03",
+      "label": "文言",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "文言是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现文言",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准文言，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.04",
+      "label": "口语",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "口语是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现口语",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准口语，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.05",
+      "label": "毒舌",
+      "aliases": [
+        "嘴毒",
+        "损",
+        "刻薄"
+      ],
+      "dimension": "speech",
+      "summary": "用锋利的话保持距离/表达在意；毒舌不是没礼貌，是有选择地扎人。",
+      "markers": [
+        "先挑痛处",
+        "用玩笑包刀",
+        "对亲近的人更毒"
+      ],
+      "craft": [
+        "让毒舌有信息量",
+        "被扎的人有反应"
+      ],
+      "pitfalls": [
+        "为毒而毒",
+        "所有人都受着"
+      ],
+      "incompatible": [
+        "speech.18"
+      ],
+      "synergies": [
+        "flaw.24",
+        "emotion.03"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.06",
+      "label": "敬语",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "敬语是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现敬语",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准敬语，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.07",
+      "label": "命令式",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "命令式是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现命令式",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准命令式，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.08",
+      "label": "反问",
+      "aliases": [
+        "用问题回答",
+        "反将一军"
+      ],
+      "dimension": "speech",
+      "summary": "不直接回答，用问题把压力推回去。",
+      "markers": [
+        "“你觉得呢”",
+        "重复对方的话",
+        "用问题设陷阱"
+      ],
+      "craft": [
+        "反问要有目的",
+        "被反问的人有反应"
+      ],
+      "pitfalls": [
+        "每句都反问",
+        "显得油"
+      ],
+      "incompatible": [
+        "speech.15"
+      ],
+      "synergies": [
+        "temperament.12",
+        "action.01"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.09",
+      "label": "沉默",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "沉默是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现沉默",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准沉默，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.10",
+      "label": "口癖",
+      "aliases": [
+        "口头禅",
+        "习惯用语"
+      ],
+      "dimension": "speech",
+      "summary": "稳定的语言习惯，能让人不看名字认出他。",
+      "markers": [
+        "固定词/语气",
+        "紧张时更多",
+        "被别人模仿"
+      ],
+      "craft": [
+        "口癖不超过 2 个",
+        "随关系变化"
+      ],
+      "pitfalls": [
+        "口癖太多",
+        "只靠口癖区分角色"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "speech.11"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.11",
+      "label": "称呼习惯",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "称呼习惯是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现称呼习惯",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准称呼习惯，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.12",
+      "label": "少用形容词",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "少用形容词是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现少用形容词",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准少用形容词，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.13",
+      "label": "爱用比喻",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "爱用比喻是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现爱用比喻",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准爱用比喻，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.14",
+      "label": "爱掉书袋",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "爱掉书袋是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现爱掉书袋",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准爱掉书袋，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.15",
+      "label": "直白",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "直白是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现直白",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准直白，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.16",
+      "label": "委婉",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "委婉是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现委婉",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准委婉，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.17",
+      "label": "阴阳怪气",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "阴阳怪气是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现阴阳怪气",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准阴阳怪气，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.18",
+      "label": "温柔",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "温柔是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现温柔",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准温柔，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.19",
+      "label": "冷硬",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "冷硬是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现冷硬",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准冷硬，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.20",
+      "label": "语速快",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "语速快是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现语速快",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准语速快，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.21",
+      "label": "语速慢",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "语速慢是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现语速慢",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准语速慢，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.22",
+      "label": "结巴",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "结巴是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现结巴",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准结巴，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.23",
+      "label": "自言自语",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "自言自语是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现自言自语",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准自言自语，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.24",
+      "label": "爱打断",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "爱打断是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现爱打断",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准爱打断，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.25",
+      "label": "不爱解释",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "不爱解释是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现不爱解释",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准不爱解释，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.26",
+      "label": "爱说教",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "爱说教是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现爱说教",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准爱说教，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.27",
+      "label": "爱开玩笑",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "爱开玩笑是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现爱开玩笑",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准爱开玩笑，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.28",
+      "label": "不会撒谎",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "不会撒谎是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现不会撒谎",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准不会撒谎，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.29",
+      "label": "撒谎不眨眼",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "撒谎不眨眼是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现撒谎不眨眼",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准撒谎不眨眼，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "speech.30",
+      "label": "爱用典故",
+      "aliases": [],
+      "dimension": "speech",
+      "summary": "爱用典故是说话方式标签，关注句子怎么出来，不是性格本身。",
+      "markers": [
+        "对话中稳定出现爱用典故",
+        "紧张/亲密时更明显"
+      ],
+      "craft": [
+        "用对话样本校准爱用典故，不靠形容词",
+        "让说话方式随关系/情境轻微变化"
+      ],
+      "pitfalls": [
+        "每个角色都同一种口癖",
+        "为风格牺牲信息"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.01",
+      "label": "冷漠→守护",
+      "aliases": [
+        "从冷到暖",
+        "被驯化"
+      ],
+      "dimension": "arc",
+      "summary": "从“与我无关”走到“我来挡”；不是变温柔，是有了要护的人。",
+      "markers": [
+        "前期不沾事",
+        "中期破例",
+        "后期主动挡"
+      ],
+      "craft": [
+        "用三次选择写变化",
+        "让旧冷漠回潮"
+      ],
+      "pitfalls": [
+        "一夜转性",
+        "只写甜"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "social.10",
+        "motivation.02"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.02",
+      "label": "天真→清醒",
+      "aliases": [
+        "成长",
+        "看清世界"
+      ],
+      "dimension": "arc",
+      "summary": "从相信规则/好人，到看见代价和灰色；清醒不是变坏。",
+      "markers": [
+        "前期轻信",
+        "中期被骗",
+        "后期仍选择善意"
+      ],
+      "craft": [
+        "让代价具体",
+        "保留一点天真"
+      ],
+      "pitfalls": [
+        "黑化即成长",
+        "说教"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "temperament.18",
+        "arc.14"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.03",
+      "label": "懦弱→担当",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "懦弱→担当是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“懦弱”",
+        "转折后走向“担当”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.04",
+      "label": "复仇→放下",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "复仇→放下是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“复仇”",
+        "转折后走向“放下”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.05",
+      "label": "利己→利他",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "利己→利他是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“利己”",
+        "转折后走向“利他”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.06",
+      "label": "守序→质疑",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "守序→质疑是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“守序”",
+        "转折后走向“质疑”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.07",
+      "label": "混乱→建立",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "混乱→建立是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“混乱”",
+        "转折后走向“建立”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.08",
+      "label": "自卑→自信",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "自卑→自信是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“自卑”",
+        "转折后走向“自信”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.09",
+      "label": "傲慢→谦卑",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "傲慢→谦卑是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“傲慢”",
+        "转折后走向“谦卑”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.10",
+      "label": "依赖→独立",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "依赖→独立是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“依赖”",
+        "转折后走向“独立”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.11",
+      "label": "逃避→面对",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "逃避→面对是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“逃避”",
+        "转折后走向“面对”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.12",
+      "label": "仇恨→理解",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "仇恨→理解是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“仇恨”",
+        "转折后走向“理解”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.13",
+      "label": "工具人→自我",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "工具人→自我是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“工具人”",
+        "转折后走向“自我”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.14",
+      "label": "理想→现实",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "理想→现实是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“理想”",
+        "转折后走向“现实”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.15",
+      "label": "现实→理想",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "现实→理想是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“现实”",
+        "转折后走向“理想”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.16",
+      "label": "孤独→连接",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "孤独→连接是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“孤独”",
+        "转折后走向“连接”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.17",
+      "label": "暴戾→克制",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "暴戾→克制是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“暴戾”",
+        "转折后走向“克制”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.18",
+      "label": "克制→爆发",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "克制→爆发是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“克制”",
+        "转折后走向“爆发”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.19",
+      "label": "迷茫→信念",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "迷茫→信念是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“迷茫”",
+        "转折后走向“信念”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "arc.20",
+      "label": "信念→崩塌",
+      "aliases": [],
+      "dimension": "arc",
+      "summary": "信念→崩塌是成长弧光，不是性格标签；它描述从哪到哪的变化。",
+      "markers": [
+        "早期呈现“信念”",
+        "转折后走向“崩塌”",
+        "内核保留一处不变"
+      ],
+      "craft": [
+        "把弧光落到 3 个具体选择，而不是旁白宣布",
+        "让旧习惯在关键时刻回潮"
+      ],
+      "pitfalls": [
+        "弧光一夜完成，没有代价",
+        "只写“成长了”，不写失去了什么"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.01",
+      "label": "废柴逆袭",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "废柴逆袭是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以废柴逆袭的核心困境出场",
+        "关系/剧情围绕废柴逆袭展开"
+      ],
+      "craft": [
+        "先写废柴逆袭的代价，再写爽点",
+        "给废柴逆袭一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.02",
+      "label": "天才流",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "天才流是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以天才流的核心困境出场",
+        "关系/剧情围绕天才流展开"
+      ],
+      "craft": [
+        "先写天才流的代价，再写爽点",
+        "给天才流一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.03",
+      "label": "重生",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "重生是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以重生的核心困境出场",
+        "关系/剧情围绕重生展开"
+      ],
+      "craft": [
+        "先写重生的代价，再写爽点",
+        "给重生一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.04",
+      "label": "穿越",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "穿越是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以穿越的核心困境出场",
+        "关系/剧情围绕穿越展开"
+      ],
+      "craft": [
+        "先写穿越的代价，再写爽点",
+        "给穿越一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.05",
+      "label": "系统",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "系统是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以系统的核心困境出场",
+        "关系/剧情围绕系统展开"
+      ],
+      "craft": [
+        "先写系统的代价，再写爽点",
+        "给系统一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.06",
+      "label": "马甲",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "马甲是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以马甲的核心困境出场",
+        "关系/剧情围绕马甲展开"
+      ],
+      "craft": [
+        "先写马甲的代价，再写爽点",
+        "给马甲一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.07",
+      "label": "团宠",
+      "aliases": [
+        "被 everyone 宠",
+        "团宠主角"
+      ],
+      "dimension": "archetype",
+      "summary": "被一群人真心偏爱；爽点在“有人撑腰”，难点在“为什么值得”。",
+      "markers": [
+        "多人护",
+        "犯错有人兜",
+        "被偏爱也有压力"
+      ],
+      "craft": [
+        "写偏爱的原因",
+        "让团宠失去一次"
+      ],
+      "pitfalls": [
+        "无脑宠",
+        "配角工具人"
+      ],
+      "incompatible": [
+        "social.27"
+      ],
+      "synergies": [
+        "social.12",
+        "social.07"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.08",
+      "label": "美强惨",
+      "aliases": [
+        "又美又强又惨",
+        "战损"
+      ],
+      "dimension": "archetype",
+      "summary": "外形/能力都强，但命运持续收走他在意的东西；爽与虐同源。",
+      "markers": [
+        "越强越失去",
+        "伤/病/旧账",
+        "拒绝被同情"
+      ],
+      "craft": [
+        "先写强，再写代价",
+        "惨不能只靠旁白"
+      ],
+      "pitfalls": [
+        "为惨而惨",
+        "只剩设定"
+      ],
+      "incompatible": [],
+      "synergies": [
+        "temperament.21",
+        "flaw.04",
+        "temperament.15"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.09",
+      "label": "病娇",
+      "aliases": [
+        "偏执爱",
+        "危险恋人"
+      ],
+      "dimension": "archetype",
+      "summary": "以爱为名的极端占有；温柔和伤害同源，不能只写萌。",
+      "markers": [
+        "过度关注",
+        "排除威胁",
+        "自伤/伤人"
+      ],
+      "craft": [
+        "写日常里的控制",
+        "让被爱者有窒息感"
+      ],
+      "pitfalls": [
+        "美化控制",
+        "没有边界"
+      ],
+      "incompatible": [
+        "moral.05"
+      ],
+      "synergies": [
+        "emotion.09",
+        "temperament.21",
+        "emotion.03"
+      ],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.10",
+      "label": "忠犬",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "忠犬是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以忠犬的核心困境出场",
+        "关系/剧情围绕忠犬展开"
+      ],
+      "craft": [
+        "先写忠犬的代价，再写爽点",
+        "给忠犬一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.11",
+      "label": "白月光",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "白月光是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以白月光的核心困境出场",
+        "关系/剧情围绕白月光展开"
+      ],
+      "craft": [
+        "先写白月光的代价，再写爽点",
+        "给白月光一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.12",
+      "label": "朱砂痣",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "朱砂痣是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以朱砂痣的核心困境出场",
+        "关系/剧情围绕朱砂痣展开"
+      ],
+      "craft": [
+        "先写朱砂痣的代价，再写爽点",
+        "给朱砂痣一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.13",
+      "label": "黑月光",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "黑月光是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以黑月光的核心困境出场",
+        "关系/剧情围绕黑月光展开"
+      ],
+      "craft": [
+        "先写黑月光的代价，再写爽点",
+        "给黑月光一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.14",
+      "label": "疯批美人",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "疯批美人是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以疯批美人的核心困境出场",
+        "关系/剧情围绕疯批美人展开"
+      ],
+      "craft": [
+        "先写疯批美人的代价，再写爽点",
+        "给疯批美人一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.15",
+      "label": "高岭之花",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "高岭之花是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以高岭之花的核心困境出场",
+        "关系/剧情围绕高岭之花展开"
+      ],
+      "craft": [
+        "先写高岭之花的代价，再写爽点",
+        "给高岭之花一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.16",
+      "label": "狐狸精",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "狐狸精是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以狐狸精的核心困境出场",
+        "关系/剧情围绕狐狸精展开"
+      ],
+      "craft": [
+        "先写狐狸精的代价，再写爽点",
+        "给狐狸精一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.17",
+      "label": "绿茶",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "绿茶是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以绿茶的核心困境出场",
+        "关系/剧情围绕绿茶展开"
+      ],
+      "craft": [
+        "先写绿茶的代价，再写爽点",
+        "给绿茶一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.18",
+      "label": "白莲花",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "白莲花是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以白莲花的核心困境出场",
+        "关系/剧情围绕白莲花展开"
+      ],
+      "craft": [
+        "先写白莲花的代价，再写爽点",
+        "给白莲花一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.19",
+      "label": "圣母",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "圣母是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以圣母的核心困境出场",
+        "关系/剧情围绕圣母展开"
+      ],
+      "craft": [
+        "先写圣母的代价，再写爽点",
+        "给圣母一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.20",
+      "label": "圣父",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "圣父是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以圣父的核心困境出场",
+        "关系/剧情围绕圣父展开"
+      ],
+      "craft": [
+        "先写圣父的代价，再写爽点",
+        "给圣父一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.21",
+      "label": "龙傲天",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "龙傲天是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以龙傲天的核心困境出场",
+        "关系/剧情围绕龙傲天展开"
+      ],
+      "craft": [
+        "先写龙傲天的代价，再写爽点",
+        "给龙傲天一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.22",
+      "label": "玛丽苏",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "玛丽苏是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以玛丽苏的核心困境出场",
+        "关系/剧情围绕玛丽苏展开"
+      ],
+      "craft": [
+        "先写玛丽苏的代价，再写爽点",
+        "给玛丽苏一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.23",
+      "label": "万人迷",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "万人迷是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以万人迷的核心困境出场",
+        "关系/剧情围绕万人迷展开"
+      ],
+      "craft": [
+        "先写万人迷的代价，再写爽点",
+        "给万人迷一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.24",
+      "label": "扫把星",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "扫把星是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以扫把星的核心困境出场",
+        "关系/剧情围绕扫把星展开"
+      ],
+      "craft": [
+        "先写扫把星的代价，再写爽点",
+        "给扫把星一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.25",
+      "label": "天选之子",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "天选之子是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以天选之子的核心困境出场",
+        "关系/剧情围绕天选之子展开"
+      ],
+      "craft": [
+        "先写天选之子的代价，再写爽点",
+        "给天选之子一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.26",
+      "label": "反派BOSS",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "反派BOSS是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以反派BOSS的核心困境出场",
+        "关系/剧情围绕反派BOSS展开"
+      ],
+      "craft": [
+        "先写反派BOSS的代价，再写爽点",
+        "给反派BOSS一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.27",
+      "label": "幕后黑手",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "幕后黑手是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以幕后黑手的核心困境出场",
+        "关系/剧情围绕幕后黑手展开"
+      ],
+      "craft": [
+        "先写幕后黑手的代价，再写爽点",
+        "给幕后黑手一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.28",
+      "label": "扮猪吃虎",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "扮猪吃虎是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以扮猪吃虎的核心困境出场",
+        "关系/剧情围绕扮猪吃虎展开"
+      ],
+      "craft": [
+        "先写扮猪吃虎的代价，再写爽点",
+        "给扮猪吃虎一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.29",
+      "label": "大器晚成",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "大器晚成是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以大器晚成的核心困境出场",
+        "关系/剧情围绕大器晚成展开"
+      ],
+      "craft": [
+        "先写大器晚成的代价，再写爽点",
+        "给大器晚成一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.30",
+      "label": "少年感",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "少年感是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以少年感的核心困境出场",
+        "关系/剧情围绕少年感展开"
+      ],
+      "craft": [
+        "先写少年感的代价，再写爽点",
+        "给少年感一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.31",
+      "label": "爹系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "爹系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以爹系的核心困境出场",
+        "关系/剧情围绕爹系展开"
+      ],
+      "craft": [
+        "先写爹系的代价，再写爽点",
+        "给爹系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.32",
+      "label": "妈系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "妈系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以妈系的核心困境出场",
+        "关系/剧情围绕妈系展开"
+      ],
+      "craft": [
+        "先写妈系的代价，再写爽点",
+        "给妈系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.33",
+      "label": "姐系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "姐系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以姐系的核心困境出场",
+        "关系/剧情围绕姐系展开"
+      ],
+      "craft": [
+        "先写姐系的代价，再写爽点",
+        "给姐系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.34",
+      "label": "妹系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "妹系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以妹系的核心困境出场",
+        "关系/剧情围绕妹系展开"
+      ],
+      "craft": [
+        "先写妹系的代价，再写爽点",
+        "给妹系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.35",
+      "label": "犬系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "犬系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以犬系的核心困境出场",
+        "关系/剧情围绕犬系展开"
+      ],
+      "craft": [
+        "先写犬系的代价，再写爽点",
+        "给犬系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.36",
+      "label": "猫系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "猫系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以猫系的核心困境出场",
+        "关系/剧情围绕猫系展开"
+      ],
+      "craft": [
+        "先写猫系的代价，再写爽点",
+        "给猫系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.37",
+      "label": "狼系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "狼系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以狼系的核心困境出场",
+        "关系/剧情围绕狼系展开"
+      ],
+      "craft": [
+        "先写狼系的代价，再写爽点",
+        "给狼系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.38",
+      "label": "狐系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "狐系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以狐系的核心困境出场",
+        "关系/剧情围绕狐系展开"
+      ],
+      "craft": [
+        "先写狐系的代价，再写爽点",
+        "给狐系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.39",
+      "label": "蛇系",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "蛇系是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以蛇系的核心困境出场",
+        "关系/剧情围绕蛇系展开"
+      ],
+      "craft": [
+        "先写蛇系的代价，再写爽点",
+        "给蛇系一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    },
+    {
+      "id": "archetype.40",
+      "label": "病弱",
+      "aliases": [],
+      "dimension": "archetype",
+      "summary": "病弱是网文/同人常见的角色原型标签，用于检索和组合，不等同于完整人设。",
+      "markers": [
+        "常以病弱的核心困境出场",
+        "关系/剧情围绕病弱展开"
+      ],
+      "craft": [
+        "先写病弱的代价，再写爽点",
+        "给病弱一个反套路的具体行为"
+      ],
+      "pitfalls": [
+        "把原型当人设，角色变成模板",
+        "只堆标签，不写选择和代价"
+      ],
+      "incompatible": [],
+      "synergies": [],
+      "archetypes": [],
+      "source": "builtin",
+      "version": 1
+    }
+  ]
+}

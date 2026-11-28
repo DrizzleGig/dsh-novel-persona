@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "title": "Persona",
+    "detail": "docs/DETAIL.md",
+    "description": "Character bibles, book-level hard constraints and persona-driven craft notes. Writes only .dsh-novel-persona/; never edits prose or other plugins."
+  },
+  "name": "Persona",
+  "description": "Persona bible + hard constraints + persona-driven craft library; five sidebar pages: People, Tags, Learn, Constraints, Settings."
+}
