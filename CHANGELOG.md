@@ -1,13 +1,14 @@
 # CHANGELOG
 
-## Unreleased（0.2.0-dev.1）
+## 0.2.0 — 2026-11-29 · P0：OOC/关系/强度/项目标签/批量抓取
 
-- OOC 检查 0.2：硬/强约束引文、说话禁忌、知识边界（含否定保护）、互斥标签；返回 blocker/warning 与建议，不改正文。客户端「约束」页新增写后检查卡。
-- 关系图：人物卡 relations 编辑 + 人物页邻接图；简报 Markdown/JSON 带关系。
+- OOC 检查 0.2：硬/强约束引文、说话禁忌、知识边界（含否定/双重否定保护）、互斥标签、enforcement；返回 blocker/warning 与建议，不改正文。客户端「约束」页新增写后检查卡。
+- 关系图：人物卡 relations 编辑 + 人物页邻接图；简报 Markdown/JSON 带关系（称呼/态度/边界/未说破）。
 - 标签强度 1–5：人物卡 `tagIntensity`，简报显示 `冷静(5)`。
-- 项目级标签包：自定义标签可写 `projects/<id>/tags/custom.json`；全局旧标签兼容，本书标签不与全局同 id。
+- 项目级标签包：自定义标签可写 `projects/<id>/tags/custom.json`；全局旧标签兼容，本书标签不与全局同 id；删除带 scope，缺失标签不扫卡。
 - 批量抓取队列：最多 20 页、顺序、1500–5000ms 间隔、逐页入库、needsLogin 停手、可取消；`persona_browser_capture_batch` / `persona_list_captures`。
-- 测试 77/77；0.2 尚未发布，npm/GitHub 最新仍 0.1.3。
+- kit 快照导入：kit 0.7.4 读取 persona 快照，hash 校验、同 revision no-op、diff、导入 proposed、更新回 proposed。
+- 测试 77/77；Codex P0 标签删除已复审闭合。
 
 ## 0.1.3
 
