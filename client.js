@@ -64,6 +64,8 @@ window.__ModuleLoader__.load({
         invoke("browserStatus", []),
         invoke("browserCapture", [param("options", obj)]),
         invoke("browserSearch", [param("options", obj)]),
+        invoke("browserCaptureBatch", [param("options", obj)]),
+        invoke("listCaptures", [param("options", obj)]),
         invoke("browserStop", []),
         invoke("learn", [param("options", obj)]),
         invoke("jobStatus", [param("options", obj)]),
@@ -74,7 +76,7 @@ window.__ModuleLoader__.load({
       ],
     };
 
-    const VERSION = "0.1.3";
+    const VERSION = "0.2.0-dev.1";
     const BG_THEMES = [
       { id: "auto", name: "跟随宿主", bg: "transparent" },
       { id: "paper", name: "素纸", bg: "#f7f6f2" },
@@ -1768,9 +1770,11 @@ window.__ModuleLoader__.load({
       const [selectedTags, setSelectedTags] = React.useState([]);
       const [cardTagQuery, setCardTagQuery] = React.useState("");
       const [showCustomTag, setShowCustomTag] = React.useState(false);
-      const [customTagForm, setCustomTagForm] = React.useState({ id: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
+      const [customTagForm, setCustomTagForm] = React.useState({ id: "", scope: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
       const [manualText, setManualText] = React.useState("");
       const [manualUrl, setManualUrl] = React.useState("");
+      const [captureUrls, setCaptureUrls] = React.useState("");
+      const [captures, setCaptures] = React.useState([]);
       const [browserEngine, setBrowserEngine] = React.useState("bing");
       const [browserSession, setBrowserSession] = React.useState(null);
       const [searchQuery, setSearchQuery] = React.useState("");
@@ -1784,6 +1788,9 @@ window.__ModuleLoader__.load({
       const [job, setJob] = React.useState(null);
       const [brief, setBrief] = React.useState(null);
       const [constraintDraft, setConstraintDraft] = React.useState({ scope: "character", kind: "taboo", strength: "hard", statement: "", targetId: "" });
+      const [checkText, setCheckText] = React.useState("");
+      const [checkChapter, setCheckChapter] = React.useState("");
+      const [checkResult, setCheckResult] = React.useState(null);
       const [conflicts, setConflicts] = React.useState([]);
       const [snapshot, setSnapshot] = React.useState(null);
       const [settings, setSettings] = React.useState(null);
@@ -1833,9 +1840,9 @@ window.__ModuleLoader__.load({
         setCraft(unwrap(craftValue).craft || []);
       };
 
-      const refreshTags = async () => {
+      const refreshTags = async (pid = projectId) => {
         try {
-          const tagsValue = unwrap(await remote.listTags(sessionId, {}));
+          const tagsValue = unwrap(await remote.listTags(sessionId, { projectId: pid }));
           const tags = Array.isArray(tagsValue?.tags) ? tagsValue.tags : [];
           if (tags.length) {
             setAllTags(tags);
@@ -1868,7 +1875,7 @@ window.__ModuleLoader__.load({
         setProjectId(nextPid);
         await loadProject(nextPid, seq);
         if (seq !== loadSeqRef.current) return;
-        await refreshTags();
+        await refreshTags(nextPid);
         if (seq !== loadSeqRef.current) return;
         setPhase("ready");
       };
@@ -1884,11 +1891,17 @@ window.__ModuleLoader__.load({
           try {
             const value = unwrap(await remote.jobStatus(sessionId, { jobId: job.jobId }));
             if (!alive) return;
-            setJob(value.job);
             if (value.job?.status === "succeeded") {
-              await loadProject(projectId);
-              flash("任务完成");
+              const pid = projectId;
+              await loadProject(pid);
+              if (value.job?.kind === "browser-capture") {
+                const captured = unwrap(await remote.listCaptures(sessionId, { projectId: pid }));
+                if (alive && projectIdRef.current === pid) setCaptures(captured.captures || []);
+              }
+              if (!alive) return;
             }
+            setJob(value.job);
+            if (value.job?.status === "succeeded") flash("任务完成");
           } catch (e) {
             if (alive) setError(String(e?.message ?? e));
           }
@@ -1984,8 +1997,23 @@ window.__ModuleLoader__.load({
       const toggleCardTag = (tagId) => {
         if (!cardDraft) return;
         const tags = new Set(cardDraft.tags || []);
-        if (tags.has(tagId)) tags.delete(tagId); else tags.add(tagId);
-        setCardDraft({ ...cardDraft, tags: [...tags] });
+        const intensity = { ...(cardDraft.tagIntensity || {}) };
+        if (tags.has(tagId)) {
+          tags.delete(tagId);
+          delete intensity[tagId];
+        } else {
+          tags.add(tagId);
+          intensity[tagId] = intensity[tagId] || 3;
+        }
+        setCardDraft({ ...cardDraft, tags: [...tags], tagIntensity: intensity });
+      };
+
+      const setCardTagIntensity = (tagId, value) => {
+        if (!cardDraft) return;
+        setCardDraft({
+          ...cardDraft,
+          tagIntensity: { ...(cardDraft.tagIntensity || {}), [tagId]: Math.min(5, Math.max(1, Number(value) || 3)) },
+        });
       };
 
       const saveCustomTag = () => run(async () => {
@@ -1994,6 +2022,8 @@ window.__ModuleLoader__.load({
         const split = (value) => String(value || "").split(/[\n,，]/).map((item) => item.trim()).filter(Boolean);
         const value = unwrap(await remote.saveTag(sessionId, {
           ...(customTagForm.id ? { id: customTagForm.id } : {}),
+          projectId,
+          scope: customTagForm.scope || (projectId ? "project" : "global"),
           label,
           dimension: customTagForm.dimension,
           summary: customTagForm.summary.trim(),
@@ -2001,18 +2031,19 @@ window.__ModuleLoader__.load({
           craft: split(customTagForm.craft),
           pitfalls: split(customTagForm.pitfalls),
         }));
+        if (projectIdRef.current !== projectId) return value;
         await refreshTags();
-        setCustomTagForm({ id: "", label: "", dimension: customTagForm.dimension, summary: "", markers: "", craft: "", pitfalls: "" });
+        setCustomTagForm({ id: "", scope: "", label: "", dimension: customTagForm.dimension, summary: "", markers: "", craft: "", pitfalls: "" });
         setShowCustomTag(false);
         return value;
       }, "自定义标签已保存");
 
       const deleteCustomTag = (tag) => {
         if (!tag) return;
-        if (!window.confirm(`删除自定义标签「${tag.label}」？所有人物卡上的该标签也会移除。`)) return;
+        if (!window.confirm(`删除${tag.scope === "project" ? "本书" : "全局"}自定义标签「${tag.label}」？所有人物卡上的该标签也会移除。`)) return;
         run(async () => {
           const pid = projectId;
-          unwrap(await remote.deleteTag(sessionId, { tagId: tag.id }));
+          unwrap(await remote.deleteTag(sessionId, { tagId: tag.id, projectId, scope: tag.scope === "project" ? "project" : "global" }));
           if (projectIdRef.current !== pid) return;
           await refreshTags();
           await loadProject(pid);
@@ -2119,6 +2150,35 @@ window.__ModuleLoader__.load({
         setBrowserSession(null);
       }, "登录浏览器已关闭");
 
+      const loadCaptures = () => run(async () => {
+        if (!projectId) throw new Error("先选择项目。");
+        const pid = projectId;
+        const value = unwrap(await remote.listCaptures(sessionId, { projectId: pid }));
+        if (projectIdRef.current !== pid) return value;
+        setCaptures(value.captures || []);
+        return value;
+      });
+
+      const doCaptureBatch = () => run(async () => {
+        if (!projectId) throw new Error("先选择项目。");
+        const urls = captureUrls.split(/\r?\n/).map((value) => value.trim()).filter(Boolean);
+        if (!urls.length) throw new Error("每行填一个要抓取的页面 URL。");
+        if (urls.length > 20) throw new Error("一次最多抓取 20 页。");
+        const pid = projectId;
+        const value = unwrap(await remote.browserCaptureBatch(sessionId, { projectId: pid, urls, intervalMs: 2000 }));
+        if (projectIdRef.current !== pid) return value;
+        setJob(value);
+        setCaptures([]);
+        return value;
+      }, "批量抓取已排队；逐页入库，可取消");
+
+      const cancelJob = () => run(async () => {
+        if (!job?.jobId) return null;
+        const value = unwrap(await remote.cancelJob(sessionId, { jobId: job.jobId }));
+        setJob(value.job || value);
+        return value;
+      }, "已请求取消任务");
+
       const doSearch = () => run(async () => {
         if (!projectId) throw new Error("先选择项目。");
         if (!selectedTags.length && !searchQuery.trim()) throw new Error("先勾选标签，或输入检索词。");
@@ -2150,7 +2210,17 @@ window.__ModuleLoader__.load({
         setProjectId(id);
         setSelectedCardId(""); setCardDraft(null);
         draftBaseRevisionRef.current = null;
-        run(async () => { await loadProject(id); });
+        setTagDetail(null);
+        setSelectedTags([]);
+        setShowCustomTag(false);
+        setCheckResult(null);
+        setCaptures([]);
+        setJob(null);
+        setAllTags([]);
+        run(async () => {
+          await loadProject(id);
+          await refreshTags(id);
+        });
       };
 
       const doLearn = () => run(async () => {
@@ -2255,6 +2325,21 @@ window.__ModuleLoader__.load({
         setConflicts(value.conflicts || []);
       });
 
+      const runCheck = () => run(async () => {
+        if (!projectId) throw new Error("先选择项目。");
+        if (!checkText.trim()) throw new Error("先粘贴要检查的草稿。");
+        const pid = projectId;
+        const chapter = Number(checkChapter);
+        const value = unwrap(await remote.check(sessionId, {
+          projectId: pid,
+          text: checkText,
+          chapter: Number.isFinite(chapter) && chapter > 0 ? chapter : undefined,
+        }));
+        if (projectIdRef.current !== pid) return value;
+        setCheckResult(value);
+        return value;
+      }, "写后检查完成；未修改正文");
+
       const makeBrief = () => run(async () => {
         const value = unwrap(await remote.brief(sessionId, { projectId, maxChars: 6000 }));
         setBrief(value);
@@ -2298,6 +2383,23 @@ window.__ModuleLoader__.load({
               h("div", { style: S.small }, (card.tags || []).slice(0, 4).map((id) => allTags.find((tag) => tag.id === id)?.label || id).join("、") || "还没有标签"),
             )) : h("div", { style: S.card }, "还没有人物。点「新建人物」，或到「学习」页导入小说抽取。"),
           ),
+          (() => {
+            const edges = cards.flatMap((card) => (card.relations || []).map((relation) => ({ from: card, relation })))
+              .filter(({ relation }) => relation.targetName);
+            return edges.length ? h("div", { style: S.card },
+              h("div", { style: S.row }, h("strong", null, "关系图"), h("span", { style: S.small }, `${edges.length} 条关系`)),
+              h("div", { style: S.small }, "点一行选中发起人；关系在人物卡里编辑。"),
+              edges.map(({ from, relation }, index) => h("button", {
+                key: `${from.personaId}:${relation.targetName}:${index}`,
+                type: "button",
+                onClick: () => selectCard(from),
+                style: { display: "block", width: "100%", textAlign: "left", border: `1px solid ${C.line}`, background: C.card, color: C.ink, borderRadius: 8, padding: "5px 7px", marginTop: 4, cursor: "pointer", fontFamily: C.sans, fontSize: 11 },
+              },
+                h("div", null, `${from.name} → ${relation.targetName}`),
+                h("div", { style: S.small }, [relation.address ? `称呼「${relation.address}」` : "", relation.attitude, relation.boundary ? `边界：${relation.boundary}` : "", relation.secret ? `未说破：${relation.secret}` : ""].filter(Boolean).join(" · ")),
+              )),
+            ) : null;
+          })(),
           cardDraft ? renderCardEditor() : null,
         );
       }
@@ -2314,11 +2416,24 @@ window.__ModuleLoader__.load({
           ),
           h("div", { style: S.label }, "一句话"),
           h("input", { style: S.input, value: draft.summary || "", onChange: (e) => setCardDraft({ ...draft, summary: e.target.value }), placeholder: "表面温和，实则极护短……" }),
-          h("div", { style: S.label }, "标签"),
+          h("div", { style: S.label }, "标签（1–5 强度）"),
           h("div", null,
             (draft.tags || []).map((id) => {
               const tag = allTags.find((item) => item.id === id);
-              return h("span", { key: id, style: S.chip(true), onClick: () => toggleCardTag(id) }, `${tag?.label || id} ×`);
+              return h("span", {
+                key: id,
+                style: { ...S.chip(true), display: "inline-flex", alignItems: "center", gap: 3, padding: "1px 5px" },
+              },
+                h("span", null, tag?.label || id),
+                h("select", {
+                  title: "标签强度 1–5",
+                  value: draft.tagIntensity?.[id] || 3,
+                  onClick: (event) => event.stopPropagation(),
+                  onChange: (event) => setCardTagIntensity(id, event.target.value),
+                  style: { border: 0, background: "transparent", color: C.accent, fontSize: 10, fontFamily: C.sans, cursor: "pointer", padding: 0 },
+                }, [1, 2, 3, 4, 5].map((level) => h("option", { key: level, value: level }, level))),
+                h("button", { type: "button", style: { border: 0, background: "transparent", color: C.accent, cursor: "pointer", fontSize: 11, padding: 0 }, onClick: () => toggleCardTag(id) }, "×"),
+              );
             }),
           ),
           h("div", { style: { maxHeight: 150, overflow: "auto", border: `1px solid ${C.line}`, borderRadius: 8, padding: 4, marginTop: 4 } },
@@ -2345,6 +2460,26 @@ window.__ModuleLoader__.load({
           ),
           h("div", { style: S.label }, "不知道的事（逗号分隔）"),
           h("input", { style: S.input, value: (draft.knowledge?.doesNotKnow || []).join("，"), onChange: (e) => setCardDraft({ ...draft, knowledge: { ...(draft.knowledge || {}), doesNotKnow: e.target.value.split(/[,，]/).map((v) => v.trim()).filter(Boolean) } }), placeholder: "自己的身世" }),
+          h("div", { style: S.label }, "关系（称呼 / 态度 / 边界 / 未说破）"),
+          h("div", null, (draft.relations || []).map((relation, index) => {
+            const update = (patch) => setCardDraft({
+              ...draft,
+              relations: (draft.relations || []).map((item, i) => i === index ? { ...item, ...patch } : item),
+            });
+            return h("div", { key: relation.relationId || `${relation.targetName || "relation"}:${index}`, style: { border: `1px solid ${C.line}`, borderRadius: 8, padding: 5, marginTop: 4 } },
+              h("div", { style: S.row },
+                h("input", { style: { ...S.input, flex: 2 }, value: relation.targetName || "", onChange: (e) => update({ targetName: e.target.value }), placeholder: "对方名字" }),
+                h("input", { style: { ...S.input, flex: 1 }, value: relation.address || "", onChange: (e) => update({ address: e.target.value }), placeholder: "称呼" }),
+                h("button", { style: { ...S.danger, padding: "3px 7px" }, onClick: () => setCardDraft({ ...draft, relations: (draft.relations || []).filter((_, i) => i !== index) }) }, "×"),
+              ),
+              h("div", { style: S.row },
+                h("input", { style: { ...S.input, flex: 1 }, value: relation.attitude || "", onChange: (e) => update({ attitude: e.target.value }), placeholder: "态度" }),
+                h("input", { style: { ...S.input, flex: 1 }, value: relation.boundary || "", onChange: (e) => update({ boundary: e.target.value }), placeholder: "边界" }),
+              ),
+              h("input", { style: { ...S.input, marginTop: 3 }, value: relation.secret || "", onChange: (e) => update({ secret: e.target.value }), placeholder: "未说破（可空）" }),
+            );
+          })),
+          h("button", { style: { ...S.ghost, marginTop: 4 }, onClick: () => setCardDraft({ ...draft, relations: [...(draft.relations || []), { relationId: `rel_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, targetName: "", address: "", attitude: "", boundary: "", secret: "" }] }) }, "＋ 添加关系"),
           h("div", { style: { ...S.row, marginTop: 8 } },
             h("button", { style: S.primary, disabled: busy, onClick: saveCard }, busy ? "保存中…" : "保存人物卡"),
             h("button", { style: S.danger, disabled: busy, onClick: deleteCard }, "删除"),
@@ -2470,7 +2605,7 @@ window.__ModuleLoader__.load({
             h("textarea", { style: { ...S.area, minHeight: 38 }, value: customTagForm.pitfalls, onChange: (e) => setCustomTagForm({ ...customTagForm, pitfalls: e.target.value }) }),
             h("div", { style: { ...S.row, marginTop: 5 } },
               h("button", { style: S.primary, disabled: busy, onClick: saveCustomTag }, "保存自定义标签"),
-              h("span", { style: S.small }, `已有 ${customTagCount} 个自定义标签`),
+              h("span", { style: S.small }, projectId ? `保存到本书 · 已有 ${customTagCount} 个自定义标签` : `未选项目，保存为全局 · 已有 ${customTagCount} 个`),
             ),
           ) : null,
 
@@ -2478,7 +2613,7 @@ window.__ModuleLoader__.load({
             h("div", { className: "dsh-persona-tag-section-head" },
               h("span", { className: "dsh-persona-tag-section-mark", style: { background: metaFor(tagDetail.dimension).color } }, metaFor(tagDetail.dimension).mark),
               h("div", { className: "dsh-persona-tag-section-title" }, `${tagDetail.label} · ${DIMENSION_LABEL[tagDetail.dimension] || tagDetail.dimension}`),
-              tagDetail.source === "custom" ? h("span", { style: { ...S.small, color: C.warn } }, "自定义") : null,
+              tagDetail.source === "custom" ? h("span", { style: { ...S.small, color: C.warn } }, `自定义 · ${tagDetail.scope === "project" ? "本书" : "全局"}`) : null,
               h("button", { style: { ...S.ghost, padding: "1px 7px", fontSize: 11 }, onClick: () => setTagDetail(null) }, "关闭"),
             ),
             h("div", { style: S.sub }, tagDetail.summary),
@@ -2496,6 +2631,7 @@ window.__ModuleLoader__.load({
                 onClick: () => {
                   setCustomTagForm({
                     id: tagDetail.id,
+                    scope: tagDetail.scope || "global",
                     label: tagDetail.label,
                     dimension: tagDetail.dimension,
                     summary: tagDetail.summary || "",
@@ -2649,8 +2785,35 @@ window.__ModuleLoader__.load({
             ),
             h("div", { style: S.small }, browserSession ? `浏览器会话：端口 ${browserSession.port} · 配置目录 ${browserSession.profile}` : "浏览器会话：未启动（点「登录窗口」开始）"),
           ),
+          h("div", { style: S.card },
+            h("strong", null, "批量抓取队列（最多 20 页）"),
+            h("div", { style: S.small }, "每行一个 URL；顺序抓取、每页间隔 2 秒、抓完立即入库；不自动翻页、不绕过验证码/付费墙。"),
+            h("textarea", { style: { ...S.area, minHeight: 72 }, value: captureUrls, onChange: (e) => setCaptureUrls(e.target.value), placeholder: "https://…/chapter-1\nhttps://…/chapter-2" }),
+            h("div", { style: { ...S.row, marginTop: 5 } },
+              h("button", { style: S.primary, disabled: busy || !projectId || !captureUrls.trim(), onClick: doCaptureBatch }, "开始批量抓取"),
+              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: loadCaptures }, `已入库 ${captures.length} 页`),
+              h("span", { style: S.small }, "结果在下方任务卡；可取消"),
+            ),
+            captures.length ? h("div", { style: { marginTop: 6 } },
+              captures.slice(0, 8).map((item) => h("div", { key: item.captureId, style: { borderTop: `1px solid ${C.line}`, paddingTop: 4, marginTop: 4 } },
+                h("a", { href: item.url, target: "_blank", rel: "noreferrer", style: { color: C.accent } }, item.title || item.url),
+                h("div", { style: S.small }, `${item.text?.length || item.textLength || 0} 字 · ${item.capturedAt || ""}`),
+              )),
+            ) : null,
+            job?.kind === "browser-capture" ? h("div", { style: { ...S.small, marginTop: 5 } },
+              `任务 ${job.status} · ${job.progress || 0}% ${job.current || ""}`,
+              job.result?.failures?.length ? ` · ${job.result.failures.length} 页失败` : "",
+            ) : null,
+            job?.kind === "browser-capture" && job.result?.failures?.length ? h("div", { style: { marginTop: 4 } },
+              job.result.failures.slice(0, 5).map((item, index) => h("div", { key: `${item.url}:${index}`, style: { color: C.warn, fontSize: 10.5 } }, `· ${item.url}：${item.message}`)),
+            ) : null,
+          ),
           job ? h("div", { style: S.card },
-            h("div", { style: S.row }, h("strong", null, "任务"), h("span", { style: S.chip(job.status === "succeeded") }, job.status)),
+            h("div", { style: S.row },
+              h("strong", null, "任务"),
+              h("span", { style: S.chip(job.status === "succeeded") }, job.status),
+              ["queued", "running"].includes(job.status) ? h("button", { style: S.ghost, onClick: cancelJob }, "取消") : null,
+            ),
             h("div", { style: S.small }, `进度 ${job.progress || 0}% ${job.current || ""}`),
             job.error ? h("div", { style: { color: C.danger } }, job.error.message) : null,
           ) : null,
@@ -2690,6 +2853,37 @@ window.__ModuleLoader__.load({
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: makeBrief }, "生成简报"),
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: exportSnapshot }, "导出快照"),
             ),
+          ),
+          h("div", { style: S.card },
+            h("strong", null, "写后 OOC 检查"),
+            h("div", { style: S.small }, "粘贴草稿，检查硬约束引文、说话禁忌、知识边界、互斥标签；只提示，不改正文。"),
+            h("textarea", { style: S.area, value: checkText, onChange: (e) => setCheckText(e.target.value), placeholder: "粘贴本章草稿…" }),
+            h("div", { style: { ...S.row, marginTop: 5 } },
+              h("input", { style: { ...S.input, flex: "0 0 92px" }, value: checkChapter, onChange: (e) => setCheckChapter(e.target.value), placeholder: "第几章" }),
+              h("button", { style: S.primary, disabled: busy || !checkText.trim(), onClick: runCheck }, busy ? "检查中…" : "检查 OOC"),
+              checkResult ? h("button", { style: S.ghost, onClick: () => { setCheckText(""); setCheckChapter(""); setCheckResult(null); } }, "清空") : null,
+            ),
+            checkResult ? h("div", { style: { marginTop: 6 } },
+              h("div", { style: { ...S.row, justifyContent: "space-between" } },
+                h("span", { style: { fontWeight: 600, color: checkResult.stats?.blockers ? C.danger : C.ok } },
+                  checkResult.stats?.blockers ? `${checkResult.stats.blockers} 条阻断` : "无阻断项",
+                ),
+                h("span", { style: S.small }, `${checkResult.stats?.warnings || 0} 条提醒 · ${checkResult.note || ""}`),
+              ),
+              checkResult.violations.length === 0 ? h("div", { style: { ...S.notice, marginTop: 5 } }, "没有命中确定性规则；语义级 OOC 仍需作者/模型复核。") : null,
+              checkResult.violations.map((item, index) => h("div", {
+                key: `${item.kind}:${item.personaId}:${item.quote}:${index}`,
+                style: { borderTop: `1px solid ${C.line}`, paddingTop: 4, marginTop: 4 },
+              },
+                h("div", { style: S.row },
+                  h("span", { style: { ...S.chip(item.severity === "blocker"), color: item.severity === "blocker" ? C.danger : C.warn } }, item.severity === "blocker" ? "阻断" : "提醒"),
+                  h("span", { style: S.small }, `${item.kind === "constraint-quote" ? "约束引文" : item.kind === "taboo-word" ? "说话禁忌" : item.kind === "knowledge-leak" ? "知识边界" : item.kind === "tag-conflict" ? "互斥标签" : item.kind}${item.personaId ? ` · ${cards.find((card) => card.personaId === item.personaId)?.name || item.personaId}` : ""}`),
+                ),
+                h("div", null, `命中：${item.quote}`),
+                h("div", { style: S.small }, item.reason),
+                h("div", { style: S.small }, `建议：${item.suggestion}`),
+              )),
+            ) : null,
           ),
           conflicts.length ? h("div", { style: S.card }, h("strong", null, `冲突 ${conflicts.length}`), conflicts.map((item) => h("div", { key: item.conflictId, style: { marginTop: 4 } }, `· [${item.label}] ${item.a?.text || ""} ↔ ${item.b?.text || ""}`))) : null,
           constraints.length ? h("div", { style: S.card }, constraints.map((item) => {

@@ -12,6 +12,15 @@ DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写
 
 > 只写 `.dsh-novel-persona/`；不写正文、不碰其他插件目录；默认不落整本原文，只存元数据/章节索引/短证据。
 
+## 0.2 开发中
+
+- **OOC 检查 0.2**：写后检查硬/强约束引文、说话禁忌、知识边界（含“不知道”否定保护）、互斥标签；只提示不改正文。
+- **关系图**：人物卡 `relations` 编辑 + 人物页邻接图；简报带关系。
+- **标签强度 1–5**：人物卡标签可设强度，简报显示 `冷静(5)`。
+- **项目级标签包**：自定义标签可写进本书 `projects/<id>/tags/custom.json`；全局旧标签仍兼容。
+- **批量抓取队列**：最多 20 页、顺序、每页间隔 2 秒、抓完立即入库、可取消；真实站点实测后置。
+- 0.2 尚未发布，npm/GitHub 最新仍是 0.1.3。
+
 ## 0.1.3 标签页重做
 
 - 吸顶工具栏：搜索、维度胶囊导航（11 维 + 数量）、已选托盘。
@@ -58,6 +67,8 @@ npm i dsh-novel-persona
   projects/<projectId>/search/<searchRunId>.json
   projects/<projectId>/jobs/<jobId>.json
   projects/<projectId>/snapshots/<snapshotId>.json
+  projects/<projectId>/captures/<captureId>.json
+  projects/<projectId>/tags/custom.json
   library/works/<workId>/work.json
   jobs/<jobId>.json
   tags/custom.json
@@ -72,7 +83,7 @@ npm i dsh-novel-persona
 
 ## 工具
 
-`persona_status / persona_list_projects / persona_create_project / persona_list_cards / persona_save_card / persona_save_constraint / persona_brief / persona_check / persona_import / persona_scan_folder / persona_start_folder_import / persona_discover / persona_add_manual_search / persona_fetch_url / persona_learn / persona_job_status / persona_cancel_job / persona_export_snapshot / persona_list_craft / persona_confirm_craft / persona_save_tag / persona_delete_tag / persona_browser_login / persona_browser_status / persona_browser_capture / persona_browser_search / persona_browser_stop`
+`persona_status / persona_list_projects / persona_create_project / persona_list_cards / persona_save_card / persona_save_constraint / persona_brief / persona_check / persona_import / persona_scan_folder / persona_start_folder_import / persona_discover / persona_add_manual_search / persona_fetch_url / persona_learn / persona_job_status / persona_cancel_job / persona_export_snapshot / persona_list_craft / persona_confirm_craft / persona_save_tag / persona_delete_tag / persona_browser_login / persona_browser_status / persona_browser_capture / persona_browser_search / persona_browser_capture_batch / persona_list_captures / persona_browser_stop`
 
 ## 开发
 

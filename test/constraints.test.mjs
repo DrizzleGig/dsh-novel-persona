@@ -26,6 +26,16 @@ test("layer is the primary order", () => {
   assert.equal(sorted[2].statement, "多用短句");
 });
 
+test("brief renders card relations", () => {
+  const withRelation = { ...card, relations: [{ targetName: "阿沅", address: "阿沅", attitude: "护短", boundary: "不拿她做筹码", secret: "其实怕她离开" }] };
+  const result = buildBrief({ project, cards: [withRelation], constraints: [], craft: [], relations: [] });
+  assert.match(result.markdown, /阿沅/);
+  assert.match(result.markdown, /护短/);
+  assert.match(result.markdown, /不拿她做筹码/);
+  assert.match(result.markdown, /其实怕她离开/);
+  assert.equal(result.json.characters[0].relations.length, 1);
+});
+
 test("null chapter bounds mean no limit", () => {
   const openEnded = rule("不杀无辜", { scope: "book", strength: "hard", fromChapter: null, toChapter: null });
   assert.equal(isActive(openEnded, 1), true);

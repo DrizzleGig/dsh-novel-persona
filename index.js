@@ -206,7 +206,7 @@ const tools = [
   },
   {
     name: "persona_check",
-    description: "写后基础检查：草稿是否触发说话禁忌/硬约束中的引号短语；只返回疑似违反项，不改正文。",
+    description: "写后 OOC 0.2 检查：硬/强约束引文、说话禁忌、知识边界（含否定保护）、互斥标签；返回 blocker/warning 与建议，不改正文。",
     parameters: {
       type: "object",
       properties: {
@@ -327,10 +327,10 @@ const tools = [
   },
   {
     name: "persona_save_tag",
-    description: "新建或更新一个自定义标签（label/dimension/summary/markers/craft/pitfalls/aliases）；不能覆盖内置标签。",
+    description: "新建或更新一个自定义标签（label/dimension/summary/markers/craft/pitfalls/aliases）；不能覆盖内置标签。传 projectId 时写入本书标签包，省略则写全局。",
     parameters: {
       type: "object",
-      properties: { dir: dirParam, tag: { type: "object", additionalProperties: true } },
+      properties: { dir: dirParam, projectId: { type: "string" }, scope: { type: "string", enum: ["project", "global"] }, tag: { type: "object", additionalProperties: true } },
       required: ["dir", "tag"],
       additionalProperties: false,
     },
@@ -338,15 +338,15 @@ const tools = [
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return { tag: await service.saveTag(args.tag) };
+      return { tag: await service.saveTag({ ...(args.tag || {}), projectId: args.projectId ? String(args.projectId) : undefined, scope: args.scope }) };
     }),
   },
   {
     name: "persona_delete_tag",
-    description: "删除一个自定义标签，并从所有人物卡上移除该标签；内置标签不能删。",
+    description: "删除一个自定义标签，并从人物卡上移除该标签；传 projectId + scope=project 只删本书，scope=global 删全局；内置标签不能删。",
     parameters: {
       type: "object",
-      properties: { dir: dirParam, tagId: { type: "string" } },
+      properties: { dir: dirParam, tagId: { type: "string" }, projectId: { type: "string" }, scope: { type: "string", enum: ["project", "global"] } },
       required: ["dir", "tagId"],
       additionalProperties: false,
     },
@@ -354,7 +354,10 @@ const tools = [
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return service.deleteTag(String(args.tagId));
+      return service.deleteTag(String(args.tagId), {
+        projectId: args.projectId ? String(args.projectId) : "",
+        scope: args.scope,
+      });
     }),
   },
   {
@@ -496,6 +499,49 @@ const tools = [
         query: String(args.query),
         waitMs: args.waitMs,
       });
+    }),
+  },
+  {
+    name: "persona_browser_capture_batch",
+    description: "启动批量登录态抓取队列（最多 20 页，顺序、限速、可取消）；每页抓完立即入库，失败列 URL。",
+    parameters: {
+      type: "object",
+      properties: {
+        dir: dirParam,
+        projectId: { type: "string" },
+        urls: { type: "array", items: { type: "string" } },
+        intervalMs: { type: "number", description: "页面间隔，1500–5000ms，默认 2000" },
+        title: { type: "string" },
+      },
+      required: ["dir", "projectId", "urls"],
+      additionalProperties: false,
+    },
+    output,
+    execute: guarded(async (args, exec) => {
+      const dir = await requireDir(args, exec);
+      const service = await serviceFor(dir, exec);
+      return service.startBrowserCaptureBatch({
+        projectId: String(args.projectId),
+        urls: Array.isArray(args.urls) ? args.urls.map(String) : [],
+        intervalMs: args.intervalMs,
+        title: args.title,
+      });
+    }),
+  },
+  {
+    name: "persona_list_captures",
+    description: "列出某项目已入库的浏览器抓取页（标题/URL/时间/正文长度）。",
+    parameters: {
+      type: "object",
+      properties: { dir: dirParam, projectId: { type: "string" } },
+      required: ["dir", "projectId"],
+      additionalProperties: false,
+    },
+    output,
+    execute: guarded(async (args, exec) => {
+      const dir = await requireDir(args, exec);
+      const service = await serviceFor(dir, exec);
+      return { captures: await service.listCaptures(String(args.projectId)) };
     }),
   },
   {

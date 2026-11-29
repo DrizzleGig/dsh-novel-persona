@@ -142,6 +142,60 @@ test("built-in tags cannot be deleted through the custom-tag API", async () => {
   assert.deepEqual(after.tags, ["temperament.01"]);
 });
 
+test("project-scoped tags stay inside their book", async () => {
+  const { service, project } = await setup();
+  const other = await service.createProject({ title: "另一本书" });
+  const local = await service.saveTag({ projectId: project.projectId, label: "本书专用", dimension: "flaw" });
+  const global = await service.saveTag({ label: "全局旧标签", dimension: "flaw" });
+  assert.equal(local.scope, "project");
+  assert.equal(global.scope, "global");
+  assert.ok((await service.listTags({ projectId: project.projectId })).some((item) => item.id === local.id));
+  assert.ok((await service.listTags({ projectId: project.projectId })).some((item) => item.id === global.id));
+  assert.equal((await service.listTags({ projectId: other.projectId })).some((item) => item.id === local.id), false);
+  await service.saveCard({ projectId: project.projectId, card: { name: "阿沅", role: "supporting", tags: [local.id] } });
+  const deleted = await service.deleteTag(local.id, { projectId: project.projectId });
+  assert.equal(deleted.scope, "project");
+  assert.equal(deleted.removedFromCards, 1);
+});
+
+test("project tag deletion does not touch another book with the same id", async () => {
+  const { service, project } = await setup();
+  const other = await service.createProject({ title: "同 id 另一本书" });
+  const a = await service.saveTag({ id: "custom_shared_1", projectId: project.projectId, label: "共享甲", dimension: "flaw" });
+  const b = await service.saveTag({ id: "custom_shared_1", projectId: other.projectId, label: "共享乙", dimension: "flaw" });
+  assert.equal(a.id, b.id);
+  await service.saveCard({ projectId: project.projectId, card: { name: "甲角色", role: "supporting", tags: [a.id] } });
+  await service.saveCard({ projectId: other.projectId, card: { name: "乙角色", role: "supporting", tags: [b.id] } });
+  const result = await service.deleteTag(a.id, { projectId: project.projectId, scope: "project" });
+  assert.equal(result.scope, "project");
+  assert.equal(result.removedFromCards, 1);
+  const otherTag = await service.getTag(b.id, other.projectId);
+  assert.equal(otherTag.label, "共享乙");
+});
+
+test("deleting a missing tag never sweeps card references", async () => {
+  const { service, project } = await setup();
+  const { card } = await service.saveCard({ projectId: project.projectId, card: { name: "守灯", role: "protagonist", tags: ["temperament.01"] } });
+  const result = await service.deleteTag("custom_missing", { projectId: project.projectId, scope: "global" });
+  assert.equal(result.alreadyDeleted, true);
+  assert.equal(result.removedFromCards, 0);
+  const after = await service.getCard(project.projectId, card.personaId);
+  assert.deepEqual(after.tags, ["temperament.01"]);
+});
+
+test("deleting legacy global tag keeps a book tag with the same id", async () => {
+  const { service, project } = await setup();
+  const id = "custom_legacy_1";
+  await service.store.saveCustomTags([{ id, label: "全局旧", dimension: "flaw" }]);
+  await service.store.saveProjectTags(project.projectId, [{ id, label: "本书新", dimension: "flaw" }]);
+  await service.saveCard({ projectId: project.projectId, card: { name: "守灯", role: "protagonist", tags: [id] } });
+  const result = await service.deleteTag(id, { projectId: project.projectId, scope: "global" });
+  assert.equal(result.scope, "global");
+  assert.equal(result.removedFromCards, 0);
+  const tag = await service.getTag(id, project.projectId);
+  assert.equal(tag.scope, "project");
+});
+
 test("tag edits preserve hidden fields and concurrent creates do not lose data", async () => {
   const { service } = await setup();
   const tag = await service.saveTag({
@@ -169,6 +223,18 @@ test("tag edits preserve hidden fields and concurrent creates do not lose data",
   const custom = await service.store.getCustomTags();
   assert.ok(custom.some((item) => item.id === a.id));
   assert.ok(custom.some((item) => item.id === b.id));
+});
+
+test("tag intensity persists and appears in brief", async () => {
+  const { service, project } = await setup();
+  const { card } = await service.saveCard({
+    projectId: project.projectId,
+    card: { name: "阿沅", role: "supporting", status: "confirmed", tags: ["temperament.01"], tagIntensity: { "temperament.01": 5 } },
+  });
+  assert.equal(card.tagIntensity["temperament.01"], 5);
+  const brief = await service.brief({ projectId: project.projectId });
+  assert.match(brief.markdown, /冷静\(5\)/);
+  assert.equal(brief.json.characters[0].tags[0].intensity, 5);
 });
 
 test("manual browser sources become a search run; private URLs are blocked", async () => {
