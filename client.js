@@ -76,7 +76,7 @@ window.__ModuleLoader__.load({
       ],
     };
 
-    const VERSION = "0.2.0";
+    const VERSION = "0.2.1";
     const BG_THEMES = [
       { id: "auto", name: "跟随宿主", bg: "transparent" },
       { id: "paper", name: "素纸", bg: "#f7f6f2" },
