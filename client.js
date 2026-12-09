@@ -76,7 +76,7 @@ window.__ModuleLoader__.load({
       ],
     };
 
-    const VERSION = "0.2.1";
+    const VERSION = "0.2.2";
     const BG_THEMES = [
       { id: "auto", name: "跟随宿主", bg: "transparent" },
       { id: "paper", name: "素纸", bg: "#f7f6f2" },
@@ -1727,8 +1727,19 @@ window.__ModuleLoader__.load({
       .dsh-persona-tag-tray { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--dsw-alias-border-l1, #e5e4de); }
     `;
 
+    // DSH Client Remote returns `{ ok: true, value }` on success and
+    // `{ ok: false, error }` on failure (api-gateway `invoke()`). Older hosts
+    // returned the business value directly, so accept both shapes. Only an
+    // envelope with `ok` is unwrapped; a business object such as
+    // `{ ok: true, removedFromCards: 0 }` is returned unchanged.
     function unwrap(value) {
-      if (value && value.ok === false) throw new Error(value.message || value.error || "调用失败");
+      if (value && typeof value === "object" && Object.prototype.hasOwnProperty.call(value, "ok")) {
+        if (value.ok === false) {
+          const reason = value.error && typeof value.error === "object" ? value.error.message : value.error;
+          throw new Error(reason || value.message || "调用失败");
+        }
+        if (value.ok === true && Object.prototype.hasOwnProperty.call(value, "value")) return value.value;
+      }
       return value;
     }
 
@@ -2362,8 +2373,15 @@ window.__ModuleLoader__.load({
       function renderPeople() {
         return h("div", null,
           h("div", { style: S.row },
-            h("button", { style: S.primary, disabled: busy || !projectId, onClick: createCard }, "+ 新建人物"),
-            h("span", { style: S.small }, `${cards.length} 人 / ${constraints.filter((item) => item.strength === "hard" && item.status === "active").length} 条硬约束`),
+            h("button", {
+              style: S.primary,
+              disabled: busy,
+              title: projectId ? "新建人物卡" : "先点「+ 项目」新建一本书",
+              onClick: createCard,
+            }, "+ 新建人物"),
+            h("span", { style: S.small }, projectId
+              ? `${cards.length} 人 / ${constraints.filter((item) => item.strength === "hard" && item.status === "active").length} 条硬约束`
+              : "先新建项目，再建人物"),
           ),
           h("div", { style: { marginTop: 8 } },
             cards.length ? cards.map((card) => h("button", {
@@ -2381,7 +2399,9 @@ window.__ModuleLoader__.load({
                 h("span", { style: S.chip(false) }, card.status),
               ),
               h("div", { style: S.small }, (card.tags || []).slice(0, 4).map((id) => allTags.find((tag) => tag.id === id)?.label || id).join("、") || "还没有标签"),
-            )) : h("div", { style: S.card }, "还没有人物。点「新建人物」，或到「学习」页导入小说抽取。"),
+            )) : h("div", { style: S.card }, projectId
+              ? "还没有人物。点「新建人物」，或到「学习」页导入小说抽取。"
+              : "还没有项目。先点上方「+ 项目」新建一本书，再建人物。"),
           ),
           (() => {
             const edges = cards.flatMap((card) => (card.relations || []).map((relation) => ({ from: card, relation })))
@@ -2931,14 +2951,14 @@ window.__ModuleLoader__.load({
             h("div", { style: S.small }, `数据目录：${data?.dataRoot || ""}`),
             h("div", { style: S.small }, `标签：${allTags.length} 个（自定义 ${customTagCount} 个）`),
           ) : null,
-          h("div", { style: S.card }, h("div", { style: S.small }, `dsh-novel-persona ${VERSION} · 只写 .dsh-novel-persona/ · 不写正文、不碰其他插件`)),
+          h("div", { style: S.card }, h("div", { style: S.small }, `dsh-novel-persona ${data?.packageVersion || VERSION} · 只写 .dsh-novel-persona/ · 不写正文、不碰其他插件`)),
         );
       }
 
       return h("div", { style: { ...S.root, background: theme.bg } },
         h("div", { style: S.row },
           h("h2", { style: S.title }, "人设"),
-          h("span", { style: { ...S.chip(false), marginLeft: "auto" } }, VERSION),
+          h("span", { style: { ...S.chip(false), marginLeft: "auto" } }, data?.packageVersion || VERSION),
         ),
         h("div", { style: S.sub }, "人设圣经 + 最高约束 + 人设驱动写法库；不写正文。"),
         h("div", { style: S.row },

@@ -12,6 +12,16 @@ DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写
 
 > 只写 `.dsh-novel-persona/`；不写正文、不碰其他插件目录；默认不落整本原文，只存元数据/章节索引/短证据。
 
+## 0.2.2（2026-12-10）
+
+> 修复 [#1](https://github.com/DrizzleGig/dsh-novel-persona/issues/1)：人设面板没有解包 DSH Client Remote 的 `{ ok, value }` 信封，导致新建人物无反应、标签页误报「宿主标签服务返回为空」。
+
+- 客户端 `unwrap` 同时支持 DSH 0.2.2-rc.5 的 `{ ok: true, value }` / `{ ok: false, error }` 信封和旧版直接返回值；失败时显示真实 `error.message`。
+- 右栏所有 Remote 调用共用同一个 `unwrap`，新建项目、新建人物、标签、人物列表、简报、快照等恢复按业务值处理。
+- 没有项目时「+ 新建人物」不再静默禁用：按钮可点击并提示先建项目，空态文案与按钮状态一致。
+- `manifest.json`、快照与设置页版本改从 `package.json` 读取，不再硬编码 `0.2.0`。
+- `package.json` 声明 `engines.dsh >=0.2.2-rc.5`，README 注明目标 DSH 契约与复验边界。
+
 ## 0.2.1（2026-11-30）
 
 > README 发现性补丁：增加「和其他小说工具的区别」段与选型页链接；功能与 0.2.0 相同。
@@ -56,6 +66,10 @@ npm i dsh-novel-persona
 ```
 
 装好后在 DSH 右栏打开「人设」；首次打开会提示新建项目。
+
+- **目标 DSH 契约**：`0.2.2-rc.5`。该版本的 Client Remote 成功返回 `{ ok: true, value }`、失败返回 `{ ok: false, error }`（已核对 `@deepseek-ai/dsh-api-gateway@0.2.2-rc.5` 源码）；插件按此契约解包，同时兼容旧版直接返回值。
+- `package.json` 声明 `"engines": { "dsh": ">=0.2.2-rc.5" }`；更低版本未验证，DSH 安装/启动时会按该范围检查。
+- 本次修复已在 Windows x64 上跑 82 项单测和客户端 Remote 模拟；issue #1 的 macOS arm64 真实 GUI 复验仍待维护者确认。
 
 ## 数据边界
 

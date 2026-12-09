@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.2.2 — 2026-12-10 · 修复 issue #1：Remote 信封未解包
+
+- 根因：DSH 0.2.2-rc.5 的 Client Remote 成功返回 `{ ok: true, value }`、失败返回 `{ ok: false, error }`（`@deepseek-ai/dsh-api-gateway` 的 `invoke()`）；`client.js` 的 `unwrap()` 只处理失败分支，成功时把整个信封当业务数据，导致 `status.project`、`tags`、`value.project.projectId` 全部取错。
+- 修复：`unwrap()` 成功时返回 `value`，失败时抛出 `error.message`；同时兼容旧版直接返回值，并避免误拆业务对象自带的 `ok` 字段。
+- 修复：没有项目时「+ 新建人物」改为可点击并提示先建项目，空态文案与按钮状态一致；标签兜底失败时显示真实原因。
+- 修复：`manifest.json`、快照、设置页版本统一从 `package.json` 读取，不再硬编码 `0.2.0`。
+- `package.json` 增加 `engines.dsh >=0.2.2-rc.5`，README 注明目标 DSH 契约与复验边界。
+- 新增 3 项客户端信封回归测试 + 2 项版本来源测试；测试 82/82。真实 GUI 复验待维护者在 macOS/Windows 上完成。
+
 ## 0.2.1 — 2026-11-30 · README 发现性补丁
 
 - README 增加「和其他小说工具的区别」段与选型页链接；首屏未改。
