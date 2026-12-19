@@ -123,10 +123,11 @@ test("custom tags can be created, listed, attached and deleted", async () => {
   await service.saveCard({ projectId: project.projectId, card, expectedRevision: card.revision });
   const brief = await service.brief({ projectId: project.projectId });
   assert.match(brief.markdown, /嘴硬心软/);
-  const result = await service.deleteTag(tag.id);
+  await assert.rejects(service.deleteTag(tag.id), { code: "bad-args" });
+  const result = await service.deleteTag(tag.id, { scope: "global" });
   assert.equal(result.ok, true);
   assert.equal(result.removedFromCards, 1);
-  const again = await service.deleteTag(tag.id);
+  const again = await service.deleteTag(tag.id, { scope: "global" });
   assert.equal(again.alreadyDeleted, true);
   assert.equal(again.removedFromCards, 0);
   const after = await service.getCard(project.projectId, card.personaId);
@@ -304,7 +305,7 @@ test("import folder plan and batch import", async () => {
   await fs.writeFile(path.join(folder, "bad.bin"), "x", "utf8");
   const plan = await service.scanFolder({ path: folder });
   assert.equal(plan.files.length, 2);
-  const { jobId } = await service.startFolderImport({ projectId: project.projectId, path: folder, kind: "reference" });
+  const { jobId } = await service.startFolderImport({ projectId: project.projectId, path: folder, planId: plan.planId, kind: "reference" });
   const job = await service.jobs.wait(jobId, 10000);
   assert.equal(job.status, "succeeded");
   assert.equal(job.result.imported.length, 2);

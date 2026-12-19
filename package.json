@@ -1,6 +1,6 @@
 {
   "name": "dsh-novel-persona",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "DSH 小说插件·人设：人设圣经 + 全书最高约束 + 人设驱动写法库；右栏五页、304 标签、导入/检索/学习；只写 .dsh-novel-persona/，默认不落整本原文。",
   "type": "module",
   "main": "index.js",
@@ -28,8 +28,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "check": "node --test test/*.test.mjs"
+    "test": "node --test",
+    "check": "node --test && node scripts/check.mjs"
   },
   "keywords": [
     "dsh",

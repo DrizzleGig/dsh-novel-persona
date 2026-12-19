@@ -40,12 +40,13 @@ test("default rule is effective, invalid targets and foreign cards are rejected"
   assert.equal((await service.listConstraints(projectId)).length, 1);
 });
 
-test("unguarded changes bump revision, concurrent writes have one winner, deleted entities stay deleted", async t => {
+test("changes require a baseline, concurrent writes have one winner, deleted entities stay deleted", async t => {
   const { service, projectId, store } = await setup(t);
   const { constraintId } = await service.saveConstraint({ projectId, constraint: { scope: "book", statement: "初始" } });
   const edit = (statement, expectedRevision, api = service) =>
     api.saveConstraint({ projectId, constraint: { constraintId, statement }, expectedRevision });
-  assert.equal((await edit("新内容")).revision, 2);
+  await assert.rejects(edit("无基线"), { code: "conflict-revision" });
+  assert.equal((await edit("新内容", 1)).revision, 2);
   await assert.rejects(edit("过期稿", 1), { code: "conflict-revision" });
   const other = new PersonaService({ store: new PersonaStore(store.workspace) });
   const results = await Promise.allSettled([edit("甲", 2), edit("乙", 2, other)]);
@@ -53,10 +54,12 @@ test("unguarded changes bump revision, concurrent writes have one winner, delete
   assert.equal(winner.length, 1);
   assert.equal(results.find(r => r.status === "rejected").reason.code, "conflict-revision");
   assert.deepEqual(await service.listConstraints(projectId), [winner[0].value]);
-  await service.deleteConstraint(projectId, constraintId);
+  await assert.rejects(service.deleteConstraint(projectId, constraintId), { code: "conflict-revision" });
+  await service.deleteConstraint(projectId, constraintId, 3);
   await assert.rejects(edit("复活", 3), { code: "not-found" });
   const { card } = await service.saveCard({ projectId, card: { name: "沈砚" } });
-  await service.deleteCard(projectId, card.personaId);
+  await assert.rejects(service.deleteCard(projectId, card.personaId), { code: "conflict-revision" });
+  await service.deleteCard(projectId, card.personaId, card.revision);
   await assert.rejects(service.saveCard({ projectId, card, expectedRevision: 1 }), { code: "not-found" });
   assert.deepEqual(await service.listCards(projectId), []);
 });

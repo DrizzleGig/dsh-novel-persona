@@ -7,7 +7,7 @@ import { setImmediate } from "node:timers/promises";
 
 async function mount() {
   let factory, Panel, state, cursor;
-  const window = { __ModuleLoader__: { load(m) { factory = m.factory; } } };
+  const window = { confirm: () => true, __ModuleLoader__: { load(m) { factory = m.factory; } } };
   const source = await readFile(new URL("../client.js", import.meta.url), "utf8");
   vm.runInNewContext(source, { window, console, setTimeout: () => 0 });
   const effects = [];
@@ -34,6 +34,7 @@ async function mount() {
     listConstraints: () => ({ constraints: [] }),
     listCraft: () => ({ craft: Array.from({ length: 13 }, (_, i) => ({
       patternId: "id" + i, status: i === 12 ? "candidate" : "confirmed", when: "场景" + (i + 1), does: "回头",
+      evidence: [{ quote: "可核对引文", url: "https://example.org/a" }],
     })) }),
     listTags: () => ({ tags: [{ id: "temperament.01", label: "冷静", dimension: "temperament" }] }),
     saveConstraint: (_, o) => { saved.push(o); return { constraint: o.constraint }; },
@@ -81,7 +82,7 @@ async function mount() {
   };
   nodes();
   await setImmediate();
-  return { nodes, click, input, visible, saved, switchTo, remote, button };
+  return { nodes, click, input, visible, saved, switchTo, remote, button, window };
 }
 
 test("panel defaults to book and does not carry drafts or search results across projects", async () => {
@@ -135,4 +136,103 @@ test("panel prioritizes pending candidates, paginates and retries failed refresh
   remote.status = status;
   await click("重试");
   assert.ok(button("刷新"));
+});
+
+test("project and card drafts survive refresh, failed save and typing during a pending save", async () => {
+  const { nodes, click, input, visible, remote, switchTo } = await mount();
+  const cards = ["甲", "乙"].map(name => ({ personaId: name, projectId: "A", name, status: "confirmed", revision: 1 }));
+  remote.listCards = async (_, args) => ({ cards: args.projectId === "A" ? cards : [] });
+  await click("刷新");
+  const open = id => nodes().find(node => node.type === "button" && node.props.key === id).props.onClick();
+  const read = label => nodes().find(n => n.props.placeholder?.startsWith(label))?.props.value;
+  open("甲");
+  input("表面温和", "初稿");
+  input("“哥”", "兄长，");
+  input("“哥”", read("“哥”") + "哥哥");
+  open("乙");
+  input("表面温和", "乙稿");
+  await switchTo("B");
+  assert.equal(read("表面温和"), undefined);
+  await switchTo("A");
+  assert.equal(read("表面温和"), "乙稿");
+  open("甲");
+  await click("刷新");
+  assert.equal(read("表面温和"), "初稿");
+  remote.saveCard = async () => ({ ok: false, error: { message: "保存失败" } });
+  await click("保存人物卡");
+  assert.match(visible(), /保存失败/);
+  assert.equal(read("“哥”"), "兄长，哥哥");
+  let release;
+  const send = args => {
+    assert.equal(args.expectedRevision, cards[0].revision);
+    assert.equal(args.card._tabooText, undefined);
+    assert.deepEqual([...args.card.speech.tabooWords], ["兄长", "哥哥"]);
+    cards[0] = { ...args.card, revision: cards[0].revision + 1 };
+    return { card: cards[0] };
+  };
+  remote.saveCard = (_, args) => new Promise(resolve => { release = () => resolve(send(args)); });
+  const saving = click("保存人物卡");
+  input("表面温和", "续写");
+  release();
+  await saving;
+  assert.equal(read("表面温和"), "续写");
+  assert.equal(cards[0].summary, "初稿");
+  assert.match(visible(), /未保存/);
+  remote.saveCard = async (_, args) => send(args);
+  await click("保存人物卡");
+  assert.equal(cards[0].revision, 3);
+  assert.equal(cards[0].summary, "续写");
+  open("乙");
+  assert.equal(read("表面温和"), "乙稿");
+});
+
+test("late verdicts are discarded on a cast change, chapter and body edits clear current results", async () => {
+  const { nodes, click, input, visible, remote } = await mount();
+  await click("约束");
+  input("粘贴本章", "白灯");
+  input("第几章", "6");
+  const clean = { stats: { blockers: 0 }, violations: [] };
+  let release;
+  remote.check = () => new Promise(resolve => { release = resolve; });
+  const checking = click("检查 OOC");
+  nodes().find(n => n.props.type === "checkbox").props.onChange({ target: { checked: true } });
+  release(clean);
+  await checking;
+  assert.doesNotMatch(visible(), /无阻断项/);
+  let checkArgs, briefArgs;
+  remote.check = async (_, args) => { checkArgs = args; return clean; };
+  remote.brief = async (_, args) => { briefArgs = args; return { markdown: "本章简报" }; };
+  await click("检查 OOC");
+  await click("生成简报");
+  assert.equal(briefArgs.chapter, 6);
+  assert.equal(checkArgs.chapter, briefArgs.chapter);
+  assert.deepEqual([...checkArgs.cast], ["cardA"]);
+  assert.deepEqual(checkArgs.cast, briefArgs.cast);
+  assert.match(visible(), /无阻断项/);
+  input("第几章", "7");
+  assert.doesNotMatch(visible(), /无阻断项|本章简报/);
+  await click("检查 OOC");
+  input("粘贴本章", "红灯");
+  assert.doesNotMatch(visible(), /无阻断项/);
+});
+
+test("snapshot cancellation writes nothing, confirmation sends the exact preview identifier", async () => {
+  const { click, visible, remote, window } = await mount();
+  await click("约束");
+  remote.previewSnapshot = async () => ({ snapshotId: "s_1", warnings: ["章界可能丢失"], cards: 2, constraints: 1, craft: 0 });
+  let count = 0;
+  remote.exportSnapshot = async (_, args) => {
+    assert.equal(args.expectedSnapshotId, "s_1");
+    count++;
+    return { snapshot: { hash: "verified", personaRevision: 2 } };
+  };
+  window.confirm = message => { assert.match(message, /章界可能丢失/); return false; };
+  await click("导出快照");
+  assert.equal(count, 0);
+  window.confirm = () => true;
+  await click("导出快照");
+  assert.equal(count, 1);
+  assert.match(visible(), /verified/);
+  await click("刷新");
+  assert.doesNotMatch(visible(), /verified/);
 });

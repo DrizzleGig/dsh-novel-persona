@@ -27,6 +27,7 @@ window.__ModuleLoader__.load({
       package: "dsh-novel-persona",
       descriptors: [
         invoke("status", []),
+        invoke("panelSummary", [param("options", obj)]),
         invoke("listProjects", []),
         invoke("createProject", [param("options", obj)]),
         invoke("updateProject", [param("options", obj)]),
@@ -48,6 +49,7 @@ window.__ModuleLoader__.load({
         invoke("brief", [param("options", obj)]),
         invoke("check", [param("options", obj)]),
         invoke("exportSnapshot", [param("options", obj)]),
+        invoke("previewSnapshot", [param("options", obj)]),
         invoke("listSnapshots", [param("options", obj)]),
         invoke("diffSnapshots", [param("options", obj)]),
         invoke("importText", [param("options", obj)]),
@@ -55,7 +57,7 @@ window.__ModuleLoader__.load({
         invoke("importPath", [param("options", obj)]),
         invoke("scanFolder", [param("options", obj)]),
         invoke("startFolderImport", [param("options", obj)]),
-        invoke("listWorks", []),
+        invoke("listWorks", [param("options", obj)]),
         invoke("listSearches", [param("options", obj)]),
         invoke("discover", [param("options", obj)]),
         invoke("addManualSearch", [param("options", obj)]),
@@ -76,7 +78,7 @@ window.__ModuleLoader__.load({
       ],
     };
 
-    const VERSION = "0.2.3";
+    const VERSION = "0.2.4";
     const BG_THEMES = [
       { id: "auto", name: "跟随宿主", bg: "transparent" },
       { id: "paper", name: "素纸", bg: "#f7f6f2" },
@@ -1793,14 +1795,16 @@ window.__ModuleLoader__.load({
       const [works, setWorks] = React.useState([]);
       const [tab, setTab] = React.useState(visit.tab);
       const [selectedCardId, setSelectedCardId] = React.useState(draft.selectedCardId ?? "");
-      const [cardDraft, setCardDraft] = React.useState(draft.cardDraft ?? null);
+      const edits = React.useRef(draft.edits ?? new Map());
+      const selectedRef = React.useRef(selectedCardId);
+      const [cardDraft, displayCard] = React.useState(edits.current.get(selectedCardId) ?? null);
       const [tagQuery, setTagQuery] = React.useState("");
       const [tagDim, setTagDim] = React.useState("");
       const [tagDetail, setTagDetail] = React.useState(null);
       const [selectedTags, setSelectedTags] = React.useState([]);
       const [cardTagQuery, setCardTagQuery] = React.useState("");
       const [showCustomTag, setShowCustomTag] = React.useState(draft.showCustomTag ?? false);
-      const [customTagForm, setCustomTagForm] = React.useState(draft.customTagForm ?? { id: "", scope: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
+      const [customTagForm, updateTagForm] = React.useState(draft.customTagForm ?? { id: "", scope: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
       const [manualText, setManualText] = React.useState(draft.manualText ?? "");
       const [manualUrl, setManualUrl] = React.useState(draft.manualUrl ?? "");
       const [captureUrls, setCaptureUrls] = React.useState(draft.captureUrls ?? "");
@@ -1817,9 +1821,10 @@ window.__ModuleLoader__.load({
       const [folderPlan, setFolderPlan] = React.useState(null);
       const [job, setJob] = React.useState(draft.job ?? null);
       const [brief, setBrief] = React.useState(null);
-      const [constraintDraft, setConstraintDraft] = React.useState(draft.constraintDraft ?? { scope: "book", kind: "taboo", strength: "hard", statement: "", targetId: "" });
+      const [constraintDraft, updateConstraintDraft] = React.useState(draft.constraintDraft ?? { scope: "book", kind: "taboo", strength: "hard", statement: "", targetId: "" });
       const [checkText, setCheckText] = React.useState(draft.checkText ?? "");
       const [checkChapter, setCheckChapter] = React.useState(draft.checkChapter ?? "");
+      const [cast, setCast] = React.useState(draft.cast ?? []);
       const [checkResult, setCheckResult] = React.useState(null);
       const [conflicts, setConflicts] = React.useState([]);
       const [snapshot, setSnapshot] = React.useState(null);
@@ -1829,7 +1834,19 @@ window.__ModuleLoader__.load({
       });
       const projectIdRef = React.useRef("");
       const loadSeqRef = React.useRef(0);
-      const draftBaseRevisionRef = React.useRef(draft.baseRevision ?? null);
+      const contextSeq = React.useRef(0);
+      const invalidate = () => {
+        contextSeq.current += 1;
+        setNotice("");
+        setBrief(null); setCheckResult(null); setConflicts([]); setSnapshot(null);
+      };
+      const setConstraintDraft = next => { invalidate(); updateConstraintDraft(next); };
+      const setCustomTagForm = next => { invalidate(); updateTagForm(next); };
+      const setCardDraft = next => {
+        edits.current.set(next.personaId, next);
+        displayCard(next);
+        invalidate();
+      };
       const [craftLimit, setCraftLimit] = React.useState(12);
       const cardOpSeqRef = React.useRef(0);
       const theme = BG_THEMES.find((item) => item.id === bgId) || BG_THEMES[0];
@@ -1838,7 +1855,10 @@ window.__ModuleLoader__.load({
         try { localStorage.setItem("dsh-novel-persona-bg", bgId); } catch { /* ignore */ }
       }, [bgId]);
 
-      const flash = (message) => { setNotice(message); setTimeout(() => setNotice(""), 2600); };
+      const flash = (message) => {
+        setNotice(message);
+        setTimeout(() => setNotice(previous => previous === message ? "" : previous), 2600);
+      };
 
       const run = async (fn, success = "") => {
         setBusy(true);
@@ -1856,6 +1876,7 @@ window.__ModuleLoader__.load({
       };
 
       const loadProject = async (pid, seq = ++loadSeqRef.current) => {
+        invalidate();
         if (!pid) {
           setCards([]); setConstraints([]); setCraft([]);
           return;
@@ -1866,17 +1887,23 @@ window.__ModuleLoader__.load({
           remote.listCraft(sessionId, { projectId: pid }),
         ]);
         if (seq !== loadSeqRef.current || projectIdRef.current !== pid) return;
-        setCards(unwrap(cardsValue).cards || []);
+        const fresh = unwrap(cardsValue).cards || [];
+        const id = selectedRef.current;
+        displayCard(edits.current.get(id) || fresh.find(card => card.personaId === id) || null);
+        setCards(fresh);
+        setCast(ids => ids.filter(key => fresh.some(card => card.personaId === key)));
         setConstraints(unwrap(constraintsValue).constraints || []);
         setCraft(unwrap(craftValue).craft || []);
       };
 
       const refreshTags = async (pid = projectId) => {
+        invalidate();
         try {
           const tagsValue = unwrap(await remote.listTags(sessionId, { projectId: pid }));
           const tags = Array.isArray(tagsValue?.tags) ? tagsValue.tags : [];
           if (tags.length) {
             setAllTags(tags);
+            setTagDetail(previous => previous ? tags.find(t => t.id === previous.id) || null : null);
             setTagsDegraded(false);
             return tags;
           }
@@ -1898,7 +1925,9 @@ window.__ModuleLoader__.load({
         setPhase("loading");
         setError("");
         try {
-          const status = unwrap(await remote.status(sessionId));
+          const status = unwrap(typeof remote.panelSummary === "function"
+            ? await remote.panelSummary(sessionId, { projectId: projectId || (visit.id === null ? undefined : "") })
+            : await remote.status(sessionId));
           if (seq !== loadSeqRef.current) return;
           setData(status);
           setWorks(status.works || []);
@@ -1934,6 +1963,10 @@ window.__ModuleLoader__.load({
             if (value.job?.status === "succeeded") {
               const pid = projectId;
               await loadProject(pid);
+              if (value.job.kind === "import-folder") {
+                const list = unwrap(await remote.listWorks(sessionId, { projectId: pid }));
+                if (alive && projectIdRef.current === pid) setWorks(list.works || []);
+              }
               if (value.job?.kind === "browser-capture") {
                 const captured = unwrap(await remote.listCaptures(sessionId, { projectId: pid }));
                 if (alive && projectIdRef.current === pid) setCaptures(captured.captures || []);
@@ -1968,9 +2001,9 @@ window.__ModuleLoader__.load({
 
       const selectCard = (card) => {
         cardOpSeqRef.current += 1;
+        selectedRef.current = card.personaId;
         setSelectedCardId(card.personaId);
-        setCardDraft(JSON.parse(JSON.stringify(card)));
-        draftBaseRevisionRef.current = card.revision;
+        displayCard(edits.current.get(card.personaId) || card);
       };
 
       const openTagDetail = (tag) => {
@@ -1991,51 +2024,69 @@ window.__ModuleLoader__.load({
         if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
         await loadProject(pid);
         if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
-        setSelectedCardId(value.card.personaId);
-        setCardDraft(value.card);
-        draftBaseRevisionRef.current = value.card.revision;
+        selectCard(value.card);
         return value;
       }, "已新建人物卡");
 
-      const saveCard = () => run(async () => {
+      const saveCard = (unlock = false) => run(async () => {
         if (!cardDraft) return null;
         if (cardDraft.projectId && cardDraft.projectId !== projectId) {
           throw new Error("当前草稿属于另一个项目；请先重新打开本项目的人物卡。");
         }
-        if (cardDraft.personaId && draftBaseRevisionRef.current == null) {
+        if (cardDraft.personaId && cardDraft.revision == null) {
           throw new Error("当前人物卡没有编辑基线；请重新点选人物卡后再保存。");
         }
         const pid = projectId;
-        const op = ++cardOpSeqRef.current;
+        const { _tabooText, _unknownText, ...card } = cardDraft;
+        const splitWords = raw => raw.split(/[,，、\n]/).map(v => v.trim()).filter(Boolean);
+        if (_tabooText !== undefined) card.speech = { ...card.speech, tabooWords: splitWords(_tabooText) };
+        if (_unknownText !== undefined) card.knowledge = { ...card.knowledge, doesNotKnow: splitWords(_unknownText) };
+        const id = card.personaId;
+        invalidate();
         const value = unwrap(await remote.saveCard(sessionId, {
           projectId: pid,
-          card: cardDraft,
-          expectedRevision: draftBaseRevisionRef.current ?? undefined,
+          card: unlock ? { personaId: id, status: "confirmed" } : card,
+          unlock,
+          expectedRevision: card.revision,
         }));
-        if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
+        const pending = edits.current.get(id);
+        if (pending && (pending !== cardDraft || unlock)) {
+          edits.current.set(id, { ...pending, revision: value.card.revision, updatedAt: value.card.updatedAt,
+            ...(unlock ? { status: "confirmed" } : {}) });
+        } else {
+          edits.current.delete(id);
+        }
+        if (selectedRef.current === id) displayCard(edits.current.get(id) || value.card);
+        setCards(rows => rows.map(row => row.personaId === id ? value.card : row));
         await loadProject(pid);
-        if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return value;
-        setCardDraft(value.card);
-        draftBaseRevisionRef.current = value.card.revision;
+        flash(edits.current.has(id) ? "仍有未保存的输入，请再次保存" : unlock ? "人物卡已解锁" : "人物卡已保存");
         return value;
-      }, "人物卡已保存");
+      });
+
+      const discardCard = () => {
+        if (!window.confirm("放弃这个人物的未保存输入并重读最新版本？")) return;
+        edits.current.delete(selectedCardId);
+        void refresh();
+      };
 
       const deleteCard = () => {
         if (!currentCard) return;
-        if (!window.confirm(`删除「${currentCard.name}」？`)) return;
+        const affected = constraints.filter(item => item.targetId === selectedCardId);
+        if (!window.confirm(`删除「${currentCard.name}」及未保存输入？${affected.length} 条关联约束将失去目标。\n${affected.map(item => item.statement).join("\n")}`)) return;
         run(async () => {
           const pid = projectId;
-          const op = ++cardOpSeqRef.current;
-          unwrap(await remote.deleteCard(sessionId, { projectId: pid, personaId: currentCard.personaId }));
-          if (op !== cardOpSeqRef.current || projectIdRef.current !== pid) return;
-          setSelectedCardId(""); setCardDraft(null);
-          draftBaseRevisionRef.current = null;
+          unwrap(await remote.deleteCard(sessionId, { projectId: pid, personaId: currentCard.personaId, expectedRevision: cardDraft.revision }));
+          edits.current.delete(currentCard.personaId);
+          if (selectedRef.current === currentCard.personaId) {
+            selectedRef.current = "";
+            setSelectedCardId(""); displayCard(null);
+          }
           await loadProject(pid);
         }, "已删除");
       };
 
       const toggleCardTag = (tagId) => {
-        if (!cardDraft) return;
+        if (!cardDraft || currentCard?.status === "locked") return;
         const tags = new Set(cardDraft.tags || []);
         const intensity = { ...(cardDraft.tagIntensity || {}) };
         if (tags.has(tagId)) {
@@ -2056,14 +2107,26 @@ window.__ModuleLoader__.load({
         });
       };
 
+      const tagScope = customTagForm.scope || (projectId ? "project" : "global");
+      const globalScopeLabel = `全局（共 ${data?.projects?.length || 0} 本书）`;
+      const confirmGlobal = async (tag, action) => {
+        let range = globalScopeLabel;
+        if (tag.id && typeof remote.getTag === "function") {
+          const { usage } = unwrap(await remote.getTag(sessionId, { tagId: tag.id, includeUsage: true }));
+          if (usage) range = `全局，共 ${usage.total} 本书，其中 ${usage.books} 本的 ${usage.cards} 张人物卡正在使用`;
+        }
+        return window.confirm(`${action}「${tag.label}」？\n作用范围为${range}。`);
+      };
+
       const saveCustomTag = () => run(async () => {
         const label = customTagForm.label.trim();
         if (!label) throw new Error("自定义标签需要一个名字。");
         const split = (value) => String(value || "").split(/[\n,，]/).map((item) => item.trim()).filter(Boolean);
+        if (tagScope === "global" && !await confirmGlobal(customTagForm, "保存全局标签")) return;
         const value = unwrap(await remote.saveTag(sessionId, {
-          ...(customTagForm.id ? { id: customTagForm.id } : {}),
-          projectId,
-          scope: customTagForm.scope || (projectId ? "project" : "global"),
+          ...(customTagForm.id ? { id: customTagForm.id, expectedVersion: customTagForm.version } : {}),
+          projectId: tagScope === "project" ? projectId : "",
+          scope: tagScope,
           label,
           dimension: customTagForm.dimension,
           summary: customTagForm.summary.trim(),
@@ -2073,27 +2136,37 @@ window.__ModuleLoader__.load({
         }));
         if (projectIdRef.current !== projectId) return value;
         await refreshTags();
+        setTagDetail(value.tag);
         setCustomTagForm({ id: "", scope: "", label: "", dimension: customTagForm.dimension, summary: "", markers: "", craft: "", pitfalls: "" });
+        flash("自定义标签已保存");
         setShowCustomTag(false);
         return value;
-      }, "自定义标签已保存");
+      });
 
       const deleteCustomTag = (tag) => {
         if (!tag) return;
-        if (!window.confirm(`删除${tag.scope === "project" ? "本书" : "全局"}自定义标签「${tag.label}」？所有人物卡上的该标签也会移除。`)) return;
         run(async () => {
+          if (tag.scope === "project" ? !window.confirm(`删除本书标签「${tag.label}」并移除本书人物卡的引用？`)
+            : !await confirmGlobal(tag, "删除全局标签并移除所有人物卡引用")) return;
           const pid = projectId;
-          unwrap(await remote.deleteTag(sessionId, { tagId: tag.id, projectId, scope: tag.scope === "project" ? "project" : "global" }));
+          invalidate();
+          unwrap(await remote.deleteTag(sessionId, { tagId: tag.id, expectedVersion: tag.version || 1,
+            projectId: tag.scope === "project" ? pid : "", scope: tag.scope === "project" ? "project" : "global" }));
           if (projectIdRef.current !== pid) return;
+          for (const [id, edit] of edits.current) {
+            if (!edit.tags?.includes(tag.id)) continue;
+            const tagIntensity = { ...edit.tagIntensity };
+            delete tagIntensity[tag.id];
+            edits.current.set(id, { ...edit, tags: edit.tags.filter(t => t !== tag.id), tagIntensity });
+          }
           await refreshTags();
           await loadProject(pid);
           if (projectIdRef.current !== pid) return;
           if (tagDetail?.id === tag.id) setTagDetail(null);
           setSelectedTags((prev) => prev.filter((id) => id !== tag.id));
-          setCardDraft((draft) => draft && (draft.tags || []).includes(tag.id)
-            ? { ...draft, tags: draft.tags.filter((id) => id !== tag.id) }
-            : draft);
-        }, "自定义标签已删除");
+          if (customTagForm.id === tag.id) setShowCustomTag(false);
+          flash("自定义标签已删除");
+        });
       };
 
       const browserQuery = () => [
@@ -2248,7 +2321,7 @@ window.__ModuleLoader__.load({
       const switchProject = (id) => {
         if (id === projectId) return;
         switchTo(id, tab, projectId, {
-          selectedCardId, cardDraft, baseRevision: draftBaseRevisionRef.current,
+          selectedCardId, edits: edits.current, cast,
           constraintDraft, checkText, checkChapter, customTagForm, showCustomTag,
           searchQuery, manualText, manualUrl, captureUrls, browserEngine,
           importTitle, importText, importPath, importKind, job,
@@ -2265,48 +2338,56 @@ window.__ModuleLoader__.load({
       }, "已开始浅学任务");
 
       const confirmCraft = (pattern, status) => run(async () => {
-        unwrap(await remote.confirmCraft(sessionId, { projectId, patternId: pattern.patternId, status }));
+        unwrap(await remote.confirmCraft(sessionId, { projectId, patternId: pattern.patternId, status,
+          expectedRevision: pattern.revision || 1, asAuthorHint: status === "confirmed" && !pattern.evidence?.length }));
         await loadProject(projectId);
       }, status === "confirmed" ? "已确认" : "已拒绝");
 
+      const importOne = async (method, options) => {
+        const send = async retainOnRepeat => unwrap(await remote[method](sessionId, { ...options, retainOnRepeat }));
+        let value = await send(false);
+        if (value.canRetain && window.confirm(`已存在「${value.work.title}」，尚未留存原文。是否为它补存这次导入的原文？`)) {
+          value = await send(true);
+        }
+        await refresh();
+        flash(`${value.deduped ? "已复用" : "已导入"}「${value.work.title}」 · ${value.work.sourceStored ? "已留存原文" : "未留存原文"}`);
+        return value;
+      };
+
       const doImportText = () => run(async () => {
         if (!importText.trim()) throw new Error("先粘贴正文或选文件。");
-        const value = unwrap(await remote.importText(sessionId, {
+        const value = await importOne("importText", {
           projectId,
           kind: importKind,
           title: importTitle.trim() || "未命名作品",
           text: importText,
-        }));
-        setImportText(""); setImportTitle("");
-        await refresh();
+        });
+        setImportText(v => v === importText ? "" : v); setImportTitle(v => v === importTitle ? "" : v);
         return value;
-      }, "导入完成");
+      });
 
       const doImportFile = async (file) => {
         if (!file) return;
-        const dataUrl = await readFile(file);
         await run(async () => {
-          const value = unwrap(await remote.importFile(sessionId, {
+          const dataUrl = await readFile(file);
+          return importOne("importFile", {
             projectId,
             kind: importKind,
             title: importTitle.trim() || file.name.replace(/\.[^.]+$/, ""),
             fileName: file.name,
             dataBase64: String(dataUrl).replace(/^data:[^;]+;base64,/, ""),
-          }));
-          await refresh();
-          return value;
-        }, "文件导入完成");
+          });
+        });
       };
 
       const doImportPath = () => run(async () => {
         if (!importPath.trim()) throw new Error("先填本机路径。");
-        const value = unwrap(await remote.importPath(sessionId, {
+        const value = await importOne("importPath", {
           projectId, kind: importKind, path: importPath.trim(), title: importTitle.trim(),
-        }));
-        setImportPath("");
-        await refresh();
+        });
+        setImportPath(""); setFolderPlan(null);
         return value;
-      }, "路径导入完成");
+      });
 
       const doScanFolder = () => run(async () => {
         if (!importPath.trim()) throw new Error("先填文件夹路径。");
@@ -2318,8 +2399,9 @@ window.__ModuleLoader__.load({
       const doStartFolder = () => run(async () => {
         if (!folderPlan) throw new Error("先扫描文件夹。");
         const value = unwrap(await remote.startFolderImport(sessionId, {
-          projectId, path: folderPlan.root, kind: importKind, recursive: true, maxFiles: 200,
+          projectId, path: folderPlan.root, planId: folderPlan.planId, kind: importKind, recursive: true, maxFiles: 200,
         }));
+        setFolderPlan(null);
         setJob({ jobId: value.jobId, status: "queued", progress: 0 });
         return value;
       }, "已开始批量导入");
@@ -2351,40 +2433,56 @@ window.__ModuleLoader__.load({
       const deleteConstraint = (constraint) => {
         if (!window.confirm(`删除约束「${constraint.statement.slice(0, 30)}…」？`)) return;
         run(async () => {
-          unwrap(await remote.deleteConstraint(sessionId, { projectId, constraintId: constraint.constraintId }));
+          unwrap(await remote.deleteConstraint(sessionId, { projectId, constraintId: constraint.constraintId, expectedRevision: constraint.revision }));
           await loadProject(projectId);
         }, "约束已删除");
       };
 
       const loadConflicts = () => run(async () => {
+        const seq = contextSeq.current;
         const value = unwrap(await remote.conflicts(sessionId, { projectId }));
-        setConflicts(value.conflicts || []);
+        if (seq === contextSeq.current) setConflicts(value.conflicts || []);
       });
+
+      const chapterOptions = () => {
+        const chapter = checkChapter.trim() ? Number(checkChapter) : undefined;
+        if (chapter !== undefined && (!Number.isSafeInteger(chapter) || chapter <= 0)) throw new Error("章节请填正整数，留空表示未知。");
+        return { projectId, chapter, cast, includeDraft: cast.length > 0 };
+      };
 
       const runCheck = () => run(async () => {
         if (!projectId) throw new Error("先选择项目。");
         if (!checkText.trim()) throw new Error("先粘贴要检查的草稿。");
-        const pid = projectId;
-        const chapter = Number(checkChapter);
-        const value = unwrap(await remote.check(sessionId, {
-          projectId: pid,
-          text: checkText,
-          chapter: Number.isFinite(chapter) && chapter > 0 ? chapter : undefined,
-        }));
-        if (projectIdRef.current !== pid) return value;
+        const seq = contextSeq.current;
+        setCheckResult(null);
+        const value = unwrap(await remote.check(sessionId, { ...chapterOptions(), text: checkText }));
+        if (seq !== contextSeq.current) return;
         setCheckResult(value);
-        return value;
-      }, "写后检查完成；未修改正文");
+        flash("写后检查完成，未修改正文");
+      });
 
       const makeBrief = () => run(async () => {
-        const value = unwrap(await remote.brief(sessionId, { projectId, maxChars: 6000 }));
+        const seq = contextSeq.current;
+        setBrief(null);
+        const value = unwrap(await remote.brief(sessionId, { ...chapterOptions(), maxChars: 6000 }));
+        if (seq !== contextSeq.current) return;
         setBrief(value);
-      }, "简报已生成");
+        flash("简报已生成");
+      });
 
       const exportSnapshot = () => run(async () => {
-        const value = unwrap(await remote.exportSnapshot(sessionId, { projectId }));
+        const seq = contextSeq.current;
+        setSnapshot(null);
+        const preview = typeof remote.previewSnapshot === "function"
+          ? unwrap(await remote.previewSnapshot(sessionId, { projectId })) : null;
+        if (seq !== contextSeq.current) return;
+        if (preview && !window.confirm([`导出已保存的 ${preview.cards} 张人物卡、${preview.constraints} 条规则、${preview.craft} 条写法？`,
+          ...preview.warnings].join("\n"))) return;
+        const value = unwrap(await remote.exportSnapshot(sessionId, { projectId, expectedSnapshotId: preview?.snapshotId }));
+        if (seq !== contextSeq.current) return;
         setSnapshot(value.snapshot);
-      }, "快照已导出");
+        flash("快照已导出");
+      });
 
       const saveSettings = (patch) => run(async () => {
         const value = unwrap(await remote.saveSettings(sessionId, patch));
@@ -2451,7 +2549,12 @@ window.__ModuleLoader__.load({
 
       function renderCardEditor() {
         const draft = cardDraft;
+        const locked = currentCard?.status === "locked";
+        const dirty = edits.current.has(draft.personaId);
         return h("div", { style: { ...S.card, marginTop: 6 } },
+          dirty ? h("div", { style: { color: C.warn } }, !currentCard || currentCard.revision !== draft.revision
+            ? "磁盘版本已变更或被删除，未保存的输入已保留。请先复制需要保留的内容。" : "有未保存的输入") : null,
+          h("fieldset", { disabled: locked, style: { border: 0, margin: 0, padding: 0, minWidth: 0 } },
           h("div", { style: S.row },
             h("input", { style: { ...S.input, flex: 2 }, value: draft.name, onChange: (e) => setCardDraft({ ...draft, name: e.target.value }) }),
             h("select", { style: { ...S.input, flex: 1 }, value: draft.role, onChange: (e) => setCardDraft({ ...draft, role: e.target.value }) },
@@ -2500,11 +2603,11 @@ window.__ModuleLoader__.load({
             ),
             h("div", { style: { flex: 1 } },
               h("div", { style: S.label }, "说话禁忌（逗号分隔）"),
-              h("input", { style: S.input, value: (draft.speech?.tabooWords || []).join("，"), onChange: (e) => setCardDraft({ ...draft, speech: { ...(draft.speech || {}), tabooWords: e.target.value.split(/[,，]/).map((v) => v.trim()).filter(Boolean) } }), placeholder: "“哥”" }),
+              h("input", { style: S.input, value: draft._tabooText ?? (draft.speech?.tabooWords || []).join("，"), onChange: (e) => setCardDraft({ ...draft, _tabooText: e.target.value }), placeholder: "“哥”" }),
             ),
           ),
           h("div", { style: S.label }, "不知道的事（逗号分隔）"),
-          h("input", { style: S.input, value: (draft.knowledge?.doesNotKnow || []).join("，"), onChange: (e) => setCardDraft({ ...draft, knowledge: { ...(draft.knowledge || {}), doesNotKnow: e.target.value.split(/[,，]/).map((v) => v.trim()).filter(Boolean) } }), placeholder: "自己的身世" }),
+          h("input", { style: S.input, value: draft._unknownText ?? (draft.knowledge?.doesNotKnow || []).join("，"), onChange: (e) => setCardDraft({ ...draft, _unknownText: e.target.value }), placeholder: "自己的身世" }),
           h("div", { style: S.label }, "关系（称呼 / 态度 / 边界 / 未说破）"),
           h("div", null, (draft.relations || []).map((relation, index) => {
             const update = (patch) => setCardDraft({
@@ -2525,9 +2628,12 @@ window.__ModuleLoader__.load({
             );
           })),
           h("button", { style: { ...S.ghost, marginTop: 4 }, onClick: () => setCardDraft({ ...draft, relations: [...(draft.relations || []), { relationId: `rel_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, targetName: "", address: "", attitude: "", boundary: "", secret: "" }] }) }, "＋ 添加关系"),
+          ),
           h("div", { style: { ...S.row, marginTop: 8 } },
-            h("button", { style: S.primary, disabled: busy, onClick: saveCard }, busy ? "保存中…" : "保存人物卡"),
-            h("button", { style: S.danger, disabled: busy, onClick: deleteCard }, "删除"),
+            locked ? h("button", { style: S.primary, disabled: busy, onClick: () => saveCard(true) }, "解锁人物卡")
+              : h("button", { style: S.primary, disabled: busy || !currentCard, onClick: () => saveCard() }, busy ? "保存中…" : "保存人物卡"),
+            dirty ? h("button", { style: S.ghost, disabled: busy, onClick: discardCard }, "放弃修改并重读") : null,
+            h("button", { style: S.danger, disabled: busy || locked || !currentCard, onClick: deleteCard }, "删除"),
           ),
         );
       }
@@ -2649,8 +2755,8 @@ window.__ModuleLoader__.load({
             h("div", { style: S.label }, "易崩点（逗号/换行分隔）"),
             h("textarea", { style: { ...S.area, minHeight: 38 }, value: customTagForm.pitfalls, onChange: (e) => setCustomTagForm({ ...customTagForm, pitfalls: e.target.value }) }),
             h("div", { style: { ...S.row, marginTop: 5 } },
-              h("button", { style: S.primary, disabled: busy, onClick: saveCustomTag }, "保存自定义标签"),
-              h("span", { style: S.small }, projectId ? `保存到本书 · 已有 ${customTagCount} 个自定义标签` : `未选项目，保存为全局 · 已有 ${customTagCount} 个`),
+              h("button", { style: S.primary, disabled: busy, onClick: saveCustomTag }, tagScope === "global" ? "保存全局标签" : "保存本书标签"),
+              h("span", { style: S.small }, tagScope === "global" ? globalScopeLabel : "仅本书"),
             ),
           ) : null,
 
@@ -2670,12 +2776,13 @@ window.__ModuleLoader__.load({
             h("ul", { style: { margin: "3px 0 3px 16px", padding: 0 } }, (tagDetail.pitfalls || []).map((item) => h("li", { key: item }, item))),
             h("div", { style: { ...S.row, marginTop: 6 } },
               h("button", { style: selectedTags.includes(tagDetail.id) ? S.primary : S.ghost, onClick: () => addSearchTag(tagDetail.id) }, selectedTags.includes(tagDetail.id) ? "已勾选检索" : "勾选为检索标签"),
-              cardDraft ? h("button", { style: S.ghost, onClick: () => toggleCardTag(tagDetail.id) }, "加入当前人物") : null,
+              cardDraft ? h("button", { style: S.ghost, disabled: currentCard?.status === "locked", onClick: () => toggleCardTag(tagDetail.id) }, "加入当前人物") : null,
               tagDetail.source === "custom" ? h("button", {
                 style: S.ghost,
                 onClick: () => {
                   setCustomTagForm({
                     id: tagDetail.id,
+                    version: tagDetail.version || 1,
                     scope: tagDetail.scope || "global",
                     label: tagDetail.label,
                     dimension: tagDetail.dimension,
@@ -2748,7 +2855,10 @@ window.__ModuleLoader__.load({
             ),
           ) : null,
           !showCustomTag ? h("div", { style: { textAlign: "center", margin: "8px 0 2px" } },
-            h("button", { style: S.ghost, onClick: () => setShowCustomTag(true) }, `＋ 新建自定义标签（已有 ${customTagCount} 个）`),
+            h("button", { style: S.ghost, onClick: () => {
+              if (customTagForm.id) setCustomTagForm({ id: "", scope: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
+              setShowCustomTag(true);
+            } }, `＋ 新建自定义标签（已有 ${customTagCount} 个）`),
           ) : null,
         );
       }
@@ -2758,7 +2868,7 @@ window.__ModuleLoader__.load({
           h("div", { style: S.card },
             h("div", { style: S.row },
               h("strong", null, "导入小说/原稿"),
-              h("select", { style: { ...S.input, flex: "0 0 120px" }, value: importKind, onChange: (e) => setImportKind(e.target.value) },
+              h("select", { style: { ...S.input, flex: "0 0 120px" }, disabled: busy, value: importKind, onChange: (e) => { setFolderPlan(null); setImportKind(e.target.value); } },
                 h("option", { value: "reference" }, "参考库"), h("option", { value: "project" }, "本项目")),
             ),
             h("div", { style: S.label }, "标题"), h("input", { style: S.input, value: importTitle, onChange: (e) => setImportTitle(e.target.value), placeholder: "可空" }),
@@ -2769,15 +2879,24 @@ window.__ModuleLoader__.load({
             ),
             h("div", { style: S.label }, "本机路径 / 文件夹"),
             h("div", { style: S.row },
-              h("input", { style: { ...S.input, flex: 1 }, value: importPath, onChange: (e) => setImportPath(e.target.value), placeholder: "D:\\books\\book.epub 或 D:\\books" }),
+              h("input", { style: { ...S.input, flex: 1 }, disabled: busy, value: importPath, onChange: (e) => { setFolderPlan(null); setImportPath(e.target.value); }, placeholder: "D:\\books\\book.epub 或 D:\\books" }),
               h("button", { style: S.ghost, disabled: busy, onClick: doImportPath }, "导入文件"),
               h("button", { style: S.ghost, disabled: busy, onClick: doScanFolder }, "扫描文件夹"),
             ),
             folderPlan ? h("div", { style: { marginTop: 6 } },
               h("div", { style: S.small }, `扫描：${folderPlan.files?.length || 0} 个可导入，${folderPlan.skipped?.length || 0} 个跳过`),
-              h("button", { style: S.primary, disabled: busy, onClick: doStartFolder }, "开始批量导入"),
+              h("details", null, h("summary", null, "核对文件清单"),
+                folderPlan.files.map(file => h("div", { key: file.path, style: S.small }, `${file.relative} · ${file.size} 字节`)),
+                folderPlan.skipped.map(file => h("div", { key: file.path, style: S.small }, `${file.path} · ${file.reason}`))),
+              h("button", { style: S.primary, disabled: busy || !folderPlan.files.length, onClick: doStartFolder }, "开始批量导入"),
             ) : null,
-            works.length ? h("div", { style: { marginTop: 6 } }, works.slice(0, 6).map((work) => h("div", { key: work.workId, style: S.small }, `· ${work.title}（${work.chapterCount} 章 / ${work.candidateCount || 0} 候选）`))) : null,
+            ["project", "reference"].map(kind => {
+              const rows = works.filter(w => w.kind === kind && (kind === "reference" || w.projectId === projectId));
+              return h("details", { key: kind, open: true, style: { marginTop: 6 } },
+                h("summary", null, `${kind === "project" ? "本书原稿" : "共享参考库"}（${rows.length}）`),
+                rows.map(w => h("div", { key: w.workId, style: S.small }, `· ${w.title}（${w.chapterCount} 章 / ${w.candidateCount ?? w.candidates?.length ?? 0} 候选） · ${w.sourceStored ? "已留存原文" : "未留存原文"}`)));
+            }),
+            data?.unassignedWorks ? h("div", { style: S.small }, `另有 ${data.unassignedWorks} 份归属待核对的旧稿，未自动分配。`) : null,
           ),
           h("div", { style: S.card },
             h("strong", null, "检索 / 浏览器"),
@@ -2862,6 +2981,13 @@ window.__ModuleLoader__.load({
             h("div", { style: S.small }, `进度 ${job.progress || 0}% ${job.current || ""}`),
             job.error ? h("div", { style: { color: C.danger } }, job.error.message) : null,
             job.result?.degraded ? h("div", { style: S.small }, job.result.degraded) : null,
+            job.message ? h("div", { style: S.small }, job.message) : null,
+            job.result?.summaryOnly ? h("button", { style: S.ghost, onClick: () => run(async () => {
+              const value = unwrap(await remote.jobStatus(sessionId, { jobId: job.jobId, includeDetails: true }));
+              setJob(previous => previous?.jobId === job.jobId ? value.job : previous);
+            }) }, "读取完整明细") : null,
+            job.result && !job.result.summaryOnly ? h("details", null, h("summary", null, "查看任务明细"),
+              h("pre", { style: S.pre }, JSON.stringify(job.result, null, 2))) : null,
           ) : null,
           craft.length ? h("div", { style: S.card },
             h("strong", null, `写法候选（${craft.length}）`),
@@ -2870,9 +2996,15 @@ window.__ModuleLoader__.load({
               h("div", { style: S.row }, h("span", { style: S.chip(pattern.status === "confirmed") }, pattern.status), h("span", { style: S.small }, pattern.dimension)),
               h("div", null, `当${pattern.when}时，${pattern.does}`),
               pattern.antiPattern ? h("div", { style: S.small }, `避免：${pattern.antiPattern}`) : null,
+              h("div", { style: S.small }, pattern.sourceKind === "author-hint" ? "作者提示 · 无网页证据"
+                : pattern.generatedBy === "model" ? "模型提取" : pattern.generatedBy === "template" ? "标签模板" : "生成方式未记录"),
+              pattern.evidence?.length ? pattern.evidence.map((entry, i) => h("div", { key: i, style: S.small },
+                `「${entry.quote}」 · ${entry.workTitle || entry.locator || "来源"} · ${entry.url || entry.sourceId}`))
+                : h("div", { style: { color: C.warn } }, "缺少可核对的摘要，不能作为网页证据。"),
+              pattern.reference ? h("div", { style: S.small }, `仅有链接 · ${pattern.reference.title} ${pattern.reference.url}`) : null,
               pattern.status === "candidate" ? h("div", { style: { ...S.row, marginTop: 3 } },
-                h("button", { style: S.primary, onClick: () => confirmCraft(pattern, "confirmed") }, "确认"),
-                h("button", { style: S.ghost, onClick: () => confirmCraft(pattern, "rejected") }, "拒绝"),
+                h("button", { style: S.primary, disabled: busy, onClick: () => confirmCraft(pattern, "confirmed") }, pattern.evidence?.length ? "确认" : "转为作者提示"),
+                h("button", { style: S.ghost, disabled: busy, onClick: () => confirmCraft(pattern, "rejected") }, "拒绝"),
               ) : null,
             )),
             craft.length > craftLimit ? h("button", { style: S.ghost, onClick: () => setCraftLimit(n => n + 12) }, "显示更多写法") : null,
@@ -2896,10 +3028,32 @@ window.__ModuleLoader__.load({
                 h("option", { value: "" }, constraintDraft.scope === "book" ? "全书" : "请选择目标角色"), cards.map((card) => h("option", { key: card.personaId, value: card.personaId }, card.name))),
             ),
             h("textarea", { style: S.area, value: constraintDraft.statement, onChange: (e) => setConstraintDraft({ ...constraintDraft, statement: e.target.value }), placeholder: "一句话，可执行：绝不拿阿沅做筹码。" }),
+            h("div", { style: S.row },
+              [["fromChapter", "起始章"], ["toChapter", "结束章"]].map(([key, label]) =>
+                h("input", { key, style: { ...S.input, flex: 1 }, placeholder: label, value: constraintDraft[key] ?? "",
+                  onChange: e => setConstraintDraft({ ...constraintDraft, [key]: e.target.value }) })),
+              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.enforcement || "both",
+                onChange: e => setConstraintDraft({ ...constraintDraft, enforcement: e.target.value }) },
+                [["both", "简报与检查"], ["brief", "仅简报"], ["check", "仅检查"]].map(([key, label]) =>
+                  h("option", { key, value: key }, label)))),
             h("div", { style: { ...S.row, marginTop: 5 } },
               h("button", { style: S.primary, disabled: busy || !projectId, onClick: saveConstraint }, constraintDraft.constraintId ? "更新约束" : "保存约束"),
               constraintDraft.constraintId ? h("button", { style: S.ghost, onClick: () => setConstraintDraft({ scope: "book", kind: "taboo", strength: "hard", statement: "", targetId: "" }) }, "取消更新") : null,
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: loadConflicts }, "检查冲突"),
+            ),
+          ),
+          h("div", { style: S.card },
+            h("strong", null, "简报与检查范围"),
+            h("div", { style: S.small }, "仅使用已保存的数据。章号留空时保留所有章界的规则。"),
+            edits.current.size ? h("div", { style: { color: C.warn } }, `有 ${edits.current.size} 张人物卡尚未保存。`) : null,
+            h("input", { style: S.input, value: checkChapter, onChange: e => { invalidate(); setCheckChapter(e.target.value); }, placeholder: "第几章" }),
+            h("details", null, h("summary", null, cast.length ? `出场人物 · 已选 ${cast.length} 人` : "出场人物 · 默认含主角草稿和所有正式人物"),
+              cards.map(card => h("label", { key: card.personaId, style: { display: "block" } },
+                h("input", { type: "checkbox", checked: cast.includes(card.personaId), onChange: e => {
+                  invalidate();
+                  setCast(e.target.checked ? [...cast, card.personaId] : cast.filter(id => id !== card.personaId));
+                } }), `${card.name}${card.status === "draft" ? "（草稿）" : ""} · ${card.personaId}`))),
+            h("div", { style: { ...S.row, marginTop: 5 } },
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: makeBrief }, "生成简报"),
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: exportSnapshot }, "导出快照"),
             ),
@@ -2907,11 +3061,10 @@ window.__ModuleLoader__.load({
           h("div", { style: S.card },
             h("strong", null, "写后 OOC 检查"),
             h("div", { style: S.small }, "粘贴草稿，检查硬约束引文、说话禁忌、知识边界、互斥标签；只提示，不改正文。"),
-            h("textarea", { style: S.area, value: checkText, onChange: (e) => setCheckText(e.target.value), placeholder: "粘贴本章草稿…" }),
+            h("textarea", { style: S.area, value: checkText, onChange: (e) => { invalidate(); setCheckText(e.target.value); }, placeholder: "粘贴本章草稿…" }),
             h("div", { style: { ...S.row, marginTop: 5 } },
-              h("input", { style: { ...S.input, flex: "0 0 92px" }, value: checkChapter, onChange: (e) => setCheckChapter(e.target.value), placeholder: "第几章" }),
               h("button", { style: S.primary, disabled: busy || !checkText.trim(), onClick: runCheck }, busy ? "检查中…" : "检查 OOC"),
-              checkResult ? h("button", { style: S.ghost, onClick: () => { setCheckText(""); setCheckChapter(""); setCheckResult(null); } }, "清空") : null,
+              checkResult ? h("button", { style: S.ghost, onClick: () => { invalidate(); setCheckText(""); } }, "清空") : null,
             ),
             checkResult ? h("div", { style: { marginTop: 6 } },
               h("div", { style: { ...S.row, justifyContent: "space-between" } },
@@ -2930,6 +3083,7 @@ window.__ModuleLoader__.load({
                   h("span", { style: S.small }, `${item.kind === "constraint-quote" ? "约束引文" : item.kind === "taboo-word" ? "说话禁忌" : item.kind === "knowledge-leak" ? "知识边界" : item.kind === "tag-conflict" ? "互斥标签" : item.kind}${item.personaId ? ` · ${cards.find((card) => card.personaId === item.personaId)?.name || item.personaId}` : ""}`),
                 ),
                 h("div", null, `命中：${item.quote}`),
+                item.context ? h("div", { style: S.small }, `${item.needsReview ? "归属待核对 · " : ""}第 ${item.offset + 1} 位附近 · ${item.context}`) : null,
                 h("div", { style: S.small }, item.reason),
                 h("div", { style: S.small }, `建议：${item.suggestion}`),
               )),
@@ -2942,13 +3096,15 @@ window.__ModuleLoader__.load({
               h("div", { style: S.row },
                 h("span", { style: S.chip(item.strength === "hard") }, STRENGTH_LABEL[item.strength] || item.strength),
                 h("span", { style: S.small }, `${SCOPES.find(([id]) => id === item.scope)?.[1] || item.scope} / ${KINDS.find(([id]) => id === item.kind)?.[1] || item.kind} / ${item.scope === "book" ? "全书" : target?.name || "待指定角色"}`),
-                item.scope !== "book" && !target ? h("button", { style: S.ghost, onClick: () => setConstraintDraft({
+                h("button", { style: S.ghost, onClick: () => setConstraintDraft({
                   constraintId: item.constraintId, expectedRevision: item.revision, scope: item.scope,
-                  targetId: "", statement: item.statement, strength: item.strength, kind: item.kind,
-                }) }, "重新指定") : null,
+                  targetId: target?.personaId || "", statement: item.statement, strength: item.strength, kind: item.kind,
+                  fromChapter: item.fromChapter, toChapter: item.toChapter, enforcement: item.enforcement,
+                }) }, item.scope !== "book" && !target ? "重新指定" : "编辑"),
                 item.status !== "active" ? h("span", { style: S.chip(false) }, "已停用") : null,
               ),
               h("div", null, item.statement),
+              h("div", { style: S.small }, `${item.fromChapter || "开篇"} 至 ${item.toChapter || "结尾"} · ${item.enforcement === "brief" ? "仅简报" : item.enforcement === "check" ? "仅检查" : "简报与检查"}`),
               h("div", { style: { ...S.row, marginTop: 3 } },
                 h("button", { style: S.ghost, onClick: () => toggleConstraint(item) }, item.status === "active" ? "停用" : "启用"),
                 h("button", { style: S.danger, onClick: () => deleteConstraint(item) }, "删除"),
@@ -2996,12 +3152,12 @@ window.__ModuleLoader__.load({
         ),
         h("div", { style: S.sub }, "人设圣经 + 最高约束 + 人设驱动写法库；不写正文。"),
         h("div", { style: S.row },
-          h("select", { style: { ...S.input, flex: 1 }, value: projectId, onChange: (e) => switchProject(e.target.value) },
+          h("select", { style: { ...S.input, flex: 1 }, disabled: busy, value: projectId, onChange: (e) => switchProject(e.target.value) },
             h("option", { value: "" }, data?.projects?.length ? "选择项目" : "还没有项目"),
             (data?.projects || []).map((project) => h("option", { key: project.projectId, value: project.projectId }, project.title)),
           ),
-          h("button", { style: S.ghost, onClick: createProject }, "+ 项目"),
-          h("button", { style: S.ghost, onClick: refresh }, "刷新"),
+          h("button", { style: S.ghost, disabled: busy, onClick: createProject }, "+ 项目"),
+          h("button", { style: S.ghost, disabled: busy, onClick: refresh }, "刷新"),
           h("select", { style: { ...S.input, flex: "0 0 92px" }, value: bgId, onChange: (e) => setBgId(e.target.value), title: "界面底色" },
             BG_THEMES.map((item) => h("option", { key: item.id, value: item.id }, item.name))),
         ),

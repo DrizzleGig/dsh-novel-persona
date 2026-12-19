@@ -77,12 +77,12 @@ const tools = [
   {
     name: "persona_status",
     description: "查看 dsh-novel-persona 的项目/人物/约束/写法/参考作品/设置摘要；只读本包目录。",
-    parameters: { type: "object", properties: { dir: dirParam }, required: ["dir"], additionalProperties: false },
+    parameters: { type: "object", properties: { dir: dirParam, projectId: { type: "string" }, summaryOnly: { type: "boolean" } }, required: ["dir"], additionalProperties: false },
     output,
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return service.status();
+      return service.status({ projectId: args.projectId, summaryOnly: args.summaryOnly === true });
     }),
   },
   {
@@ -135,7 +135,7 @@ const tools = [
   },
   {
     name: "persona_save_card",
-    description: "新建或更新人物卡。更新时建议传 expectedRevision；冲突返回 conflict-revision，不覆盖。",
+    description: "新建或更新人物卡。更新时传 expectedRevision 或卡内 revision，冲突请重读。锁定卡先以 unlock=true 和 status=confirmed 单独解锁。",
     parameters: {
       type: "object",
       properties: {
@@ -143,6 +143,7 @@ const tools = [
         projectId: { type: "string" },
         card: { type: "object", additionalProperties: true },
         expectedRevision: { type: "number" },
+        unlock: { type: "boolean" },
       },
       required: ["dir", "projectId", "card"],
       additionalProperties: false,
@@ -151,12 +152,12 @@ const tools = [
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return service.saveCard({ projectId: String(args.projectId), card: args.card, expectedRevision: args.expectedRevision });
+      return service.saveCard({ projectId: String(args.projectId), card: args.card, expectedRevision: args.expectedRevision, unlock: args.unlock });
     }),
   },
   {
     name: "persona_save_constraint",
-    description: "新建或更新一条约束（book/character/relationship/scene；hard/strong/soft；level 1–5）。只写本包。",
+    description: "新建或更新约束（book/character/relationship/scene，hard/strong/soft）。更新传 expectedRevision 或记录内 revision，先用 persona_status 核对。",
     parameters: {
       type: "object",
       properties: {
@@ -177,7 +178,7 @@ const tools = [
   },
   {
     name: "persona_brief",
-    description: "生成写前简报（Markdown+JSON）：本书铁律、出场人物、关系规则、写法提示、冲突；只读，不改正文。",
+    description: "生成写前简报。默认向模型展示 Markdown，format=json 可取结构化结果。maxChars 限制 Markdown，铁律单独超限时完整保留。",
     parameters: {
       type: "object",
       properties: {
@@ -186,12 +187,18 @@ const tools = [
         chapter: { type: "number" },
         cast: { type: "array", items: { type: "string" } },
         maxChars: { type: "number" },
+        format: { type: "string", enum: ["markdown", "json"] },
         includeDraft: { type: "boolean" },
       },
       required: ["dir", "projectId"],
       additionalProperties: false,
     },
-    output,
+    output: {
+      ...output,
+      render: (args, value) => value?.markdown && args?.format !== "json"
+        ? [{ type: "text", text: value.markdown }]
+        : output.render(args, value?.json || value),
+    },
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
@@ -214,6 +221,8 @@ const tools = [
         projectId: { type: "string" },
         text: { type: "string" },
         chapter: { type: "number" },
+        cast: { type: "array", items: { type: "string" } },
+        includeDraft: { type: "boolean" },
       },
       required: ["dir", "projectId", "text"],
       additionalProperties: false,
@@ -223,7 +232,8 @@ const tools = [
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return service.check({ projectId: String(args.projectId), text: String(args.text), chapter: args.chapter });
+      return service.check({ projectId: String(args.projectId), text: String(args.text), chapter: args.chapter,
+        cast: args.cast, includeDraft: args.includeDraft });
     }),
   },
   {
@@ -233,7 +243,8 @@ const tools = [
       type: "object",
       properties: {
         dir: dirParam,
-        projectId: { type: "string", description: "可选；项目文本传入" },
+        projectId: { type: "string", description: "项目稿必传，共享参考书不绑定项目" },
+        retainOnRepeat: { type: "boolean", description: "需开启原文留存，并明确同意为已有作品补存原文" },
         kind: { type: "string", enum: ["reference", "project"], description: "默认 reference" },
         title: { type: "string" },
         text: { type: "string" },
@@ -254,6 +265,7 @@ const tools = [
         projectId: args.projectId ? String(args.projectId) : "",
         kind: args.kind,
         title: args.title,
+        retainOnRepeat: args.retainOnRepeat,
         encoding: args.encoding,
       };
       let result;
@@ -283,6 +295,8 @@ const tools = [
         path: { type: "string" },
         recursive: { type: "boolean" },
         maxFiles: { type: "number" },
+        maxBytes: { type: "number" },
+        maxDepth: { type: "number" },
       },
       required: ["dir", "path"],
       additionalProperties: false,
@@ -291,7 +305,8 @@ const tools = [
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return service.scanFolder({ path: String(args.path), recursive: args.recursive, maxFiles: args.maxFiles });
+      return service.scanFolder({ path: String(args.path), recursive: args.recursive, maxFiles: args.maxFiles,
+        maxBytes: args.maxBytes, maxDepth: args.maxDepth });
     }),
   },
   {
@@ -306,9 +321,12 @@ const tools = [
         kind: { type: "string", enum: ["reference", "project"] },
         recursive: { type: "boolean" },
         maxFiles: { type: "number" },
+        planId: { type: "string", description: "使用相同范围调用 persona_scan_folder 返回的 planId" },
+        maxBytes: { type: "number" },
+        maxDepth: { type: "number" },
         encoding: { type: "string" },
       },
-      required: ["dir", "path"],
+      required: ["dir", "path", "planId"],
       additionalProperties: false,
     },
     output,
@@ -316,6 +334,9 @@ const tools = [
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
       return service.startFolderImport({
+        planId: args.planId,
+        maxBytes: args.maxBytes,
+        maxDepth: args.maxDepth,
         projectId: args.projectId ? String(args.projectId) : "",
         path: String(args.path),
         kind: args.kind,
@@ -346,7 +367,7 @@ const tools = [
     description: "删除一个自定义标签，并从人物卡上移除该标签；传 projectId + scope=project 只删本书，scope=global 删全局；内置标签不能删。",
     parameters: {
       type: "object",
-      properties: { dir: dirParam, tagId: { type: "string" }, projectId: { type: "string" }, scope: { type: "string", enum: ["project", "global"] } },
+      properties: { dir: dirParam, tagId: { type: "string" }, projectId: { type: "string" }, scope: { type: "string", enum: ["project", "global"] }, expectedVersion: { type: "integer" } },
       required: ["dir", "tagId"],
       additionalProperties: false,
     },
@@ -355,6 +376,7 @@ const tools = [
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
       return service.deleteTag(String(args.tagId), {
+        expectedVersion: args.expectedVersion,
         projectId: args.projectId ? String(args.projectId) : "",
         scope: args.scope,
       });
@@ -607,7 +629,7 @@ const tools = [
     description: "读取导入/学习任务状态；只读。",
     parameters: {
       type: "object",
-      properties: { dir: dirParam, jobId: { type: "string" } },
+      properties: { dir: dirParam, jobId: { type: "string" }, includeDetails: { type: "boolean" } },
       required: ["dir", "jobId"],
       additionalProperties: false,
     },
@@ -615,7 +637,7 @@ const tools = [
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return { job: await service.jobStatus(String(args.jobId)) };
+      return { job: await service.jobStatus(String(args.jobId), args.includeDetails === true) };
     }),
   },
   {
@@ -636,13 +658,15 @@ const tools = [
   },
   {
     name: "persona_export_snapshot",
-    description: "导出给 kit 的一次性人设快照（confirmed/locked 卡 + active 约束 + confirmed 写法），带 hash/revision；只写本包。",
+    description: "导出给 kit 的一次性人设快照。previewOnly=true 仅预览。有兼容风险时先返回 preview，请作者确认后用 expectedSnapshotId 传回该预览的 snapshotId。",
     parameters: {
       type: "object",
       properties: {
         dir: dirParam,
         projectId: { type: "string" },
         includeDraft: { type: "boolean" },
+        previewOnly: { type: "boolean" },
+        expectedSnapshotId: { type: "string" },
       },
       required: ["dir", "projectId"],
       additionalProperties: false,
@@ -651,7 +675,11 @@ const tools = [
     execute: guarded(async (args, exec) => {
       const dir = await requireDir(args, exec);
       const service = await serviceFor(dir, exec);
-      return { snapshot: await service.exportSnapshot({ projectId: String(args.projectId), includeDraft: Boolean(args.includeDraft) }) };
+      const spec = { projectId: String(args.projectId), includeDraft: Boolean(args.includeDraft) };
+      const preview = await service.previewSnapshot(spec);
+      if (args.previewOnly || (preview.warnings.length && !args.expectedSnapshotId)) return { preview };
+      const snapshot = await service.exportSnapshot({ ...spec, expectedSnapshotId: args.expectedSnapshotId ?? preview.snapshotId });
+      return { snapshot, warnings: preview.warnings };
     }),
   },
   {
@@ -680,9 +708,11 @@ const tools = [
         projectId: { type: "string" },
         patternId: { type: "string" },
         status: { type: "string", enum: ["confirmed", "rejected"] },
+        expectedRevision: { type: "integer" },
+        asAuthorHint: { type: "boolean", description: "无证据模板仅在作者明确选择后转为个人提示" },
         note: { type: "string" },
       },
-      required: ["dir", "projectId", "patternId"],
+      required: ["dir", "projectId", "patternId", "status"],
       additionalProperties: false,
     },
     output,
@@ -693,6 +723,8 @@ const tools = [
         projectId: String(args.projectId),
         patternId: String(args.patternId),
         status: args.status,
+        expectedRevision: args.expectedRevision,
+        asAuthorHint: args.asAuthorHint,
         note: args.note,
       }) };
     }),

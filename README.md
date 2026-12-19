@@ -12,6 +12,10 @@ DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写
 
 > 只写 `.dsh-novel-persona/`；不写正文、不碰其他插件目录；默认不落整本原文，只存元数据/章节索引/短证据。
 
+## 0.2.4（2026-12-20）
+
+[草稿保护、章节检查与后台任务修复](https://github.com/DrizzleGig/dsh-novel-persona/blob/v0.2.4/CHANGELOG.md) · [使用与升级说明](https://github.com/DrizzleGig/dsh-novel-persona/blob/v0.2.4/docs/DETAIL.md)
+
 ## 0.2.3（2026-12-20）
 
 [约束、项目隔离与快照修复及升级提示](https://github.com/DrizzleGig/dsh-novel-persona/blob/v0.2.3/CHANGELOG.md)
@@ -73,7 +77,7 @@ npm i dsh-novel-persona
 
 - **目标 DSH 契约**：`0.2.2-rc.5`。该版本的 Client Remote 成功返回 `{ ok: true, value }`、失败返回 `{ ok: false, error }`（已核对 `@deepseek-ai/dsh-api-gateway@0.2.2-rc.5` 源码）；插件按此契约解包，同时兼容旧版直接返回值。
 - `package.json` 声明 `"engines": { "dsh": ">=0.2.2-rc.5" }`；更低版本未验证，DSH 安装/启动时会按该范围检查。
-- 0.2.3 在 Windows 上通过 100 项自动化测试，并完成面板模拟和本地 kit 快照导入验证。真实 DSH 宿主、登录态网站、模型和 macOS arm64 GUI 尚未复验。
+- 0.2.4 在 Windows 上通过 125 项自动化测试（Node 20.19.5 和 24.22.1），并完成面板模拟和本地 kit 快照导入验证。真实 DSH 宿主、登录态网站、模型和 macOS arm64 GUI 尚未复验。
 
 ## 数据边界
 
@@ -86,13 +90,13 @@ npm i dsh-novel-persona
   projects/<projectId>/relations/<relationId>.json
   projects/<projectId>/craft/<patternId>.json
   projects/<projectId>/evidence/<evidenceId>.json
-  projects/<projectId>/search/<searchRunId>.json
-  projects/<projectId>/jobs/<jobId>.json
   projects/<projectId>/snapshots/<snapshotId>.json
   projects/<projectId>/captures/<captureId>.json
   projects/<projectId>/tags/custom.json
   library/works/<workId>/work.json
+  search/<searchId>.json
   jobs/<jobId>.json
+  jobs/results/<jobId>.json
   tags/custom.json
   tag-packs/*.json
   browser/profile/              # 登录态浏览器配置（cookie；不打包/不备份）

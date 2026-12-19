@@ -20,7 +20,7 @@ test("OOC check reports constraint, taboo and knowledge hits", () => {
     statement: "禁止说「随你」。",
   });
   const result = checkDraft({
-    text: "他喊了一声哥，说「随你」，又想起自己的身世。",
+    text: "沈砚喊了一声哥。沈砚说「随你」。沈砚想起自己的身世。",
     cards: [card],
     constraints: [rule],
     chapter: 3,
