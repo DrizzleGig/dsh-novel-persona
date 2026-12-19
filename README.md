@@ -3,7 +3,7 @@
 <p>
   <a href="https://www.npmjs.com/package/dsh-novel-persona"><img alt="npm" src="https://img.shields.io/npm/v/dsh-novel-persona?style=flat-square&label=npm&color=cb3837"></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
-  <a href="https://github.com/DrizzleGig/dsh-novel-persona/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/DrizzleGig/dsh-novel-persona?style=flat-square&logo=github&label=Stars"></a>
+  <a href="https://github.com/DrizzleGig/dsh-novel-persona/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/DrizzleGig/dsh-novel-persona?style=social"></a>
 </p>
 
 DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写法库**。
@@ -11,6 +11,10 @@ DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写
 右栏五页：人物 / 标签 / 学习 / 约束 / 设置。可建人物卡、设主角/配角/反派等 9 类定位、浏览 **304 个内置标签 + 自定义标签并逐项勾选**、导入小说文件或文件夹、按标签或自由词检索同类主角小说、**打开浏览器搜索/回填结果/读取单页**、浅学“人设→写法”候选、生成写作简报、导出给 kit 的一次性快照。约束三档在 UI 中显示为**硬约束 / 强倾向 / 偏好**。
 
 > 只写 `.dsh-novel-persona/`；不写正文、不碰其他插件目录；默认不落整本原文，只存元数据/章节索引/短证据。
+
+## 0.2.3（2026-12-20）
+
+[约束、项目隔离与快照修复及升级提示](https://github.com/DrizzleGig/dsh-novel-persona/blob/v0.2.3/CHANGELOG.md)
 
 ## 0.2.2（2026-12-10）
 
@@ -69,7 +73,7 @@ npm i dsh-novel-persona
 
 - **目标 DSH 契约**：`0.2.2-rc.5`。该版本的 Client Remote 成功返回 `{ ok: true, value }`、失败返回 `{ ok: false, error }`（已核对 `@deepseek-ai/dsh-api-gateway@0.2.2-rc.5` 源码）；插件按此契约解包，同时兼容旧版直接返回值。
 - `package.json` 声明 `"engines": { "dsh": ">=0.2.2-rc.5" }`；更低版本未验证，DSH 安装/启动时会按该范围检查。
-- 本次修复已在 Windows x64 上跑 82 项单测和客户端 Remote 模拟；issue #1 的 macOS arm64 真实 GUI 复验仍待维护者确认。
+- 0.2.3 在 Windows 上通过 100 项自动化测试，并完成面板模拟和本地 kit 快照导入验证。真实 DSH 宿主、登录态网站、模型和 macOS arm64 GUI 尚未复验。
 
 ## 数据边界
 

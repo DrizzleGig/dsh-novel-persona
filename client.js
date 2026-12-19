@@ -76,7 +76,7 @@ window.__ModuleLoader__.load({
       ],
     };
 
-    const VERSION = "0.2.2";
+    const VERSION = "0.2.3";
     const BG_THEMES = [
       { id: "auto", name: "跟随宿主", bg: "transparent" },
       { id: "paper", name: "素纸", bg: "#f7f6f2" },
@@ -1759,7 +1759,26 @@ window.__ModuleLoader__.load({
       });
     }
 
-    function Panel({ sessionId, remote }) {
+    function Panel(props) {
+      return h(SessionPanel, { ...props, key: props.sessionId });
+    }
+
+    function SessionPanel({ sessionId, remote }) {
+      // Give each visit its own component, even on a fast A -> B -> A switch.
+      // Late responses then target an unmounted tree. Only drafts are restored.
+      const drafts = React.useRef(new Map());
+      const [visit, setVisit] = React.useState({ id: null, seq: 0, tab: "people" });
+      const switchTo = (id, tab, previous, draft) => {
+        if (previous) drafts.current.set(previous, draft);
+        setVisit(current => current === visit ? { id, tab, seq: current.seq + 1 } : current);
+      };
+      return h(ProjectPanel, {
+        key: visit.seq, sessionId, remote, visit, switchTo,
+        draft: drafts.current.get(visit.id) || {},
+      });
+    }
+
+    function ProjectPanel({ sessionId, remote, visit, switchTo, draft }) {
       const [phase, setPhase] = React.useState("loading");
       const [error, setError] = React.useState("");
       const [notice, setNotice] = React.useState("");
@@ -1767,40 +1786,40 @@ window.__ModuleLoader__.load({
       const [data, setData] = React.useState(null);
       const [allTags, setAllTags] = React.useState([]);
       const [tagsDegraded, setTagsDegraded] = React.useState(false);
-      const [projectId, setProjectId] = React.useState("");
+      const [projectId, setProjectId] = React.useState(visit.id ?? "");
       const [cards, setCards] = React.useState([]);
       const [constraints, setConstraints] = React.useState([]);
       const [craft, setCraft] = React.useState([]);
       const [works, setWorks] = React.useState([]);
-      const [tab, setTab] = React.useState("people");
-      const [selectedCardId, setSelectedCardId] = React.useState("");
-      const [cardDraft, setCardDraft] = React.useState(null);
+      const [tab, setTab] = React.useState(visit.tab);
+      const [selectedCardId, setSelectedCardId] = React.useState(draft.selectedCardId ?? "");
+      const [cardDraft, setCardDraft] = React.useState(draft.cardDraft ?? null);
       const [tagQuery, setTagQuery] = React.useState("");
       const [tagDim, setTagDim] = React.useState("");
       const [tagDetail, setTagDetail] = React.useState(null);
       const [selectedTags, setSelectedTags] = React.useState([]);
       const [cardTagQuery, setCardTagQuery] = React.useState("");
-      const [showCustomTag, setShowCustomTag] = React.useState(false);
-      const [customTagForm, setCustomTagForm] = React.useState({ id: "", scope: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
-      const [manualText, setManualText] = React.useState("");
-      const [manualUrl, setManualUrl] = React.useState("");
-      const [captureUrls, setCaptureUrls] = React.useState("");
+      const [showCustomTag, setShowCustomTag] = React.useState(draft.showCustomTag ?? false);
+      const [customTagForm, setCustomTagForm] = React.useState(draft.customTagForm ?? { id: "", scope: "", label: "", dimension: "flaw", summary: "", markers: "", craft: "", pitfalls: "" });
+      const [manualText, setManualText] = React.useState(draft.manualText ?? "");
+      const [manualUrl, setManualUrl] = React.useState(draft.manualUrl ?? "");
+      const [captureUrls, setCaptureUrls] = React.useState(draft.captureUrls ?? "");
       const [captures, setCaptures] = React.useState([]);
-      const [browserEngine, setBrowserEngine] = React.useState("bing");
+      const [browserEngine, setBrowserEngine] = React.useState(draft.browserEngine ?? "bing");
       const [browserSession, setBrowserSession] = React.useState(null);
-      const [searchQuery, setSearchQuery] = React.useState("");
+      const [searchQuery, setSearchQuery] = React.useState(draft.searchQuery ?? "");
       const [searchResults, setSearchResults] = React.useState([]);
       const [searchId, setSearchId] = React.useState("");
-      const [importTitle, setImportTitle] = React.useState("");
-      const [importText, setImportText] = React.useState("");
-      const [importPath, setImportPath] = React.useState("");
-      const [importKind, setImportKind] = React.useState("reference");
+      const [importTitle, setImportTitle] = React.useState(draft.importTitle ?? "");
+      const [importText, setImportText] = React.useState(draft.importText ?? "");
+      const [importPath, setImportPath] = React.useState(draft.importPath ?? "");
+      const [importKind, setImportKind] = React.useState(draft.importKind ?? "reference");
       const [folderPlan, setFolderPlan] = React.useState(null);
-      const [job, setJob] = React.useState(null);
+      const [job, setJob] = React.useState(draft.job ?? null);
       const [brief, setBrief] = React.useState(null);
-      const [constraintDraft, setConstraintDraft] = React.useState({ scope: "character", kind: "taboo", strength: "hard", statement: "", targetId: "" });
-      const [checkText, setCheckText] = React.useState("");
-      const [checkChapter, setCheckChapter] = React.useState("");
+      const [constraintDraft, setConstraintDraft] = React.useState(draft.constraintDraft ?? { scope: "book", kind: "taboo", strength: "hard", statement: "", targetId: "" });
+      const [checkText, setCheckText] = React.useState(draft.checkText ?? "");
+      const [checkChapter, setCheckChapter] = React.useState(draft.checkChapter ?? "");
       const [checkResult, setCheckResult] = React.useState(null);
       const [conflicts, setConflicts] = React.useState([]);
       const [snapshot, setSnapshot] = React.useState(null);
@@ -1810,7 +1829,8 @@ window.__ModuleLoader__.load({
       });
       const projectIdRef = React.useRef("");
       const loadSeqRef = React.useRef(0);
-      const draftBaseRevisionRef = React.useRef(null);
+      const draftBaseRevisionRef = React.useRef(draft.baseRevision ?? null);
+      const [craftLimit, setCraftLimit] = React.useState(12);
       const cardOpSeqRef = React.useRef(0);
       const theme = BG_THEMES.find((item) => item.id === bgId) || BG_THEMES[0];
 
@@ -1872,28 +1892,37 @@ window.__ModuleLoader__.load({
         }
       };
 
-      const refresh = async (pid = projectId) => {
+      const refresh = async () => {
         const seq = ++loadSeqRef.current;
         cardOpSeqRef.current += 1;
         setPhase("loading");
-        const status = unwrap(await remote.status(sessionId));
-        if (seq !== loadSeqRef.current) return;
-        setData(status);
-        setWorks(status.works || []);
-        setSettings(status.settings || null);
-        const nextPid = pid || status.project?.projectId || "";
-        projectIdRef.current = nextPid;
-        setProjectId(nextPid);
-        await loadProject(nextPid, seq);
-        if (seq !== loadSeqRef.current) return;
-        await refreshTags(nextPid);
-        if (seq !== loadSeqRef.current) return;
-        setPhase("ready");
+        setError("");
+        try {
+          const status = unwrap(await remote.status(sessionId));
+          if (seq !== loadSeqRef.current) return;
+          setData(status);
+          setWorks(status.works || []);
+          setSettings(status.settings || null);
+          const nextPid = projectId || (visit.id === null ? status.project?.projectId : "") || "";
+          if (nextPid && !status.projects?.some(p => p.projectId === nextPid)) {
+            switchTo("", tab, null, null);
+            return;
+          }
+          projectIdRef.current = nextPid;
+          setProjectId(nextPid);
+          await loadProject(nextPid, seq);
+          if (seq !== loadSeqRef.current) return;
+          await refreshTags(nextPid);
+          if (seq !== loadSeqRef.current) return;
+          setPhase("ready");
+        } catch (error) {
+          if (seq !== loadSeqRef.current) return;
+          setError(String(error?.message ?? error));
+          setPhase("error");
+        }
       };
 
-      React.useEffect(() => {
-        refresh().catch((e) => { setError(String(e?.message ?? e)); setPhase("error"); });
-      }, []);
+      React.useEffect(() => { void refresh(); }, []);
 
       React.useEffect(() => {
         if (!job?.jobId || ["succeeded", "failed", "canceled"].includes(job.status)) return undefined;
@@ -1921,7 +1950,7 @@ window.__ModuleLoader__.load({
       }, [job?.jobId, job?.status, projectId]);
 
       if (phase === "loading") return h("div", { style: S.root }, "加载人设…");
-      if (phase === "error") return h("div", { style: S.root }, h("div", { style: S.card }, error || "加载失败"), h("button", { style: S.primary, onClick: () => refresh().catch(() => undefined) }, "重试"));
+      if (phase === "error") return h("div", { style: S.root }, h("div", { style: S.card }, error || "加载失败"), h("button", { style: S.primary, onClick: refresh }, "重试"));
 
       const currentCard = cards.find((card) => card.personaId === selectedCardId) || null;
       const filteredTags = allTags.filter((tag) => {
@@ -2073,7 +2102,8 @@ window.__ModuleLoader__.load({
       ].filter(Boolean).join(" ");
 
       const openBrowserSearch = (engine) => {
-        const [id, name, base] = engine;
+        if (!settings?.allowWebSearch) { setError("联网检索已关闭。"); return; }
+        const [, name, base] = engine;
         const query = browserQuery();
         if (!query) { setError("先勾选标签或输入检索词。"); return; }
         const url = `${base}${encodeURIComponent(query)}`;
@@ -2211,26 +2241,17 @@ window.__ModuleLoader__.load({
         if (!title) return;
         run(async () => {
           const value = unwrap(await remote.createProject(sessionId, { title }));
-          await refresh(value.project.projectId);
-        }, "项目已创建");
+          switchProject(value.project.projectId);
+        });
       };
 
       const switchProject = (id) => {
-        projectIdRef.current = id;
-        cardOpSeqRef.current += 1;
-        setProjectId(id);
-        setSelectedCardId(""); setCardDraft(null);
-        draftBaseRevisionRef.current = null;
-        setTagDetail(null);
-        setSelectedTags([]);
-        setShowCustomTag(false);
-        setCheckResult(null);
-        setCaptures([]);
-        setJob(null);
-        setAllTags([]);
-        run(async () => {
-          await loadProject(id);
-          await refreshTags(id);
+        if (id === projectId) return;
+        switchTo(id, tab, projectId, {
+          selectedCardId, cardDraft, baseRevision: draftBaseRevisionRef.current,
+          constraintDraft, checkText, checkChapter, customTagForm, showCustomTag,
+          searchQuery, manualText, manualUrl, captureUrls, browserEngine,
+          importTitle, importText, importPath, importKind, job,
         });
       };
 
@@ -2304,12 +2325,16 @@ window.__ModuleLoader__.load({
       }, "已开始批量导入");
 
       const saveConstraint = () => run(async () => {
+        if (!projectId) throw new Error("先选择项目。");
         if (!constraintDraft.statement.trim()) throw new Error("约束内容不能为空。");
-        unwrap(await remote.saveConstraint(sessionId, {
-          projectId,
-          constraint: { ...constraintDraft, targetId: constraintDraft.targetId || undefined },
-        }));
-        setConstraintDraft({ ...constraintDraft, statement: "" });
+        const scoped = constraintDraft.scope !== "book";
+        if (scoped && !cards.some(card => card.personaId === constraintDraft.targetId)) {
+          throw new Error("请指定本书的目标角色，或选择本书铁律。");
+        }
+        const { expectedRevision, ...constraint } = constraintDraft;
+        if (!scoped) constraint.targetId = "";
+        unwrap(await remote.saveConstraint(sessionId, { projectId, constraint, expectedRevision }));
+        setConstraintDraft({ scope: constraint.scope, targetId: constraint.targetId, kind: constraint.kind, strength: constraint.strength, statement: "" });
         await loadProject(projectId);
       }, "约束已保存");
 
@@ -2769,7 +2794,7 @@ window.__ModuleLoader__.load({
             h("div", { style: S.row },
               BROWSER_ENGINES.map((engine) => h("button", { key: engine[0], style: S.ghost, onClick: () => openBrowserSearch(engine) }, engine[1])),
             ),
-            h("div", { style: S.row, marginTop: 5 },
+            h("div", { style: { ...S.row, marginTop: 5 } },
               h("input", { style: { ...S.input, flex: 1 }, value: manualUrl, onChange: (e) => setManualUrl(e.target.value), placeholder: "粘贴一个公开网页 URL，读取标题/摘要" }),
               h("button", { style: S.ghost, disabled: busy, onClick: doFetchUrl }, "读取此页"),
             ),
@@ -2791,7 +2816,7 @@ window.__ModuleLoader__.load({
           h("div", { style: S.card },
             h("strong", null, "登录态浏览器抓取（爬虫）"),
             h("div", { style: S.small }, "使用独立配置目录的 Edge/Chrome：登录由你本人完成，插件不保存密码；只抓你点的那一页或一次搜索页，不自动翻页、不绕过验证码/付费墙。"),
-            h("div", { style: S.row, marginTop: 4 },
+            h("div", { style: { ...S.row, marginTop: 4 } },
               h("select", { style: { ...S.input, flex: "0 0 90px" }, value: browserEngine, onChange: (e) => setBrowserEngine(e.target.value) },
                 BROWSER_ENGINES.map(([id, name]) => h("option", { key: id, value: id }, name))),
               h("button", { style: S.ghost, disabled: busy, onClick: doBrowserSearch }, "抓取搜索页"),
@@ -2836,10 +2861,12 @@ window.__ModuleLoader__.load({
             ),
             h("div", { style: S.small }, `进度 ${job.progress || 0}% ${job.current || ""}`),
             job.error ? h("div", { style: { color: C.danger } }, job.error.message) : null,
+            job.result?.degraded ? h("div", { style: S.small }, job.result.degraded) : null,
           ) : null,
           craft.length ? h("div", { style: S.card },
             h("strong", null, `写法候选（${craft.length}）`),
-            craft.slice(0, 12).map((pattern) => h("div", { key: pattern.patternId, style: { borderTop: `1px solid ${C.line}`, paddingTop: 5, marginTop: 5 } },
+            [...craft].sort((a, b) => Number(b.status === "candidate") - Number(a.status === "candidate"))
+              .slice(0, craftLimit).map((pattern) => h("div", { key: pattern.patternId, style: { borderTop: `1px solid ${C.line}`, paddingTop: 5, marginTop: 5 } },
               h("div", { style: S.row }, h("span", { style: S.chip(pattern.status === "confirmed") }, pattern.status), h("span", { style: S.small }, pattern.dimension)),
               h("div", null, `当${pattern.when}时，${pattern.does}`),
               pattern.antiPattern ? h("div", { style: S.small }, `避免：${pattern.antiPattern}`) : null,
@@ -2848,27 +2875,30 @@ window.__ModuleLoader__.load({
                 h("button", { style: S.ghost, onClick: () => confirmCraft(pattern, "rejected") }, "拒绝"),
               ) : null,
             )),
+            craft.length > craftLimit ? h("button", { style: S.ghost, onClick: () => setCraftLimit(n => n + 12) }, "显示更多写法") : null,
           ) : null,
         );
       }
 
       function renderConstraints() {
-        const active = constraints.filter((item) => item.status === "active");
+        const active = constraints.filter(item => item.status === "active" &&
+          (item.scope === "book" || cards.some(card => card.personaId === item.targetId)));
         return h("div", null,
           h("div", { style: S.card },
             h("strong", null, `约束台（${active.length} 条启用 / ${constraints.length} 条）`),
             h("div", { style: S.row },
-              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.scope, onChange: (e) => setConstraintDraft({ ...constraintDraft, scope: e.target.value }) }, SCOPES.map(([id, label]) => h("option", { key: id, value: id }, label))),
+              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.scope, onChange: (e) => setConstraintDraft({ ...constraintDraft, scope: e.target.value, targetId: "" }) }, SCOPES.map(([id, label]) => h("option", { key: id, value: id }, label))),
               h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.kind, onChange: (e) => setConstraintDraft({ ...constraintDraft, kind: e.target.value }) }, KINDS.map(([id, label]) => h("option", { key: id, value: id }, label))),
               h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.strength, onChange: (e) => setConstraintDraft({ ...constraintDraft, strength: e.target.value }) }, STRENGTHS.map(([id, label]) => h("option", { key: id, value: id }, label))),
             ),
-            h("div", { style: S.row, marginTop: 4 },
-              h("select", { style: { ...S.input, flex: 1 }, value: constraintDraft.targetId || "", onChange: (e) => setConstraintDraft({ ...constraintDraft, targetId: e.target.value }) },
-                h("option", { value: "" }, "作用域：全书/不指定角色"), cards.map((card) => h("option", { key: card.personaId, value: card.personaId }, card.name))),
+            h("div", { style: { ...S.row, marginTop: 4 } },
+              h("select", { style: { ...S.input, flex: 1 }, disabled: constraintDraft.scope === "book", value: constraintDraft.targetId || "", onChange: (e) => setConstraintDraft({ ...constraintDraft, targetId: e.target.value }) },
+                h("option", { value: "" }, constraintDraft.scope === "book" ? "全书" : "请选择目标角色"), cards.map((card) => h("option", { key: card.personaId, value: card.personaId }, card.name))),
             ),
             h("textarea", { style: S.area, value: constraintDraft.statement, onChange: (e) => setConstraintDraft({ ...constraintDraft, statement: e.target.value }), placeholder: "一句话，可执行：绝不拿阿沅做筹码。" }),
             h("div", { style: { ...S.row, marginTop: 5 } },
-              h("button", { style: S.primary, disabled: busy, onClick: saveConstraint }, "保存约束"),
+              h("button", { style: S.primary, disabled: busy || !projectId, onClick: saveConstraint }, constraintDraft.constraintId ? "更新约束" : "保存约束"),
+              constraintDraft.constraintId ? h("button", { style: S.ghost, onClick: () => setConstraintDraft({ scope: "book", kind: "taboo", strength: "hard", statement: "", targetId: "" }) }, "取消更新") : null,
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: loadConflicts }, "检查冲突"),
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: makeBrief }, "生成简报"),
               h("button", { style: S.ghost, disabled: busy || !projectId, onClick: exportSnapshot }, "导出快照"),
@@ -2911,7 +2941,11 @@ window.__ModuleLoader__.load({
             return h("div", { key: item.constraintId, style: { borderTop: `1px solid ${C.line}`, paddingTop: 4, marginTop: 4, opacity: item.status === "active" ? 1 : 0.55 } },
               h("div", { style: S.row },
                 h("span", { style: S.chip(item.strength === "hard") }, STRENGTH_LABEL[item.strength] || item.strength),
-                h("span", { style: S.small }, `${SCOPES.find(([id]) => id === item.scope)?.[1] || item.scope} / ${KINDS.find(([id]) => id === item.kind)?.[1] || item.kind} / ${target?.name || "全书"}`),
+                h("span", { style: S.small }, `${SCOPES.find(([id]) => id === item.scope)?.[1] || item.scope} / ${KINDS.find(([id]) => id === item.kind)?.[1] || item.kind} / ${item.scope === "book" ? "全书" : target?.name || "待指定角色"}`),
+                item.scope !== "book" && !target ? h("button", { style: S.ghost, onClick: () => setConstraintDraft({
+                  constraintId: item.constraintId, expectedRevision: item.revision, scope: item.scope,
+                  targetId: "", statement: item.statement, strength: item.strength, kind: item.kind,
+                }) }, "重新指定") : null,
                 item.status !== "active" ? h("span", { style: S.chip(false) }, "已停用") : null,
               ),
               h("div", null, item.statement),
@@ -2930,7 +2964,7 @@ window.__ModuleLoader__.load({
         return h("div", null,
           h("div", { style: S.card },
             h("strong", null, "底色"),
-            h("div", { style: S.row, marginTop: 5 },
+            h("div", { style: { ...S.row, marginTop: 5 } },
               BG_THEMES.map((item) => h("button", {
                 key: item.id, title: item.name, "aria-label": `底色：${item.name}`,
                 onClick: () => setBgId(item.id),
@@ -2941,11 +2975,11 @@ window.__ModuleLoader__.load({
           settings ? h("div", { style: S.card },
             h("strong", null, "隐私与检索"),
             h("label", { style: { ...S.row, marginTop: 5 } },
-              h("input", { type: "checkbox", checked: Boolean(settings.storeSourceSnapshot), onChange: (e) => saveSettings({ storeSourceSnapshot: e.target.checked }) }),
+              h("input", { type: "checkbox", disabled: Boolean(settings.settingsWarning), checked: Boolean(settings.storeSourceSnapshot), onChange: (e) => saveSettings({ storeSourceSnapshot: e.target.checked }) }),
               h("span", null, "保留导入原文快照（默认关；关时只存元数据/短证据）"),
             ),
             h("label", { style: { ...S.row, marginTop: 5 } },
-              h("input", { type: "checkbox", checked: Boolean(settings.allowWebSearch), onChange: (e) => saveSettings({ allowWebSearch: e.target.checked }) }),
+              h("input", { type: "checkbox", disabled: Boolean(settings.settingsWarning), checked: Boolean(settings.allowWebSearch), onChange: (e) => saveSettings({ allowWebSearch: e.target.checked }) }),
               h("span", null, "允许联网检索"),
             ),
             h("div", { style: S.small }, `数据目录：${data?.dataRoot || ""}`),
@@ -2967,10 +3001,11 @@ window.__ModuleLoader__.load({
             (data?.projects || []).map((project) => h("option", { key: project.projectId, value: project.projectId }, project.title)),
           ),
           h("button", { style: S.ghost, onClick: createProject }, "+ 项目"),
-          h("button", { style: S.ghost, onClick: () => refresh().catch(() => undefined) }, "刷新"),
+          h("button", { style: S.ghost, onClick: refresh }, "刷新"),
           h("select", { style: { ...S.input, flex: "0 0 92px" }, value: bgId, onChange: (e) => setBgId(e.target.value), title: "界面底色" },
             BG_THEMES.map((item) => h("option", { key: item.id, value: item.id }, item.name))),
         ),
+        settings?.settingsWarning ? h("div", { style: S.error }, settings.settingsWarning) : null,
         error ? h("div", { style: { ...S.error, marginTop: 8 } }, error) : null,
         notice ? h("div", { style: { ...S.notice, marginTop: 8 } }, notice) : null,
         h("div", { style: { ...S.row, margin: "8px 0" } },

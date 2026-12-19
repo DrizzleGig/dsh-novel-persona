@@ -14,8 +14,21 @@ test("snapshot only includes confirmed/locked cards and confirmed craft", () => 
   const snapshot = createSnapshot({ project, cards, constraints, craft });
   assert.equal(snapshot.cards.length, 1);
   assert.equal(snapshot.craft.length, 1);
-  assert.equal(snapshot.personaRevision, 3);
+  assert.ok(Number.isSafeInteger(snapshot.personaRevision) && snapshot.personaRevision > 0);
   assert.equal(verifySnapshot(snapshot), true);
+});
+
+test("kit revision tracks the exported project and payload, independent of export metadata", () => {
+  const input = { project, cards, constraints, craft };
+  const rev = (patch = {}) => createSnapshot({ ...input, ...patch }).personaRevision;
+  const original = rev();
+  assert.equal(rev(), original);
+  assert.equal(rev({ cards: [cards[0]] }), original);
+  assert.notEqual(rev({ project: { ...project, projectId: "p_other" } }), original);
+  assert.notEqual(rev({ cards: [{ ...cards[0], name: "新名字" }] }), original);
+  assert.notEqual(rev({ constraints: [] }), original);
+  assert.notEqual(rev({ craft: [] }), original);
+  assert.notEqual(rev({ includeDraft: true }), original);
 });
 
 test("tampered snapshot fails verification", () => {
