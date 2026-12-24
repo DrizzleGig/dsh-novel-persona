@@ -135,7 +135,7 @@ const tools = [
   },
   {
     name: "persona_save_card",
-    description: "新建或更新人物卡。更新时传 expectedRevision 或卡内 revision，冲突请重读。锁定卡先以 unlock=true 和 status=confirmed 单独解锁。",
+    description: "新建或更新人物卡。knowledge.timeline 每项含 term、readerChapter、plannedChapter、knownChapter 和 evidence。更新时传 expectedRevision 或卡内 revision，冲突请重读。锁定卡先以 unlock=true 和 status=confirmed 单独解锁。",
     parameters: {
       type: "object",
       properties: {
@@ -213,7 +213,7 @@ const tools = [
   },
   {
     name: "persona_check",
-    description: "写后 OOC 0.2 检查：硬/强约束引文、说话禁忌、知识边界（含否定保护）、互斥标签；返回 blocker/warning 与建议，不改正文。",
+    description: "写后逐处检查 OOC，按章号与正文恢复人工复核结果：硬/强约束引文、说话禁忌、知识边界（含否定保护）、互斥标签；返回 blocker/warning 与建议，不改正文。",
     parameters: {
       type: "object",
       properties: {

@@ -48,6 +48,10 @@ window.__ModuleLoader__.load({
         invoke("confirmCraft", [param("options", obj)]),
         invoke("brief", [param("options", obj)]),
         invoke("check", [param("options", obj)]),
+        invoke("reviewHit", [param("options", obj)]),
+        invoke("chapterModel", [param("options", obj)]),
+        invoke("extractChanges", [param("options", obj)]),
+        invoke("decideChange", [param("options", obj)]),
         invoke("exportSnapshot", [param("options", obj)]),
         invoke("previewSnapshot", [param("options", obj)]),
         invoke("listSnapshots", [param("options", obj)]),
@@ -78,7 +82,7 @@ window.__ModuleLoader__.load({
       ],
     };
 
-    const VERSION = "0.2.5";
+    const VERSION = "0.2.6";
     const BG_THEMES = [
       { id: "auto", name: "跟随宿主", bg: "transparent" },
       { id: "paper", name: "素纸", bg: "#f7f6f2" },
@@ -1676,9 +1680,9 @@ window.__ModuleLoader__.load({
       soft: "var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-l2,#f0f4f9))",
       accent: "var(--dsw-alias-brand-primary,#305e8c)",
       accentSoft: "color-mix(in srgb, var(--dsw-alias-brand-primary,#305e8c) 10%, var(--dsw-alias-bg-layer-1,#fff))",
-      danger: "var(--dsw-alias-state-error-primary,color-mix(in srgb, #ed4151 68%, var(--dsw-alias-label-primary,#152331)))",
-      ok: "var(--dsw-alias-state-success-primary,color-mix(in srgb, #009879 64%, var(--dsw-alias-label-primary,#152331)))",
-      warn: "var(--dsw-alias-state-warn-primary,color-mix(in srgb, #cc8314 60%, var(--dsw-alias-label-primary,#152331)))",
+      danger: "color-mix(in srgb, #e94257 68%, var(--dsw-alias-label-primary,#192536))",
+      ok: "color-mix(in srgb, #009879 61%, var(--dsw-alias-label-primary,#192536))",
+      warn: "color-mix(in srgb, #c57c08 60%, var(--dsw-alias-label-primary,#192536))",
       sans: '"Microsoft YaHei","PingFang SC",system-ui,sans-serif',
     };
     const STATUS = { draft: "草稿", confirmed: "已确认", locked: "已锁定" };
@@ -1731,6 +1735,17 @@ window.__ModuleLoader__.load({
     const PANEL_CSS = `
       .np-panel * { box-sizing:border-box; min-width:0; }
       .np-panel { overflow-wrap:anywhere; container-type:inline-size; }
+      .np-panel { --np-tint:color-mix(in srgb, ${C.ink} 4%, ${C.card}); }
+      .np-panel .np-fact { border-left:3px solid ${C.accent}; background:var(--np-tint); border-radius:3px 9px 9px 3px; padding:8px; margin-top:8px; }
+      .np-panel .np-milestones { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:6px 0; }
+      .np-panel .np-milestones label { display:grid; gap:3px; font-size:11px !important; }
+      .np-panel .np-modes { display:flex; gap:4px; border-radius:10px; background:var(--np-tint); padding:4px; margin:0 0 8px; }
+      .np-panel .np-modes button { flex:1; background:none; border:1px solid transparent; border-radius:7px; color:${C.muted}; font-weight:600; }
+      .np-panel .np-modes [aria-pressed=true] { background:${C.card}; color:${C.accent}; border-color:${C.line}; box-shadow:0 1px 3px #14294010; }
+      .np-panel .np-quote { background:var(--np-tint); border-left:3px solid ${C.line2}; padding:9px; margin:7px 0; border-radius:8px; white-space:pre-wrap; }
+      .np-panel .np-quote mark { background:${C.accentSoft}; color:${C.accent}; font-weight:700; text-decoration:underline; }
+      .np-panel [data-range] summary { padding-block:5px; }
+      .np-panel [data-changes], .np-panel [data-verdict] { padding-top:10px !important; margin-top:10px !important; }
       .np-panel [hidden] { display:none !important; }
       .np-panel :is(input,textarea)::placeholder { color:${C.muted}; opacity:.85; }
       .np-panel select option { background:${C.card}; color:${C.ink}; }
@@ -1903,6 +1918,12 @@ window.__ModuleLoader__.load({
       const [checkChapter, setCheckChapter] = React.useState(draft.checkChapter ?? "");
       const [cast, setCast] = React.useState(draft.cast ?? []);
       const [checkResult, setCheckResult] = React.useState(null);
+      const [chapterMode, setChapterMode] = React.useState("ooc");
+      const [batch, setBatch] = React.useState(null);
+      const [hitIndex, setHitIndex] = React.useState(0);
+      const [changeIndex, setChangeIndex] = React.useState(0);
+      const [speaker, setSpeaker] = React.useState(null);
+      const [savingChange, setSavingChange] = React.useState(false);
       const [conflicts, setConflicts] = React.useState(null);
       const [snapshot, setSnapshot] = React.useState(null);
       const [settings, setSettings] = React.useState(null);
@@ -1916,6 +1937,7 @@ window.__ModuleLoader__.load({
         contextSeq.current += 1;
         setNotice("");
         setBrief(null); setCheckResult(null); setConflicts(null); setSnapshot(null);
+        setBatch(null); setSpeaker(null); setHitIndex(0); setChangeIndex(0);
       };
       const constraintRef = React.useRef(constraintDraft);
       const setConstraintDraft = next => {
@@ -2589,9 +2611,77 @@ window.__ModuleLoader__.load({
         setCheckResult(null);
         const value = unwrap(await remote.check(sessionId, { ...chapterOptions(), text: checkText }));
         if (seq !== contextSeq.current) return;
+        setHitIndex(Math.max(0, value.violations.findIndex(v => !v.review)));
+        setSpeaker(null);
         setCheckResult(value);
         reveal("[data-verdict]");
         flash("写后检查完成，未修改正文");
+      });
+
+      function changeLabel(item) {
+        if (item.kind === "knowledge") return "新增知情";
+        return "对" + item.targetName + "的" + (item.kind === "attitude" ? "态度" : "称呼");
+      }
+
+      function nextPending(items, index, pending) {
+        const next = items.findIndex((v, i) => i > index && pending(v));
+        const any = next >= 0 ? next : items.findIndex(pending);
+        return any >= 0 ? any : index;
+      }
+
+      const review = (item, status, speakerId) => run(async () => {
+        const seq = contextSeq.current;
+        const result = unwrap(await remote.reviewHit(sessionId, { ...chapterOptions(), text: checkText,
+          hitId: item.hitId, expectedReview: item.review?.id || "", status, speakerId }));
+        if (seq !== contextSeq.current) return;
+        setSpeaker(null);
+        setCheckResult(result);
+        if (status !== "pending") setHitIndex(nextPending(result.violations, hitIndex, row => !row.review));
+        reveal("[data-verdict]");
+        flash(status === "pending" ? "已撤销这处复核" : "已记录 · " + reviewName(status));
+      });
+
+      const extract = mode => run(async () => {
+        const seq = contextSeq.current;
+        const options = { ...chapterOptions(), text: checkText, mode };
+        if (!options.chapter) throw new Error("请先填写章号。");
+        if (mode === "model") {
+          if (checkText.length > 30000) throw new Error("AI 提取每次最多 30000 字，请分段处理。");
+          const selected = unwrap(await remote.chapterModel(sessionId, {}));
+          if (seq !== contextSeq.current || !window.confirm("将第 " + options.chapter + " 章的 " + checkText.length +
+            " 字正文、章号和出场人物的姓名、别名、ID 发给 " + selected.provider + " / " + selected.model +
+            "？可能产生模型费用。仅生成候选，替换本次范围上次提取的列表。")) return;
+          options.approvedModel = selected;
+        }
+        const value = unwrap(await remote.extractChanges(sessionId, options));
+        if (seq !== contextSeq.current) return;
+        setBatch(value);
+        setChangeIndex(Math.max(0, value.items.findIndex(r => r.status === "pending")));
+        reveal("[data-changes]");
+      });
+
+      const decide = (item, action) => run(async () => {
+        const seq = contextSeq.current;
+        if (action === "accept") {
+          if (edits.current.has(item.personaId)) throw new Error("请先保存这张人物卡并重新提取。");
+          if (!window.confirm("将第 " + batch.chapter + " 章的变化写入「" + item.name + "」的人物卡？\n" +
+            changeLabel(item) + " · " + (item.before || "未记录") + " → " + item.after + "\n同时保存这条原文证据，正文不变。")) return;
+        }
+        setSavingChange(true);
+        try {
+          const value = unwrap(await remote.decideChange(sessionId, { ...chapterOptions(), text: checkText,
+            action, changeId: item.id, batchId: batch.batchId }));
+          if (value.card && projectIdRef.current === projectId) {
+            setCards(rows => rows.map(row => row.personaId === item.personaId ? value.card : row));
+            if (selectedRef.current === item.personaId && !edits.current.has(item.personaId)) displayCard(value.card);
+          }
+          if (seq !== contextSeq.current) return;
+          if (value.card) invalidate();
+          setBatch(value.batch);
+          setChangeIndex(action === "restore" ? changeIndex : nextPending(value.batch.items, changeIndex, row => row.status === "pending"));
+          reveal("[data-changes]");
+          flash(value.card ? "人物卡已更新 · 可重新生成简报" : action === "restore" ? "已恢复候选" : "已忽略，人物卡未改动");
+        } finally { setSavingChange(false); }
       });
 
       const makeBrief = () => run(async () => {
@@ -2620,7 +2710,7 @@ window.__ModuleLoader__.load({
         const field = textRef.current;
         if (!field) return;
         field.focus();
-        field.setSelectionRange(item.offset, item.offset + item.quote.length);
+        field.setSelectionRange(item.offset, item.offset + (item.length || item.quote.length));
         field.scrollIntoView({ block: "center" });
       };
 
@@ -2682,7 +2772,13 @@ window.__ModuleLoader__.load({
           cards.length ? h("div", { style: { ...S.row, marginBottom: 10 } },
             h("input", { type: "search", style: S.input, placeholder: "搜索姓名、别名、定位或标签", value: peopleQuery,
               onChange: e => setPeopleQuery(e.target.value) }),
-            h("button", { style: S.ghost, onClick: () => { setTab("constraints"); reveal("[data-range]"); } }, "本章简报"),
+            h("div", { style: { ...S.row, flexBasis: "100%" } },
+              [["brief", "本章简报"], ["ooc", "检查 OOC"], ["changes", "章末变化"]].map(([mode, label]) =>
+                h("button", { key: mode, style: { ...S.ghost, flex: "1 0 auto" }, disabled: busy, onClick: () => {
+                  setTab("constraints");
+                  setChapterMode(mode === "changes" ? "changes" : "ooc");
+                  reveal(mode === "brief" || !checkChapter.trim() ? "[data-range]" : "[data-chapter]");
+                } }, label))),
           ) : null,
           h("div", { style: { ...S.card, padding: visible.length ? 0 : 14, overflow: "hidden" } },
             visible.length ? visible.map(original => {
@@ -2728,6 +2824,50 @@ window.__ModuleLoader__.load({
             ) : null;
           })(),
         );
+      }
+
+      function renderTimeline(draft) {
+        const knowledge = draft.knowledge || {};
+        const rows = knowledge.timeline || [];
+        const replace = timeline => setCardDraft({ ...draft, knowledge: { ...knowledge, timeline } });
+        const add = (term = "") => {
+          replace([...rows, { term, plannedChapter: term ? knowledge.revealAtChapter : null }]);
+          reveal('[data-fact="' + rows.length + '"]');
+        };
+        const legacy = draft._unknownText?.split(/[,，、\n]/).map(t => t.trim()).filter(Boolean) ?? knowledge.doesNotKnow ?? [];
+        const unused = [...new Set(legacy)].filter(t => !rows.some(r => r.term.trim().toLowerCase() === t.toLowerCase()));
+        const history = [...(draft.chapterLog || [])].reverse().sort((a,b) => b.chapter - a.chapter);
+        return h("section", { "data-timeline": true, style: { ...S.section, marginTop: 12, paddingTop: 10 } },
+          h("div", { style: { ...S.row, justifyContent: "space-between" } },
+            h("strong", null, "知识时间线"),
+            h("button", { style: S.ghost, disabled: rows.length >= 100, onClick: () => add() }, icon("plus", 13), "添加事项")),
+          h("div", { style: S.sub }, "同名事项优先使用这里的章号。计划仅提醒，填写人物知情章才算已知。"),
+          unused.length ? h("div", { style: S.row }, h("span", { style: S.small }, "单独设定"),
+            unused.map(term => h("button", { key: term, style: S.chip(false), disabled: rows.length >= 100, onClick: () => add(term) }, term))) : null,
+          rows.map((row, i) => {
+            const change = (key, value) => replace(rows.map((r, j) => i === j ? { ...r, [key]: value } : r));
+            const label = "事项 " + (i + 1);
+            return h("div", { key: i, className: "np-fact" },
+              h("div", { style: S.row },
+                h("input", { "data-fact": i, "aria-label": label, style: { ...S.input, fontWeight: 600 }, maxLength: 100, placeholder: "如 密信下落",
+                  value: row.term, onChange: e => change("term", e.target.value) }),
+                h("button", { style: S.danger, "aria-label": "移除" + label, onClick: () => {
+                  if (!row.term || window.confirm("从时间线移除「" + row.term + "」？保存人物卡后生效。同名旧事项将恢复默认揭示章。")) {
+                    replace(rows.filter((_, j) => j !== i));
+                  }
+                } }, icon("close", 14))),
+              h("div", { className: "np-milestones" }, [["readerChapter", "读者知情"], ["plannedChapter", "计划揭示"], ["knownChapter", "人物知情"]].map(([key, title]) =>
+                h("label", { key, style: S.small }, title,
+                  h("input", { style: { ...S.input, minWidth: 0 }, inputMode: "numeric", placeholder: "未定", value: row[key] ?? "",
+                    onChange: e => change(key, e.target.value) })))),
+              h("input", { style: S.input, maxLength: 160, "aria-label": "知情证据 " + (i + 1), placeholder: "原文证据或备注 · 选填", value: row.evidence || "",
+                onChange: e => change("evidence", e.target.value) }));
+          }),
+          history.length ? h("details", { style: { marginTop: 8 } }, h("summary", null, "章末采纳记录 · " + history.length),
+            history.map(row => h("div", { key: row.id, style: S.section },
+              h("strong", null, "第 " + row.chapter + " 章 · " + changeLabel(row)),
+              h("div", null, (row.before || "未记录") + " → " + row.after),
+              h("div", { style: S.small }, row.evidence)))) : null);
       }
 
       function renderCardEditor() {
@@ -2805,11 +2945,11 @@ window.__ModuleLoader__.load({
           h("div", { style: S.label }, "不知道的事（逗号分隔）"),
           h("input", { style: S.input, value: draft._unknownText ?? (draft.knowledge?.doesNotKnow || []).join("，"), onChange: (e) => setCardDraft({ ...draft, _unknownText: e.target.value }), placeholder: "自己的身世" }),
           h("label", { style: { ...S.row, marginTop: 8 } },
-            h("span", { style: S.label }, "揭示章节"),
+            h("span", { style: S.label }, "默认揭示章"),
             h("input", { style: S.input, inputMode: "numeric", placeholder: "留空表示未定", value: draft.knowledge?.revealAtChapter ?? "",
               onChange: e => setCardDraft({ ...draft, knowledge: { ...draft.knowledge, revealAtChapter: e.target.value } }) }),
           ),
-          h("div", { style: S.small }, "适用于上面所有秘密。到这一章起，简报会提醒核对人物是否已知情。"),
+          renderTimeline(draft),
           h("div", { style: S.label }, "关系（称呼 / 态度 / 边界 / 未说破）"),
           h("div", null, (draft.relations || []).map((relation, index) => {
             const update = (patch) => setCardDraft({
@@ -3166,10 +3306,143 @@ window.__ModuleLoader__.load({
         );
       }
 
+      function reviewName(status) {
+        return { revise: "需修改", falsePositive: "误报", exception: "本章例外" }[status] || "待复核";
+      }
+
+      function pager(items, index, go, label) {
+        return h("div", { style: { ...S.row, marginTop: 8 } },
+          h("button", { style: S.ghost, disabled: busy || index < 1, onClick: () => go(index - 1) }, "上一条"),
+          h("select", { "aria-label": "跳转条目", style: { ...S.input, minWidth: 48 }, value: index, disabled: busy,
+            onChange: e => go(Number(e.target.value)) },
+            items.map((v, i) => h("option", { key: i, value: i }, (i + 1) + " / " + items.length + " · " + label(v)))),
+          h("button", { style: S.ghost, disabled: busy || index >= items.length - 1, onClick: () => go(index + 1) }, "下一条"));
+      }
+
+      function renderReview() {
+        if (!checkResult) return null;
+        const { stats, violations } = checkResult;
+        const item = violations[hitIndex];
+        const id = speaker ?? item?.review?.speakerId ?? item?.speakerId ?? "";
+        const title = { "constraint-quote": "约束引文", "taboo-word": "说话禁忌", "knowledge-leak": "知识边界", "tag-conflict": "互斥标签" };
+        const offset = item?.offset;
+        const end = offset + (item?.length || item?.quote?.length || 0);
+        return h("section", { "data-verdict": true, tabIndex: -1, style: S.section },
+          h("div", { style: { ...S.row, justifyContent: "space-between" } },
+            h("strong", { style: { color: stats.blockers ? C.danger : C.ok } }, stats.blockers ? stats.blockers + " 条阻断" : "无阻断项"),
+            h("span", { style: S.small }, (stats.warnings || 0) + " 条提醒 · " + (stats.pending || 0) + " 待复核")),
+          !item ? h("div", { style: S.small }, "未命中规则。动机、语气等仍需人工判断。") :
+          h("div", null,
+            pager(violations, hitIndex, i => { setSpeaker(null); setHitIndex(i); }, v => reviewName(v.review?.status) + " · " + v.quote),
+            h("div", { style: { ...S.row, marginTop: 7 } },
+              h("span", { style: S.chip(true) }, title[item.kind] || item.kind),
+              h("strong", { style: { color: item.review ? C.accent : item.severity === "blocker" ? C.danger : C.warn } },
+                item.review ? reviewName(item.review.status) : item.severity === "blocker" ? "阻断" : "提醒"),
+              Number.isInteger(offset) ? h("button", { style: { ...S.ghost, marginLeft: "auto" }, onClick: () => locateQuote(item) }, "定位原句") : null),
+            Number.isInteger(offset) ? h("div", { className: "np-quote" }, offset > 30 ? "…" : "",
+              checkText.slice(Math.max(0, offset - 30), offset), h("mark", null, checkText.slice(offset, end)), checkText.slice(end, end + 30),
+              end + 30 < checkText.length ? "…" : "") : null,
+            h("div", null, item.reason),
+            h("div", { style: S.small }, item.suggestion),
+            Number.isInteger(offset) ? h("label", { style: { ...S.row, marginTop: 7 } },
+              item.review ? "复核归属" : item.needsReview ? "核对归属" : "推测归属",
+              h("select", { "aria-label": "说话人或视角", style: S.input, value: id, disabled: busy || !!item.review,
+                onChange: e => setSpeaker(e.target.value) },
+                h("option", { value: "" }, "旁白或不明"),
+                id && !cards.some(c => c.personaId === id) ? h("option", { value: id }, "已移除的人物") : null,
+                cards.map(c => h("option", { key: c.personaId, value: c.personaId }, c.name)))) : null,
+            !checkChapter.trim() ? h("div", { style: { ...S.small, marginTop: 8 } }, "请填写章号并重查，即可保存逐条复核。") :
+            h("div", null,
+              h("div", { style: { ...S.row, marginTop: 8 } },
+                item.review ? h("button", { style: S.ghost, disabled: busy, onClick: () => review(item, "pending", id) }, "撤销复核") :
+                  ["revise", "falsePositive", "exception"].map(status => h("button", { key: status, style: { ...(status === "revise" ? S.primary : S.ghost), flex: "1 0 auto" },
+                    disabled: busy, onClick: () => review(item, status, id) }, reviewName(status)))),
+              h("div", { style: { ...S.small, marginTop: 6 } }, "只记录本章这份草稿的这一处。需修改会保留提醒。"))));
+      }
+
+      function renderChanges() {
+        if (!batch) return null;
+        const item = batch.items[changeIndex];
+        const statusName = v => ({ accepted: "已采纳", rejected: "已忽略", stale: "需重提", pending: "待确认" })[v.status];
+        const dirty = item && edits.current.has(item.personaId);
+        return h("section", { "data-changes": true, tabIndex: -1, style: S.section },
+          h("div", { style: { ...S.row, justifyContent: "space-between" } },
+            h("strong", null, "第 " + batch.chapter + " 章 · " + (batch.mode === "model" ? "AI 提取" : "本地提取")),
+            h("span", { style: S.small }, batch.items.filter(i => i.status === "pending").length + " 待确认")),
+          batch.skipped ? h("div", { style: S.small }, "跳过 " + batch.skipped + " 项重复、无变化或证据不足的结果") : null,
+          !item ? h("div", { style: S.small }, "没有可确认的新变化。可核对出场范围，或在人物卡手动记录。") :
+          h("div", null,
+            pager(batch.items, changeIndex, setChangeIndex, v => statusName(v) + " · " + v.name + " · " + changeLabel(v)),
+            h("div", { style: { ...S.row, marginTop: 8 } },
+              h("strong", null, item.name), h("span", { style: S.chip(true) }, changeLabel(item))),
+            h("div", { style: S.row }, h("span", { style: S.small }, item.before || "未记录"),
+              h("span", { "aria-hidden": true }, "→"), h("strong", { style: { color: C.accent } }, item.after)),
+            h("div", { className: "np-quote" }, item.evidence),
+            h("div", { style: S.row },
+              h("button", { style: S.ghost, onClick: () => locateQuote({ offset: item.offset, quote: item.evidence }) }, "定位原句"),
+              item.status === "pending" ? [
+                h("button", { key: "reject", style: S.ghost, disabled: busy, onClick: () => decide(item, "reject") }, "忽略"),
+                h("button", { key: "accept", style: S.primary, disabled: busy || dirty || item.locked, onClick: () => decide(item, "accept") }, "采纳到卡")
+              ] : item.status === "rejected" ? h("button", { style: S.ghost, disabled: busy, onClick: () => decide(item, "restore") }, "恢复此条") :
+              h("strong", { style: { color: item.status === "accepted" ? C.ok : C.warn } }, statusName(item))),
+            h("div", { style: { ...S.small, marginTop: 7 } }, item.status === "stale" ? "卡片或原值有变化，请重新提取。" :
+              dirty ? "此卡尚未保存，请保存后重新提取。" : item.locked ? "此卡已锁定，请解锁后重新提取。" :
+              "只更新这张卡并保存引文。可在人物卡查看采纳记录。")));
+      }
+
+      function renderChapter() {
+        const ooc = chapterMode === "ooc";
+        const disabled = busy || !projectId || !checkText.trim();
+        return h("div", { style: S.card, "data-chapter": true, tabIndex: -1 },
+          h("div", { className: "np-modes", role: "group", "aria-label": "写后处理" },
+            [["ooc", "逐条复核"], ["changes", "章末变化"]].map(([key, label]) =>
+              h("button", { key, "aria-pressed": chapterMode === key, disabled: busy, onClick: () => setChapterMode(key) }, label))),
+          h("div", { style: S.sub }, ooc ? "检查禁语、知识越界、规则引文和互斥标签。" : "提取新知、态度和称呼变化。逐条采纳后才更新人物卡。"),
+          h("textarea", { ref: textRef, style: { ...S.area, minHeight: 92 }, value: checkText, readOnly: savingChange,
+            onChange: e => { invalidate(); setCheckText(e.target.value); }, placeholder: "粘贴本章草稿…" }),
+          h("div", { style: { ...S.row, marginTop: 4 } },
+            ooc ? h("button", { style: S.primary, disabled, onClick: runCheck }, "检查 OOC") : [
+              h("button", { key: "local", style: S.primary, disabled: disabled || !checkChapter.trim(), onClick: () => extract("local") }, "本地提取"),
+              h("button", { key: "model", style: S.ghost, disabled: disabled || !checkChapter.trim(), onClick: () => extract("model") }, "AI 提取"),
+              h("button", { key: "load", style: S.ghost, disabled: disabled || !checkChapter.trim(), onClick: () => extract("load") }, "恢复候选")],
+            checkText && ooc ? h("button", { style: S.ghost, disabled: busy, onClick: () => { invalidate(); setCheckText(""); } }, "清空") : null),
+          !ooc ? h("div", { style: { ...S.small, marginTop: 5 } }, !checkChapter.trim() ? "先填章号，再提取本章变化。" :
+            "本地提取不联网。AI 发送前需确认。相同章号、正文和出场范围可恢复最近一次列表。") : null,
+          ooc ? renderReview() : renderChanges());
+      }
+
       function renderConstraints() {
         const active = constraints.filter(item => item.status === "active" &&
           (item.scope === "book" || cards.some(card => card.personaId === item.targetId)));
         return h("div", null,
+          h("div", { "data-range": true, tabIndex: -1, style: S.card },
+            h("div", { style: { ...S.row, justifyContent: "space-between" } }, h("strong", null, "本章工作台"),
+              h("button", { style: S.ghost, onClick: () => reveal("[data-rule]") }, "管理约束 · " + active.length)),
+            h("div", { style: S.small }, "使用已保存的人物卡。填入章号后可复核和提取变化。"),
+            edits.current.size ? h("div", { style: { color: C.warn } }, `有 ${edits.current.size} 张人物卡尚未保存。`) : null,
+            h("input", { style: S.input, inputMode: "numeric", "aria-label": "章号", readOnly: savingChange, value: checkChapter, onChange: e => { invalidate(); setCheckChapter(e.target.value); }, placeholder: "第几章" }),
+            h("details", null, h("summary", null, cast.length ? `出场人物 · 已选 ${cast.length} 人` : "出场人物 · 默认含主角草稿和所有正式人物"),
+              cards.map(card => h("label", { key: card.personaId, style: { display: "block" } },
+                h("input", { type: "checkbox", disabled: savingChange, checked: cast.includes(card.personaId), onChange: e => {
+                  invalidate();
+                  setCast(e.target.checked ? [...cast, card.personaId] : cast.filter(id => id !== card.personaId));
+                } }), `${card.name}${card.status === "draft" ? "（草稿）" : ""} · ${card.personaId}`))),
+            h("div", { style: { ...S.row, marginTop: 5 } },
+              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: makeBrief }, "生成简报"),
+              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: exportSnapshot }, "导出快照"),
+            ),
+          ),
+          brief ? h("div", { "data-brief": true, tabIndex: -1, style: S.card },
+            h("div", { style: { ...S.row, justifyContent: "space-between" } },
+              h("strong", null, "写作简报"),
+              h("button", { style: S.ghost, onClick: copyBrief }, icon("copy"), "复制简报")),
+            brief.json?.cast && brief.json?.bookRules ? h("div", { style: S.small },
+              (brief.json.chapter ? "第 " + brief.json.chapter + " 章" : "未限章号") + " · " + brief.json.cast.length + " 人 · " +
+              brief.json.bookRules.length + " 条全书规则" + (brief.json.truncated ? " · 内容有省略，请核对" : "")) : null,
+            h("pre", { style: S.pre }, brief.markdown)) : null,
+          snapshot ? h("div", { "data-snapshot": true, tabIndex: -1, style: S.card }, h("strong", null, "快照已导出"),
+            h("div", { style: S.small }, `revision ${snapshot.personaRevision} · hash ${String(snapshot.hash).slice(0, 12)}…`)) : null,
+          renderChapter(),
           h("div", { "data-rule": true, tabIndex: -1, style: S.card },
             h("strong", null, `约束台（${active.length} 条启用 / ${constraints.length} 条）`),
             h("div", { style: S.row },
@@ -3200,65 +3473,6 @@ window.__ModuleLoader__.load({
             h("strong", null, conflicts.length ? "发现 " + conflicts.length + " 处冲突" : "未发现规则或标签冲突"),
             conflicts.map(item => h("div", { key: item.conflictId, style: { marginTop: 4 } },
               item.label + " · " + (item.a?.text || "") + " ↔ " + (item.b?.text || ""), h("div", { style: S.small }, item.reason)))) : null,
-          h("div", { "data-range": true, tabIndex: -1, style: S.card },
-            h("strong", null, "简报与检查范围"),
-            h("div", { style: S.small }, "仅使用已保存的数据。章号留空时保留所有章界的规则。"),
-            edits.current.size ? h("div", { style: { color: C.warn } }, `有 ${edits.current.size} 张人物卡尚未保存。`) : null,
-            h("input", { style: S.input, value: checkChapter, onChange: e => { invalidate(); setCheckChapter(e.target.value); }, placeholder: "第几章" }),
-            h("details", null, h("summary", null, cast.length ? `出场人物 · 已选 ${cast.length} 人` : "出场人物 · 默认含主角草稿和所有正式人物"),
-              cards.map(card => h("label", { key: card.personaId, style: { display: "block" } },
-                h("input", { type: "checkbox", checked: cast.includes(card.personaId), onChange: e => {
-                  invalidate();
-                  setCast(e.target.checked ? [...cast, card.personaId] : cast.filter(id => id !== card.personaId));
-                } }), `${card.name}${card.status === "draft" ? "（草稿）" : ""} · ${card.personaId}`))),
-            h("div", { style: { ...S.row, marginTop: 5 } },
-              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: makeBrief }, "生成简报"),
-              h("button", { style: S.ghost, disabled: busy || !projectId, onClick: exportSnapshot }, "导出快照"),
-            ),
-          ),
-          brief ? h("div", { "data-brief": true, tabIndex: -1, style: S.card },
-            h("div", { style: { ...S.row, justifyContent: "space-between" } },
-              h("strong", null, "写作简报"),
-              h("button", { style: S.ghost, onClick: copyBrief }, icon("copy"), "复制简报")),
-            brief.json?.cast && brief.json?.bookRules ? h("div", { style: S.small },
-              (brief.json.chapter ? "第 " + brief.json.chapter + " 章" : "未限章号") + " · " + brief.json.cast.length + " 人 · " +
-              brief.json.bookRules.length + " 条全书规则" + (brief.json.truncated ? " · 内容有省略，请核对" : "")) : null,
-            h("pre", { style: S.pre }, brief.markdown)) : null,
-          snapshot ? h("div", { "data-snapshot": true, tabIndex: -1, style: S.card }, h("strong", null, "快照已导出"),
-            h("div", { style: S.small }, `revision ${snapshot.personaRevision} · hash ${String(snapshot.hash).slice(0, 12)}…`)) : null,
-          h("div", { style: S.card },
-            h("strong", null, "写后 OOC 检查"),
-            h("div", { style: S.small }, "检查规则原词、禁语、知识边界和互斥标签。只提示，不改正文。"),
-            h("textarea", { ref: textRef, style: { ...S.area, minHeight: 108 }, value: checkText, onChange: (e) => { invalidate(); setCheckText(e.target.value); }, placeholder: "粘贴本章草稿…" }),
-            h("div", { style: { ...S.row, marginTop: 5 } },
-              h("button", { style: S.primary, disabled: busy || !projectId || !checkText.trim(), onClick: runCheck }, busy ? "检查中…" : "检查 OOC"),
-              checkResult ? h("button", { style: S.ghost, onClick: () => { invalidate(); setCheckText(""); } }, "清空") : null,
-            ),
-            checkResult ? h("div", { "data-verdict": true, tabIndex: -1, style: { marginTop: 6 } },
-              h("div", { style: { ...S.row, justifyContent: "space-between" } },
-                h("span", { style: { fontWeight: 600, color: checkResult.stats?.blockers ? C.danger : C.ok } },
-                  checkResult.stats?.blockers ? `${checkResult.stats.blockers} 条阻断` : "无阻断项",
-                ),
-                h("span", { style: S.small }, `${checkResult.stats?.warnings || 0} 条提醒`),
-              ),
-              checkResult.violations.length === 0 ? h("div", { style: { ...S.notice, marginTop: 5 } }, "没有命中确定性规则；语义级 OOC 仍需作者/模型复核。") : null,
-              checkResult.violations.map((item, index) => h("div", {
-                key: `${item.kind}:${item.personaId}:${item.quote}:${index}`,
-                style: { borderTop: `1px solid ${C.line}`, paddingTop: 4, marginTop: 4 },
-              },
-                h("div", { style: S.row },
-                  h("span", { style: { ...S.chip(item.severity === "blocker"), color: item.severity === "blocker" ? C.danger : C.warn } }, item.severity === "blocker" ? "阻断" : "提醒"),
-                  h("span", { style: S.small }, `${item.kind === "constraint-quote" ? "约束引文" : item.kind === "taboo-word" ? "说话禁忌" : item.kind === "knowledge-leak" ? "知识边界" : item.kind === "tag-conflict" ? "互斥标签" : item.kind}${item.personaId ? ` · ${cards.find((card) => card.personaId === item.personaId)?.name || item.personaId}` : ""}`),
-                ),
-                h("div", { style: S.row },
-                  h("strong", null, `命中：${item.quote}`),
-                  Number.isInteger(item.offset) ? h("button", { style: S.ghost, onClick: () => locateQuote(item) }, "定位原句") : null),
-                item.context ? h("div", { style: S.small }, `${item.needsReview ? "归属待核对 · " : ""}第 ${item.offset + 1} 位附近 · ${item.context}`) : null,
-                h("div", { style: S.small }, item.reason),
-                h("div", { style: S.small }, `建议：${item.suggestion}`),
-              )),
-            ) : null,
-          ),
           constraints.length ? h("div", { style: S.card }, constraints.map((item) => {
             const target = cards.find((card) => card.personaId === item.targetId);
             return h("div", { key: item.constraintId, style: { borderTop: `1px solid ${C.line}`, paddingTop: 4, marginTop: 4, opacity: item.status === "active" ? 1 : 0.55 } },

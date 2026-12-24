@@ -29,7 +29,15 @@ const output = process.argv[2] ? resolve(process.argv[2]) : null;
 if (output) await mkdir(output, { recursive: true });
 const root = await mkdtemp(join(tmpdir(), "persona-edge-"));
 const api = new Remote({
-  agents: { get: id => ({ id }) }, typert: { register() {} },
+  agents: { get: id => ({ id, model: { current: () => ({ provider: "mock", model: "offline" }) } }) }, typert: { register() {} },
+  llm: { async *stream(input) {
+    const { cast } = JSON.parse(input.messages[1].content[0].text);
+    const actor = cast.find(c => c.name === "林遥");
+    yield { type: "text-delta", text: JSON.stringify({ changes: [
+      { kind: "attitude", personaId: actor.personaId, targetName: "沈砚", after: "信任", evidence: "林遥开始信任沈砚。" },
+      { kind: "knowledge", personaId: actor.personaId, after: "假证据", evidence: "林遥知道假证据。" }
+    ] }) };
+  } },
   workingDirectory: { ensure: async () => root },
 });
 const errors = [];
@@ -41,7 +49,13 @@ try {
   console.log("Edge", browser.version());
   page.setDefaultTimeout(15000);
   page.on("pageerror", error => errors.push(error.message));
-  page.on("dialog", dialog => dialog.dismiss());
+  let acceptNext = "";
+  page.on("dialog", async dialog => {
+    if (acceptNext && dialog.message().includes(acceptNext)) {
+      acceptNext = "";
+      await dialog.accept();
+    } else await dialog.dismiss();
+  });
   const calls = [];
   let fail = "";
   await page.exposeFunction("invokePersona", async (method, id, options) => {
@@ -209,8 +223,13 @@ try {
   await click("查看详情 · 热血");
   await click("加入人物 · 林遥");
   await click("回人物卡保存");
+  await name.waitFor();
   await click("保存人物卡");
-  await page.getByText("人物卡已保存", { exact: true }).waitFor();
+  await page.getByText("人物卡已保存", { exact: true }).waitFor().catch(async error => {
+    await shot("failure-card");
+    console.error("After save", calls.slice(-6), await page.getByRole("alert").allInnerTexts());
+    throw error;
+  });
   assert.equal((await api.getCard(session, { projectId, personaId: saved.personaId })).card.tags.length, 2);
   console.log("Tag keyboard selection, detail, return and save passed");
 
@@ -258,6 +277,125 @@ try {
   await page.waitForFunction(() => !document.querySelector('button[title="刷新项目数据"]').disabled);
   assert.ok(!calls.includes("exportSnapshot"));
   console.log("Conflict, rule, brief, copy, chapter boundary, attribution, selection, snapshot cancel passed");
+
+  const ready = () => page.locator('button[title="刷新项目数据"]:enabled').waitFor();
+  const readCard = async () => (await api.getCard(session, { projectId, personaId: saved.personaId })).card;
+  const widths = async () => {
+    for (const width of [280, 320, 360, 420, 640]) {
+      await page.setViewportSize({ width, height: 720 });
+      assert.equal(await page.locator(".np-body").evaluate(e => e.scrollWidth - e.clientWidth), 0, "chapter overflow at " + width);
+    }
+    await page.setViewportSize({ width: 360, height: 720 });
+  };
+  await click("人物");
+  await page.locator(".np-person").filter({ hasText: "林遥" }).click();
+  await click("密信下落");
+  assert.equal(await page.getByLabel("事项 1", { exact: true }).inputValue(), "密信下落");
+  await page.getByLabel("读者知情").fill("8");
+  await page.getByLabel("计划揭示").fill("15");
+  await page.getByLabel("人物知情").fill("20");
+  await page.getByLabel("知情证据 1").fill("林遥拆开密信。");
+  await click("添加事项");
+  await page.getByLabel("事项 2", { exact: true }).fill("渡船去向");
+  await page.getByLabel("读者知情").last().fill("3");
+  await page.getByLabel("计划揭示").last().fill("20");
+  await widths();
+  await page.locator("[data-timeline]").evaluate(e => e.scrollIntoView({ block: "center" }));
+  await shot("08-timeline");
+  await click("保存人物卡");
+  await page.getByText("人物卡已保存", { exact: true }).waitFor();
+  await click("刷新");
+  await ready();
+  assert.equal(await page.getByLabel("人物知情").first().inputValue(), "20");
+  assert.equal((await readCard()).knowledge.timeline.length, 2);
+  await click("人物列表");
+  await click("本章简报");
+  await field("第几章").fill("19");
+  await click("生成简报");
+  await page.locator("[data-brief]").getByText(/读者已知/).waitFor();
+  await manuscript.fill("林遥说：“少爷。”沈砚说：“少爷。”");
+  await click("检查 OOC");
+  await button("误报").waitFor();
+  const voice = page.getByLabel("说话人或视角");
+  assert.equal(await voice.inputValue(), saved.personaId);
+  await voice.selectOption({ label: "沈砚" });
+  await click("误报");
+  await page.getByText(/1 条提醒 · 1 待复核/).waitFor();
+  await click("定位原句");
+  assert.equal(await manuscript.evaluate(e => e.selectionStart === e.value.lastIndexOf("少爷")), true);
+  await widths();
+  await page.locator("[data-chapter]").evaluate(e => e.scrollIntoView({ block: "start" }));
+  await shot("09-review");
+  await click("本章例外");
+  await page.getByText(/0 条提醒 · 0 待复核/).waitFor();
+  await click("刷新");
+  await ready();
+  await click("检查 OOC");
+  await button("撤销复核").waitFor();
+  assert.equal(await voice.evaluate(el => el.selectedOptions[0].label), "沈砚");
+  await click("撤销复核");
+  await button("需修改").waitFor();
+  await click("需修改");
+  await page.getByText(/1 条提醒 · 0 待复核/).waitFor();
+  await field("第几章").fill("20");
+  assert.equal(await page.locator("[data-verdict]").count(), 0);
+  await click("检查 OOC");
+  await page.getByText(/2 条提醒 · 2 待复核/).waitFor();
+  console.log("Timeline, reverse chapter check, repeated-hit selection, review, restore and undo passed");
+
+  const chapter = "林遥终于得知了渡船去向。林遥开始信任沈砚。林遥改口叫沈砚“师父”。";
+  await manuscript.fill(chapter);
+  await click("章末变化");
+  assert.equal(await manuscript.inputValue(), chapter);
+  await click("AI 提取");
+  await ready();
+  assert.ok(!calls.includes("extractChanges"));
+  acceptNext = "mock / offline";
+  await click("AI 提取");
+  await page.getByText(/跳过 1 项/).waitFor();
+  await page.getByText("1 待确认", { exact: true }).waitFor();
+  await click("本地提取");
+  await page.getByText("3 待确认", { exact: true }).waitFor();
+  await click("定位原句");
+  assert.equal(await manuscript.evaluate(e => e.value.slice(e.selectionStart, e.selectionEnd)), "林遥终于得知了渡船去向。");
+  await click("忽略");
+  await page.getByText("2 待确认", { exact: true }).waitFor();
+  await click("上一条");
+  await click("恢复此条");
+  await page.getByText("3 待确认", { exact: true }).waitFor();
+  await click("采纳到卡");
+  await ready();
+  assert.equal((await readCard()).chapterLog, undefined);
+  await click("刷新");
+  await ready();
+  await click("恢复候选");
+  await page.getByText("3 待确认", { exact: true }).waitFor();
+  await widths();
+  await page.locator("[data-chapter]").evaluate(e => e.scrollIntoView({ block: "start" }));
+  await shot("10-changes");
+  for (let i = 2; i >= 0; i--) {
+    acceptNext = "写入「林遥」";
+    await click("采纳到卡");
+    await page.getByText(i + " 待确认", { exact: true }).waitFor();
+  }
+  const adopted = await readCard();
+  assert.equal(adopted.chapterLog.length, 3);
+  assert.equal(adopted.relations[0].address, "师父");
+  assert.equal(adopted.knowledge.timeline.find(row => row.term === "渡船去向").knownChapter, 20);
+  assert.equal(await manuscript.inputValue(), chapter);
+  await click("生成简报");
+  await page.locator("[data-brief]").getByText(/师父/).waitFor();
+  await field("第几章").fill("19");
+  assert.equal(await page.locator("[data-changes]").count(), 0);
+  await click("生成简报");
+  await page.locator("[data-brief]").getByText(/先生/).waitFor();
+  assert.doesNotMatch(await page.locator("[data-brief]").innerText(), /师父/);
+  await click("人物");
+  await page.locator(".np-person").filter({ hasText: "林遥" }).click();
+  await page.getByText("章末采纳记录 · 3").click();
+  await page.getByText("先生 → 师父", { exact: true }).waitFor();
+  await click("人物列表");
+  console.log("Mock AI consent, quote checks, ignore/restore, cancel, 3 adoptions and chapter history passed");
 
   await click("学习");
   await field("粘贴正文").fill("第一章 夜航\n灯塔在雨里亮了。");

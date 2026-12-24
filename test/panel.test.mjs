@@ -103,7 +103,7 @@ test("panel defaults to book and does not carry drafts or search results across 
   assert.doesNotMatch(visible(), /来源-A|浅学这些来源/);
   await click("约束");
   assert.doesNotMatch(visible(), /简报-A|hash-A/);
-  const fields = () => nodes().filter(n => n.type === "textarea").map(n => n.props.value);
+  const fields = () => ["一句话", "粘贴本章"].map(prefix => nodes().find(n => n.type === "textarea" && n.props.placeholder.startsWith(prefix)).props.value);
   assert.deepEqual(fields(), ["", ""]);
   await switchTo("A");
   assert.deepEqual(fields(), ["甲书规则", "甲书正文"]);
@@ -292,4 +292,23 @@ test("snapshot cancellation writes nothing, confirmation sends the exact preview
   assert.match(visible(), /verified/);
   await click("刷新");
   assert.doesNotMatch(visible(), /verified/);
+});
+
+test("chapter shortcut keeps the same draft and discards late candidates after a chapter change", async () => {
+  const { click, input, remote, visible, nodes } = await mount();
+  await click("章末变化");
+  input("第几章", "3");
+  input("粘贴本章", "甲得知真相。");
+  let release;
+  remote.extractChanges = (_, args) => {
+    assert.equal(args.chapter, 3);
+    return new Promise(resolve => { release = resolve; });
+  };
+  const pending = click("本地提取");
+  input("第几章", "4");
+  release({ items: [{ status: "pending", name: "迟到的人物", evidence: "迟到的候选" }] });
+  await pending;
+  assert.doesNotMatch(visible(), /迟到的人物|迟到的候选|采纳到卡/);
+  await click("逐条复核");
+  assert.equal(nodes().find(n => n.props.placeholder?.startsWith("粘贴本章")).props.value, "甲得知真相。");
 });
