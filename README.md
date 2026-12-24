@@ -2,7 +2,7 @@
 
 <p>
   <a href="https://www.npmjs.com/package/dsh-novel-persona"><img alt="npm" src="https://img.shields.io/npm/v/dsh-novel-persona?style=flat-square&label=npm&color=cb3837"></a>
-  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="https://github.com/DrizzleGig/dsh-novel-persona/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
   <a href="https://github.com/DrizzleGig/dsh-novel-persona/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/DrizzleGig/dsh-novel-persona?style=social"></a>
 </p>
 
@@ -11,6 +11,18 @@ DSH 小说插件·人设：**人设圣经 + 全书最高约束 + 人设驱动写
 右栏五页：人物 / 标签 / 学习 / 约束 / 设置。可建人物卡、设主角/配角/反派等 9 类定位、浏览 **304 个内置标签 + 自定义标签并逐项勾选**、导入小说文件或文件夹、按标签或自由词检索同类主角小说、**打开浏览器搜索/回填结果/读取单页**、浅学“人设→写法”候选、生成写作简报、导出给 kit 的一次性快照。约束三档在 UI 中显示为**硬约束 / 强倾向 / 偏好**。
 
 > 只写 `.dsh-novel-persona/`；不写正文、不碰其他插件目录；默认不落整本原文，只存元数据/章节索引/短证据。
+
+## 0.2.5（2026-12-24）· 从人物卡到本章检查
+
+[更新记录](https://github.com/DrizzleGig/dsh-novel-persona/blob/v0.2.5/CHANGELOG.md) · [使用与升级说明](https://github.com/DrizzleGig/dsh-novel-persona/blob/v0.2.5/docs/DETAIL.md)
+
+1. 在会话栏点「人设」。第一次直接输入书名，按回车或点「创建项目」。已有书可在顶部切换或点「项目」增加一本。
+2. 在「人物」新建卡。已有主角后，下一张默认选配角，仍可手动修改。填写别名、说话禁忌、未知秘密和揭示章。点「保存人物卡」或在编辑区按 Ctrl/⌘ + S。返回列表可搜名字、别名、定位、标签和一句话人设。
+3. 在「标签」勾选用于检索的特征。点标签右侧的详情按钮，可将标签加入当前人物的草稿，再回人物卡保存。「学习」分为导入、检索、抓取和写法四页。
+4. 写前从人物册点「本章简报」，或打开「约束」填写章号和出场人物。生成后点「复制简报」可手动带到 AI 对话。仅使用已保存数据，复制不会自动发给模型。
+5. 写后粘贴本章草稿，点「检查 OOC」。带位置的结果可以点「定位原句」选中输入框中的命中词。规则检查只能提示可核对的线索，作者仍需判断叙述视角和说话人。
+
+人物草稿保存在当前面板的内存中。关闭面板、重载插件或退出 DSH 前请保存。每张卡的揭示章适用于该卡的所有未知事项。
 
 ## 0.2.4（2026-12-20）
 
@@ -77,7 +89,7 @@ npm i dsh-novel-persona
 
 - **目标 DSH 契约**：`0.2.2-rc.5`。该版本的 Client Remote 成功返回 `{ ok: true, value }`、失败返回 `{ ok: false, error }`（已核对 `@deepseek-ai/dsh-api-gateway@0.2.2-rc.5` 源码）；插件按此契约解包，同时兼容旧版直接返回值。
 - `package.json` 声明 `"engines": { "dsh": ">=0.2.2-rc.5" }`；更低版本未验证，DSH 安装/启动时会按该范围检查。
-- 0.2.4 在 Windows 上通过 125 项自动化测试（Node 20.19.5 和 24.22.1），并完成面板模拟和本地 kit 快照导入验证。真实 DSH 宿主、登录态网站、模型和 macOS arm64 GUI 尚未复验。
+- 0.2.5 在 Windows 上用 Node 24.22.1 测试，在隔离 Edge 中验证面板点击、保存与重开，并单独核对 DSH 0.3.0-rc.4 的右栏注册。完整 DSH 桌面窗口、登录态网站、真实模型和 macOS 界面尚未复验。
 
 ## 数据边界
 
@@ -118,9 +130,9 @@ npm test
 npm run check
 ```
 
-- 方案：`docs/方案-persona-人设与最高约束-2026-11-29.md`
-- 0.1.2 浏览器抓取：`docs/persona-0.1.2-浏览器抓取与登录态-设计-2026-11-29.md`
-- 0.2 路线：`docs/persona-0.2-优化与拓展-2026-11-29.md`
+交互回归可在另备的 Node 24 测试环境中执行 `node scripts/check-sidebar.mjs [截图目录]`。需要本机 Edge，且 Node 可解析 `playwright-core`、`esbuild`、`react` 和 `react-dom`。该脚本在临时工作区使用真实 Remote 方法和本地存储，模拟 DSH 插槽、传输、剪贴板和会话。它不调用模型，也不使用日常浏览器配置。
+
+- [使用与升级说明](docs/DETAIL.md)
 - 标签包：`data/tags/zh-core.json`（304 条，11 维）
 - 不 import 其他小说包；导入解析器改编自 `dsh-novel-character`（MIT，同工作区）。
 
@@ -132,7 +144,7 @@ npm run check
 
 ## 共同作者
 
-0.1.3 共同作者：[@MiyueWinter](https://github.com/MiyueWinter) —— 文案、测试、设计与开发。
+[@MiyueWinter](https://github.com/MiyueWinter)
 
 ## 喜欢它？
 

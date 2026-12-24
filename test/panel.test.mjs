@@ -139,11 +139,14 @@ test("panel prioritizes pending candidates, paginates and retries failed refresh
 });
 
 test("project and card drafts survive refresh, failed save and typing during a pending save", async () => {
-  const { nodes, click, input, visible, remote, switchTo } = await mount();
+  const { nodes, click, input, visible, remote, switchTo, button } = await mount();
   const cards = ["甲", "乙"].map(name => ({ personaId: name, projectId: "A", name, status: "confirmed", revision: 1 }));
   remote.listCards = async (_, args) => ({ cards: args.projectId === "A" ? cards : [] });
   await click("刷新");
-  const open = id => nodes().find(node => node.type === "button" && node.props.key === id).props.onClick();
+  const open = id => {
+    button("人物列表")?.props.onClick();
+    nodes().find(node => node.type === "button" && node.props.key === id).props.onClick();
+  };
   const read = label => nodes().find(n => n.props.placeholder?.startsWith(label))?.props.value;
   open("甲");
   input("表面温和", "初稿");
@@ -184,6 +187,60 @@ test("project and card drafts survive refresh, failed save and typing during a p
   assert.equal(cards[0].summary, "续写");
   open("乙");
   assert.equal(read("表面温和"), "乙稿");
+});
+
+test("in-panel project creation trims the title, respects IME composition and retries without a prompt", async () => {
+  const { click, button, nodes, visible, remote } = await mount();
+  await click("项目");
+  const title = () => nodes().find(n => n.props["aria-label"] === "书名");
+  assert.equal(button("创建项目").props.disabled, true);
+  title().props.onChange({ target: { value: "  雾港  " } });
+  const requests = [];
+  remote.createProject = async (_, options) => {
+    requests.push(options.title);
+    return requests.length === 1 ? { ok: false, error: { message: "无法创建" } } : { project: { projectId: "B" } };
+  };
+  title().props.onKeyDown({ key: "Enter", nativeEvent: { isComposing: true } });
+  assert.equal(requests.length, 0);
+  await click("创建项目");
+  assert.match(visible(), /无法创建/);
+  assert.equal(title().props.value, "  雾港  ");
+  await click("创建项目");
+  nodes();
+  await setImmediate();
+  assert.deepEqual(requests, ["雾港", "雾港"]);
+  assert.match(visible(), /人物B/);
+});
+
+test("empty conflicts give feedback and late rule saves do not clear subsequent typing", async () => {
+  const { click, input, nodes, visible, remote } = await mount();
+  await click("约束");
+  remote.conflicts = async () => ({ conflicts: [] });
+  await click("检查冲突");
+  assert.match(visible(), /未发现规则或标签冲突/);
+  input("一句话", "禁止提及「北岸」");
+  let release;
+  remote.saveConstraint = (_, options) => new Promise(resolve => {
+    release = () => resolve({ constraint: { ...options.constraint, revision: 1 } });
+  });
+  const saving = click("保存约束");
+  input("一句话", "禁止提及「南岸」");
+  release();
+  await saving;
+  assert.equal(nodes().find(n => n.props.placeholder?.startsWith("一句话")).props.value, "禁止提及「南岸」");
+});
+
+test("people search filters cards and return preserves unsaved aliases and reveal chapter", async () => {
+  const { click, input, nodes, visible } = await mount();
+  nodes().find(n => n.props.key === "cardA").props.onClick();
+  input("例如小遥", "阿遥，林掌柜");
+  input("留空表示未定", "8");
+  await click("人物列表");
+  input("搜索姓名", "南岸");
+  assert.match(visible(), /未找到人物/);
+  input("搜索姓名", "林掌柜");
+  nodes().find(n => n.props.key === "cardA").props.onClick();
+  assert.equal(nodes().find(n => n.props.placeholder === "留空表示未定").props.value, "8");
 });
 
 test("late verdicts are discarded on a cast change, chapter and body edits clear current results", async () => {
